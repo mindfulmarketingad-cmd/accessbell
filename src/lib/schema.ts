@@ -17,7 +17,7 @@ export function faqSchema(items: FaqItem[]) {
   };
 }
 
-/** SoftwareApplication. Pass `{ includePrices: false }` on the homepage so prices stay off that page. */
+/** SoftwareApplication with the published plan prices as offers. Pass `{ includePrices: false }` to omit them. */
 export function softwareSchema(options?: { includePrices?: boolean }) {
   const includePrices = options?.includePrices !== false;
   return {
