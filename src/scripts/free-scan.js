@@ -7,7 +7,7 @@
 // approves, such as alt text, button names and the page language. Nothing is
 // applied until they approve it. A Page Report ($19) covers this page only.
 // All data is inserted as text, never HTML.
-import { trackFreeScan } from './shared/ads-conversions.js';
+import { trackFreeScan, gaEvent } from './shared/ads-conversions.js';
 import { countLabel, explainIssue, SEVERITY_HINT, verdictFor, wcagSummary } from './shared/plain-issue.js';
 import { el } from './shared/report-view.js';
 import { pagesScanned, scannedText, fillScanProof } from './shared/scan-stats.js';
@@ -634,6 +634,7 @@ for (const form of forms) {
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     const scan = showLoading(parsed.url, form.elements.standard.value);
+    gaEvent('scan_submit', { scan_standard: form.elements.standard.value, form_id: form.id || '' });
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
     try {
@@ -649,6 +650,7 @@ for (const form of forms) {
       await scan.toLastStep();
       showResults(data, parsed.url, form);
       trackFreeScan();
+      gaEvent('scan_complete', { scan_standard: form.elements.standard.value, critical_serious: (data.summary?.critical || 0) + (data.summary?.serious || 0) });
     } catch (err) {
       scan.stop();
       showFailure(err.name === 'AbortError' ? 'The page took too long to respond. Please try again later.' : err.message);

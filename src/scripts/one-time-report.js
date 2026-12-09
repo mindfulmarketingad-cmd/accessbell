@@ -265,7 +265,7 @@ function showReport(data) {
 // so confirm the checkout started in this browser is paid, then send it once.
 const PRICES = { domain_audit: 79, page_report: 19 };
 function sendPurchase(t, product) {
-  trackPurchase(`ot-${t}`, PRICES[product] || 0);
+  trackPurchase(`ot-${t}`, PRICES[product] || 0, { kind: 'one_time', product });
   clearPendingCheckout();
 }
 async function trackPendingPurchase() {

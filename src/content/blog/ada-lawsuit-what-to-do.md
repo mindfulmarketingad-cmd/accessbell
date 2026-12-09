@@ -1,14 +1,16 @@
 ---
-title: 'Got an ADA Lawsuit in 2026? What To Do Next, Step by Step'
-seoTitle: 'Got an ADA Lawsuit in 2026? What To Do Next, Step by Step'
-description: 'Just served with an ADA lawsuit over your website? What to do in the first week, step by step: deadlines, your lawyer, your insurer, evidence and fixing the site.'
+title: 'ADA Compliance Lawsuit? What To Do Next, Step by Step'
+seoTitle: 'ADA Compliance Lawsuit? What To Do Next, Step by Step'
+description: 'Served with an ADA compliance lawsuit over your website? What to do in the first week: the 21-day deadline, your lawyer, your insurer, evidence and fixes.'
 pubDate: 2026-10-14
-updatedDate: 2026-11-23
+updatedDate: 2026-12-09
 category: 'Compliance'
 contributors:
   - author: joseph-edwards
     role: Author
 history:
+  - date: 2026-12-09
+    note: 'Retitled for ADA compliance lawsuits. Added what a lawsuit asks the court for (42 U.S.C. §§ 12188 and 12205, Cal. Civ. Code § 52), an insurance question, and the Domain Audit as a dated baseline for your lawyer.'
   - date: 2026-11-23
     note: 'Added a link to the step-by-step guide on looking up the plaintiff''s other ADA lawsuits.'
   - date: 2026-10-14
@@ -23,11 +25,13 @@ faqs:
     a: 'Sometimes. Federal ADA Title III claims ask a court to order the barriers fixed, so if you can prove the site is now accessible and will stay that way, a court may dismiss the claim as moot. In 2026 a New York federal court did exactly that in Jones v. Moscot. It does not end state-law damages claims or the plaintiff''s claim for attorney fees on its own.'
   - q: 'Will an accessibility overlay make the lawsuit go away?'
     a: 'No. Overlays sit on top of your site and do not change the code that plaintiffs test. In 2025 the FTC ordered overlay vendor accessiBe to pay $1 million over misleading claims about what its tool could do.'
+  - q: 'Does business insurance cover an ADA compliance lawsuit?'
+    a: 'It depends on the policy. Some policies pay part of the defense of an ADA website lawsuit and many exclude it. Send the complaint to your broker or insurer the day you are served, ask in writing whether it is covered, and do not assume a general liability policy responds.'
   - q: 'Is an ADA lawsuit the same as a demand letter?'
     a: 'No. A demand letter is a warning before anyone files in court. An ADA lawsuit has been filed with a court and comes with a summons and a deadline to respond.'
 ---
 
-If you just got an **ADA lawsuit** over your website, the first week matters more than any other. This guide walks you through what to do next, in order, from the moment you are served to the point where you and your lawyer pick a strategy. It is written for small and mid-size business owners, especially online stores, which are the most common targets.
+If you just got an **ADA compliance lawsuit** over your website, the first week matters more than any other. This guide walks you through what to do next, in order, from the moment you are served to the point where you and your lawyer pick a strategy. It is written for small and mid-size business owners, especially online stores, which are the most common targets.
 
 *This is general information, not legal advice. Every case is different, and you need a lawyer who defends ADA cases.*
 
@@ -36,6 +40,15 @@ If you just got an **ADA lawsuit** over your website, the first week matters mor
 An ADA lawsuit comes as a **summons and complaint** filed with a court. It names the court, a case number and you (or your company) as the defendant. If what you received is a letter from a law firm asking for money but with no case number, it is a demand letter, not a lawsuit yet. Read our guide to [what to do after an ADA demand letter](/blog/ada-demand-letter) instead.
 
 Most website cases are brought under Title III of the Americans with Disabilities Act, which covers businesses open to the public. Our guide to [ADA Title III law for businesses](/blog/ada-title-iii-law-for-businesses) explains who it covers.
+
+## What an ADA Compliance Lawsuit Asks the Court For
+
+Knowing what the plaintiff can win tells you what the case is really about. Under federal law, a private person suing a business under Title III can ask for two things:
+
+- **An order to fix the barriers.** [42 U.S.C. § 12188(a)](https://www.law.cornell.edu/uscode/text/42/12188) gives private plaintiffs injunctive relief, an order to make the site usable. Federal Title III does not award them money damages.
+- **Attorney fees.** [42 U.S.C. § 12205](https://www.law.cornell.edu/uscode/text/42/12205) lets the court award fees to the prevailing party. In many website cases the fees are most of what a settlement pays for. Our guide to [ADA lawsuit payouts](/blog/ada-lawsuit-payouts) explains how those numbers are built.
+
+State law can add damages. California's Unruh Civil Rights Act allows at least $4,000 per violation ([Cal. Civ. Code § 52](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=52.)), which is why many ADA compliance lawsuits name a state claim next to the federal one. Because the federal claim is about fixing the site, how fast you find and fix the barriers shapes every option in Step 8.
 
 ## Your First Week After an ADA Lawsuit, Step by Step
 
@@ -63,6 +76,8 @@ Do not delete pages, change hosting or wipe analytics to make the problem disapp
 ### Step 5: Scan Your Website for the Issues in the Complaint
 
 Most complaints list specific barriers: images with no alt text, form fields with no labels, buttons a screen reader cannot name, or a checkout that cannot be used with a keyboard. Run the [free ADA compliance checker](/tools/ada-compliance-checker) on the pages named in the complaint, your home page and your key templates, such as a product page and checkout. You get a list of the issues automated testing can find, ranked by severity, against WCAG 2.1 Level AA, the benchmark used in ADA website cases.
+
+If you want the whole site checked once, with a dated record you can hand to your lawyer, the [$79 Domain Audit](/solutions/domain-audit) crawls up to 500 pages and returns every automated issue with its fix, a PDF evidence pack and a dated good-faith summary. It is a one-time report, not a subscription, and not a promise that the site conforms. A [$19 Page Report](/solutions/page-report) covers a single page, such as the one named in the complaint.
 
 Automated testing does not cover everything. Our guide on [how to check if your website is ADA compliant](/blog/how-to-check-if-website-is-ada-compliant) covers the manual checks, such as using the site with only a keyboard.
 
@@ -104,4 +119,4 @@ Where you were sued changes the rules:
 
 Once the case is resolved, the goal is not to be sued again. Repeat suits are common: UsableNet counted 1,427 lawsuits in 2025 against companies that had already been sued. Our breakdown of [which industries get sued for ADA website lawsuits](/blog/ada-website-lawsuits-by-industry) shows where that risk is highest. That means fixing the code, checking new pages as you publish them, and keeping proof. AccessBell helps you do all three: [continuous monitoring](/solutions/continuous-monitoring) rescans up to 500 pages per domain on a schedule and emails you when a new serious issue appears, and the [Compliance Vault](/solutions/compliance-vault) keeps a dated record of every scan and fix that you can hand to your lawyer.
 
-No tool can make a website 100% compliant or guarantee you will not be sued. But a site that has been tested, fixed and monitored is a much harder target. Start now: [run the free ADA compliance checker](/tools/ada-compliance-checker) on the pages named in your complaint.
+No tool can make a website 100% compliant or guarantee you will not be sued. But a site that has been tested, fixed and monitored is a much harder target. Start now: [run the free ADA compliance checker](/tools/ada-compliance-checker) on the pages named in your complaint, then order a [Domain Audit](/solutions/domain-audit) for the full site if the scan finds critical or serious issues. If you run an online store on Shopify, the [Shopify accessibility checklist](/resources/shopify-accessibility-checklist) lists the theme, app and checkout checks Shopify itself documents.

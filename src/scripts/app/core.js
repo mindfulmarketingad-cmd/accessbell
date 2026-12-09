@@ -434,8 +434,8 @@ function trackSubscriptionConversion(me) {
   const status = me.billing?.status;
   const acct = me.account?.id || me.user?.email || 'acct';
   const unit = p.plan === 'annual' ? 199 : 29;
-  if (status === 'trialing') trackTrial(`trial-${acct}`, 29);
-  else if (status === 'active') trackPurchase(`sub-${acct}-${p.at}`, unit * Math.max(me.billing?.domainQuota || 1, 1));
+  if (status === 'trialing') trackTrial(`trial-${acct}`, 29, p);
+  else if (status === 'active') trackPurchase(`sub-${acct}-${p.at}`, unit * Math.max(me.billing?.domainQuota || 1, 1), p);
   else return;
   clearPendingCheckout();
 }

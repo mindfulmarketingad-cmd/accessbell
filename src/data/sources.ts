@@ -65,6 +65,11 @@ export const SOURCES = {
   'wix-forms': { label: 'Accessibility: Creating an Accessible Wix Form', publisher: 'Wix Help Center', url: 'https://support.wix.com/en/article/accessibility-creating-an-accessible-wix-form' },
   'wix-monitor': { label: 'Accessibility: Checking Site Accessibility with the Accessibility Monitor', publisher: 'Wix Help Center', url: 'https://support.wix.com/en/article/accessibility-checking-site-accessibility-with-the-accessibility-monitor' },
   'wix-checklist': { label: 'Accessibility: Checklist for Improving Your Site’s Accessibility', publisher: 'Wix Help Center', url: 'https://support.wix.com/en/article/accessibility-checklist-for-improving-your-sites-accessibility' },
+  'shopify-themes-a11y': { label: 'Accessibility for themes', publisher: 'Shopify Help Center', url: 'https://help.shopify.com/en/manual/online-store/themes/customizing-themes/accessibility' },
+  'shopify-dev-a11y': { label: 'Accessibility best practices for Shopify themes', publisher: 'Shopify.dev', url: 'https://shopify.dev/docs/storefronts/themes/best-practices/accessibility' },
+  'shopify-theme-reqs': { label: 'Theme Store requirements (sections 6 and 12)', publisher: 'Shopify.dev', url: 'https://shopify.dev/docs/storefronts/themes/store/requirements' },
+  'shopify-statement': { label: 'Shopify Accessibility Statement', publisher: 'Shopify', url: 'https://www.shopify.com/accessibility' },
+  'shopify-vpat-checkout': { label: 'Accessibility Conformance Report: Shopify Checkout (VPAT 2.5, WCAG edition, March 2026)', publisher: 'Shopify', url: 'https://www.shopify.com/accessibility/vpat-checkout' },
 } as const;
 
 export type SourceId = keyof typeof SOURCES;

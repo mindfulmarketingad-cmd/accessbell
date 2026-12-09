@@ -1,0 +1,296 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ScanForm from '../../components/ScanForm.astro';
+import SourceList from '../../components/SourceList.astro';
+import { SITE } from '../../config/site';
+import { PLAN, ONE_TIME } from '../../data/pricing';
+import { criterionPath } from '../../lib/wcag-pages';
+import { faqSchema, type FaqItem } from '../../lib/schema';
+
+const PATH = '/resources/shopify-accessibility-checklist';
+const UPDATED = '2026-12-09';
+const title = 'Shopify Accessibility Checklist | AccessBell';
+const description = 'Shopify accessibility checklist for theme colors, alt text, menus, cart drawers, apps, and checkout, from Shopify’s own docs and its March 2026 checkout VPAT.';
+
+// Rows Shopify marks "Partially Supports" in its Shopify Checkout conformance report
+// (VPAT 2.5, WCAG edition, report date March 2026). Remarks are quoted or closely paraphrased.
+const checkoutRows: { sc: string; name: string; level: string; remark: string }[] = [
+  { sc: '1.3.1', name: 'Info and Relationships', level: 'A', remark: 'PayPal, Venmo, and Amazon Pay supplied controls “may generate barriers to access.” Pickup Point map points may be missing labels.' },
+  { sc: '1.3.2', name: 'Meaningful Sequence', level: 'A', remark: 'The order summary and discount sidebar comes after the footer in the document. Address suggestions are unreachable by a screen reader’s virtual cursor.' },
+  { sc: '1.4.3', name: 'Contrast (Minimum)', level: 'AA', remark: '“Some text and labels may feature insufficient contrast.”' },
+  { sc: '1.4.4', name: 'Resize Text', level: 'AA', remark: '“Form labels may become partially hidden at very high zoom.”' },
+  { sc: '1.4.11', name: 'Non-text Contrast', level: 'AA', remark: '“Input borders feature insufficient contrast.” Focus rings may too.' },
+  { sc: '2.4.3', name: 'Focus Order', level: 'A', remark: 'On three-page checkout, the primary button and the “Return” control are focused out of visual order. Pickup Point address search does not manage focus.' },
+  { sc: '2.4.7', name: 'Focus Visible', level: 'AA', remark: 'Focus rings “may be inconsistent, difficult to see, or non-existent.”' },
+  { sc: '2.5.2', name: 'Pointer Cancellation', level: 'A', remark: '“Some custom keyboard functionality uses the keydown event.”' },
+  { sc: '2.5.8', name: 'Target Size (Minimum)', level: 'AA', remark: '“Some tooltip activators feature small touch target size.”' },
+  { sc: '3.2.2', name: 'On Input', level: 'A', remark: 'When a returning customer’s email is recognized, a modal opens and moves the context automatically.' },
+  { sc: '3.3.1', name: 'Error Identification', level: 'A', remark: '“Some error messaging may not be immediately brought to the user’s attention.”' },
+  { sc: '4.1.2', name: 'Name, Role, Value', level: 'A', remark: 'Wallet controls again, and discount and bundle buttons that do not convey their state.' },
+  { sc: '4.1.3', name: 'Status Messages', level: 'AA', remark: '“Visually hidden status message text may be discoverable out of context.”' },
+];
+
+const groups: { legend: string; items: { id: string; label: string }[] }[] = [
+  {
+    legend: 'Theme colors and type',
+    items: [
+      { id: 'shp-body-contrast', label: 'Body text and button text are at least 4.5:1 against their background. I measured each color scheme in the theme, not just the default one.' },
+      { id: 'shp-large-contrast', label: 'Headings and other text 24px and up are at least 3:1, and text over slideshow, banner, and video images still meets the ratio for its size.' },
+      { id: 'shp-ui-contrast', label: 'Input borders and icons are at least 3:1 against their background.' },
+      { id: 'shp-type', label: 'Body text is at least the equivalent of 16px, and no text block is justified.' },
+      { id: 'shp-links', label: 'Text links are underlined or styled some way other than color, and open in the same tab.' },
+    ],
+  },
+  {
+    legend: 'Products, images, and media',
+    items: [
+      { id: 'shp-alt', label: 'Every product image has alt text written for this store, added in the Shopify admin. Theme images have alt text set in the theme editor.' },
+      { id: 'shp-decorative', label: 'Purely decorative images have an empty alt attribute, so screen readers skip them.' },
+      { id: 'shp-price', label: 'A sale price and the regular price are told apart in text a screen reader reads, not only by a strikethrough.' },
+      { id: 'shp-variant', label: 'When a shopper picks a size or color, the new price and availability are announced, not only redrawn.' },
+      { id: 'shp-slides', label: 'Slideshows and videos do not play on their own. If one does, it has pause controls and its sound is muted.' },
+      { id: 'shp-captions', label: 'Videos with speech have captions, and a transcript is on the page or linked.' },
+    ],
+  },
+  {
+    legend: 'Keyboard, menus, and the cart',
+    items: [
+      { id: 'shp-focus', label: 'Tabbing through the home, collection, product, and cart pages shows a visible focus indicator on every link, button, and field.' },
+      { id: 'shp-skip', label: 'A skip link appears on the first Tab and moves focus to the main content.' },
+      { id: 'shp-menu', label: 'Drop-down menus open with Enter or Space, say whether they are expanded, and close with Esc.' },
+      { id: 'shp-drawer', label: 'The cart drawer and other modals move focus inside when they open, keep it there, and return it to the button that opened them on Esc.' },
+      { id: 'shp-zoom', label: 'Pinch to zoom works. The theme does not set maximum-scale or user-scalable=no.' },
+      { id: 'shp-targets', label: 'Add to cart, quantity, variant, menu, and close buttons are big enough to tap. Shopify’s best practice is 44 by 44 pixels.' },
+    ],
+  },
+  {
+    legend: 'Forms, apps, and checkout',
+    items: [
+      { id: 'shp-labels', label: 'Newsletter, contact, search, and account forms have a label for every field, and errors are announced, not only shown in red.' },
+      { id: 'shp-apps', label: 'I tested the pop-ups, review widgets, chat bubbles, and upsell apps the same way as the theme. App markup is not covered by the theme’s score.' },
+      { id: 'shp-checkout-colors', label: 'If I changed checkout colors, I measured the text, input borders, and focus ring against the new background.' },
+      { id: 'shp-wallets', label: 'I know which express wallets show at checkout. Shopify’s checkout report says supplied PayPal, Venmo, and Amazon Pay controls may create barriers.' },
+      { id: 'shp-scan', label: 'I scanned the live store. A theme’s Lighthouse score and a clean scan are not proof the store is accessible.' },
+    ],
+  },
+];
+const total = groups.reduce((n, group) => n + group.items.length, 0);
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Is a Shopify store accessible by default?',
+    a: 'Not on its own. Shopify’s help article on accessibility for themes says that following its guidelines alone does not guarantee a store is fully accessible. Shopify’s accessibility statement says merchants have complete control over their theme code. The colors, images, apps, and copy you add decide much of the result.',
+  },
+  {
+    q: 'Is Shopify checkout WCAG compliant?',
+    a: 'Shopify’s own conformance report for Shopify Checkout (report date March 2026) tests against WCAG 2.2 Level A and AA. It marks several criteria “Partially Supports,” including contrast, focus visible, focus order, target size, error identification, and status messages, and says remediation is ongoing. It also says merchants are responsible for making sure their store complies with laws such as the ADA and the EAA.',
+  },
+  {
+    q: 'Does a Shopify Theme Store theme pass WCAG?',
+    a: 'The Theme Store requires an average Lighthouse accessibility score of at least 90 across the product, collection, and home page, on desktop and mobile, run on a benchmark dataset. That is an automated score on Shopify’s demo content. It is not a WCAG conformance claim for your store, your images, or your apps.',
+  },
+  {
+    q: 'Where do I add alt text in Shopify?',
+    a: 'Shopify says you add alt text to product images from the Shopify admin, and to other theme images from the theme editor. Shopify’s guidance is to describe the image for the context of your store, as if to someone with their eyes closed.',
+  },
+  {
+    q: 'What does the Pro trial cost?',
+    a: `Pro is a 3-day free trial, then $${PLAN.price} per domain per month or $${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends. Cancel before then and you will not be charged. A <a href="${ONE_TIME.pageReport.href}">Page Report</a> is $${ONE_TIME.pageReport.price} for one page. A <a href="${ONE_TIME.domainAudit.href}">Domain Audit</a> is $${ONE_TIME.domainAudit.price} for up to ${PLAN.urlsPerDomain} pages. Neither renews.`,
+  },
+];
+
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${SITE.url}${PATH}#article`,
+    headline: 'Shopify Accessibility Checklist',
+    description,
+    datePublished: UPDATED,
+    dateModified: UPDATED,
+    mainEntityOfPage: { '@id': `${SITE.url}${PATH}#webpage` },
+    url: `${SITE.url}${PATH}`,
+    inLanguage: 'en-US',
+    author: { '@id': `${SITE.url}/#organization` },
+    publisher: { '@id': `${SITE.url}/#organization` },
+  },
+  faqSchema(faqs),
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{ published: `${UPDATED}T00:00:00.000Z`, modified: `${UPDATED}T00:00:00.000Z`, section: 'Resources' }}
+  breadcrumbs={[{ label: 'Resources', href: '/resources' }, { label: 'Shopify accessibility checklist', href: PATH }]}
+  schema={schema}
+>
+  <article>
+    <header class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Checklist</span>
+        <h1 id="shopify-title">Shopify Accessibility Checklist</h1>
+        <p class="lead">This Shopify accessibility checklist turns Shopify’s own guidance into checks a store owner can tick: the theme’s colors and type, product images, menus and the cart drawer, apps, and checkout. Shopify says its guidelines alone do not guarantee a fully accessible store, and its checkout report says merchants are responsible for ADA and EAA compliance. The ticks stay in this browser. A scan is a list of findings, not a legal opinion and not a conformance claim.</p>
+        <p>Last updated <time datetime={UPDATED}>December 9, 2026</time>. The quotes are from the Shopify Help Center, Shopify.dev, Shopify’s accessibility statement, the Shopify Checkout conformance report (March 2026), the W3C, and ADA.gov.</p>
+        <div class="solution-cta">
+          <a class="btn btn-accent" href="#check-a-page">Run a free scan <Icon name="arrow" /></a>
+          <a class="btn btn-outline" href={ONE_TIME.domainAudit.href}>Audit the whole store, ${ONE_TIME.domainAudit.price}</a>
+        </div>
+        <p class="monitor-offer">A <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> is ${ONE_TIME.domainAudit.price} one time for up to {PLAN.urlsPerDomain} pages. A <a href={ONE_TIME.pageReport.href}>Page Report</a> is ${ONE_TIME.pageReport.price}. Pro is a <a href="/app/signup">3-day free trial</a>, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends.</p>
+      </div>
+    </header>
+
+    <div class="container cc-prose monitor-guide">
+      <section class="monitor-facts" aria-labelledby="key-facts">
+        <h2 id="key-facts">Key Facts for a Shopify Accessibility Checklist</h2>
+        <p>Use these when you need a short, sourced summary. The theme-by-theme checks are below.</p>
+        <ul>
+          <li>Shopify’s help article on themes says following its guidelines alone does not guarantee a fully accessible store.</li>
+          <li>Shopify’s accessibility statement says merchants have complete control over their theme code.</li>
+          <li>The Shopify Checkout conformance report (VPAT 2.5, WCAG edition, March 2026) covers WCAG 2.2 Level A and AA. It marks 13 Level A and AA criteria “Partially Supports” and says remediation is ongoing.</li>
+          <li>The same report says merchants are responsible for making sure their store complies with laws including the ADA and the European Accessibility Act.</li>
+          <li>Theme Store themes need an average Lighthouse accessibility score of at least 90 on Shopify’s benchmark content. That is a theme requirement, not a test of your store.</li>
+        </ul>
+        <figure class="monitor-quote">
+          <blockquote cite="https://www.shopify.com/accessibility/vpat-checkout">
+            <p>Merchants are responsible for assessing and ensuring that their online store is compliant with any applicable laws and regulations, including the Americans with Disabilities Act (ADA) and the European Accessibility Act (EAA).</p>
+          </blockquote>
+          <figcaption>
+            Shopify, <a href="https://www.shopify.com/accessibility/vpat-checkout">Accessibility Conformance Report: Shopify Checkout</a>, legal disclaimer. Report date March 2026.
+          </figcaption>
+        </figure>
+        <figure class="monitor-quote">
+          <blockquote cite="https://help.shopify.com/en/manual/online-store/themes/customizing-themes/accessibility">
+            <p>Because there are many factors to consider when creating an accessible website, only following guidelines below doesn't guarantee that your online store is fully accessible.</p>
+          </blockquote>
+          <figcaption>
+            Shopify Help Center, <a href="https://help.shopify.com/en/manual/online-store/themes/customizing-themes/accessibility">Accessibility for themes</a>.
+          </figcaption>
+        </figure>
+      </section>
+
+      <h2 id="who-is-responsible">Who a Shopify Accessibility Checklist Is For</h2>
+      <p>Shopify builds the platform, the admin, and the hosted checkout. You choose the theme, the colors, the images, the product copy, and the apps. Shopify’s <a href="https://www.shopify.com/accessibility">accessibility statement</a> says it tests its own products against WCAG 2.2 Level AA, and that merchants have complete control over their theme code. Its checkout report puts the legal duty on the merchant. That split is why this checklist starts with the parts you control.</p>
+      <p>An online store open to the public is the kind of business the ADA covers. A sales or rental establishment is listed in <a href="https://www.law.cornell.edu/uscode/text/42/12181">42 U.S.C. § 12181(7)(E)</a>. The Department of Justice’s <a href="https://www.ada.gov/resources/web-guidance/">web guidance</a> (March 18, 2022) says the Department’s position is that the ADA applies to the goods and services businesses offer on the web, and points to WCAG as guidance. This page is not legal advice. If you have received a letter or a complaint, read <a href="/blog/ada-demand-letter">what to do after an ADA demand letter</a> or <a href="/blog/ada-lawsuit-what-to-do">what to do after an ADA compliance lawsuit</a>.</p>
+
+      <h2 id="theme">Theme Settings on a Shopify Accessibility Checklist</h2>
+      <p>Shopify’s <a href="https://help.shopify.com/en/manual/online-store/themes/customizing-themes/accessibility">Accessibility for themes</a> article gives the numbers for the settings you change in the theme editor:</p>
+      <ul>
+        <li><strong>Body and button text:</strong> a contrast ratio of at least 4.5:1 against its background. This is <a href={criterionPath('1.4.3')}>WCAG 1.4.3 Contrast (Minimum)</a>.</li>
+        <li><strong>Headings and large text (24px and up):</strong> at least 3:1. Text over slideshows, banners, and videos has to meet the ratio for its size too. Some themes let you add a color overlay between the text and the image.</li>
+        <li><strong>Input borders and icons:</strong> at least 3:1, the <a href={criterionPath('1.4.11')}>non-text contrast</a> rule.</li>
+        <li><strong>Type:</strong> body text at least the equivalent of 16px, and no justified text, because it spaces words unevenly. Shopify notes some fonts look smaller than others at the same size.</li>
+        <li><strong>Headings:</strong> in order, without skipping a level, such as a heading level 2 followed by a level 4.</li>
+        <li><strong>Links:</strong> underlined or otherwise distinct from body text by more than color (<a href={criterionPath('1.4.1')}>WCAG 1.4.1 Use of Color</a>), and opening in the same tab.</li>
+      </ul>
+      <p>Most themes have more than one color scheme. Check each one you use, including the header, the footer, sale badges, and the announcement bar. The <a href="/tools/contrast-checker">contrast checker</a> measures any pair of colors.</p>
+
+      <h2 id="products">Product Pages on a Shopify Accessibility Checklist</h2>
+      <p>Shopify says you add alt text to product images in the Shopify admin, and to other theme images in the theme editor. Its advice is to describe the picture for the context of your store. The <a href="https://shopify.dev/docs/storefronts/themes/best-practices/accessibility">Shopify.dev accessibility best practices</a> add the rules a theme developer follows: every <code>img</code> needs an <code>alt</code> attribute, decorative images get an empty one, and without it a screen reader reads out the file name and path. See <a href={criterionPath('1.1.1')}>WCAG 1.1.1 Non-text Content</a>.</p>
+      <p>Two product-page checks are easy to miss. Shopify.dev says sale and regular prices must be marked differently, both visually and with visually hidden text for screen readers. It also says that when a variant changes the price or availability, the change must be announced, using <code>aria-live</code>. Pick a different size with a screen reader on and listen. If nothing is said, the shopper does not know the price changed. That is <a href={criterionPath('4.1.3')}>WCAG 4.1.3 Status Messages</a>.</p>
+      <p>For media, Shopify’s help article says slideshows and videos should not play on their own. If they do, a slideshow needs pause and stop controls and a video’s sound is muted. Videos with speech need captions, and a transcript on the page or a link to one.</p>
+
+      <h2 id="keyboard">Menus, Drawers, and the Cart</h2>
+      <p>Shopify.dev says a theme must let every link, button, drop-down menu, and form control work with a keyboard, with a visible focus indicator and a focus order that matches the page. It lists what a menu and a cart drawer should do:</p>
+      <ul>
+        <li>A skip link that appears on focus and moves to the main content (<a href={criterionPath('2.4.1')}>WCAG 2.4.1 Bypass Blocks</a>).</li>
+        <li>Drop-down menus that open with Enter or Space, use <code>aria-expanded</code> to say whether they are open, and close with Esc, returning focus to the button.</li>
+        <li>Drawers and modals, such as a cart drawer, that move focus inside when they open, keep keyboard focus in them, close with Esc, and return focus to the button that opened them.</li>
+        <li>Zoom left on: no <code>maximum-scale</code> and no <code>user-scalable="no"</code>.</li>
+        <li>Touch targets of at least 44 by 44 pixels for menu links, submit and add-to-cart buttons, cart and menu buttons, close buttons, and variant options. The Theme Store requirement is the WCAG 2.2 minimum, 24 by 24 CSS pixels (<a href={criterionPath('2.5.8')}>WCAG 2.5.8 Target Size</a>).</li>
+      </ul>
+      <p>Test it the way a keyboard user would: open the menu, add a product, open the cart drawer, change the quantity, and go to checkout using only Tab, Shift+Tab, Enter, Space, and Esc. The <a href="/blog/keyboard-accessibility-testing">keyboard accessibility testing</a> guide walks through the steps.</p>
+
+      <h2 id="apps">Apps on a Shopify Accessibility Checklist</h2>
+      <p>The Theme Store’s Lighthouse requirement is measured on a theme with Shopify’s benchmark content. It does not include your review widget, email pop-up, chat bubble, or upsell app. Each app adds its own markup. Shopify’s <a href="https://www.shopify.com/blog/how-shopify-checkout-s-built-in-accessibility-can-increase-conversion">post on checkout accessibility</a> says the components Shopify supplies for checkout customizations are tested against its internal standard, and that app developers still need to apply accessibility best practices when they use them. Test each app on the page where it appears, and ask the developer for its accessibility documentation when it fails.</p>
+      <p>An accessibility overlay app is not a fix for the theme. Overlays sit on top of the page and do not change the code. In 2025 the FTC ordered overlay vendor accessiBe to pay $1 million over its compliance claims. See <a href="/comparisons/accessibe-vs-accessbell">accessiBe vs. AccessBell</a>.</p>
+
+      <h2 id="checkout">Shopify Checkout on a Shopify Accessibility Checklist</h2>
+      <p>Checkout runs on Shopify’s hosted code, so you cannot rewrite most of it. Shopify publishes a <a href="https://www.shopify.com/accessibility/vpat-checkout">conformance report for Shopify Checkout</a> (VPAT 2.5, WCAG edition, report date March 2026, replacing a June 2025 release). It covers WCAG 2.0, 2.1, and 2.2 at Level A and AA, and says testing combines daily automated checks, an annual manual review, and quarterly usability sessions with people with disabilities. These are the rows it marks “Partially Supports”:</p>
+      <table>
+        <caption>Shopify Checkout criteria marked “Partially Supports.” Source: Shopify, Accessibility Conformance Report, Shopify Checkout, March 2026.</caption>
+        <thead>
+          <tr>
+            <th scope="col">WCAG criterion</th>
+            <th scope="col">Level</th>
+            <th scope="col">What Shopify’s report says</th>
+          </tr>
+        </thead>
+        <tbody>
+          {checkoutRows.map((row) => (
+            <tr>
+              <th scope="row"><a href={criterionPath(row.sc)}>{row.sc} {row.name}</a></th>
+              <td>{row.level}</td>
+              <td>{row.remark}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>What you can do about it: if you change checkout colors or branding, measure text, input borders, and the focus ring against the new background, because contrast, non-text contrast, and focus visible are on the list. Decide which express wallets to show knowing the report names supplied PayPal, Venmo, and Amazon Pay controls. Keep checkout extensions and scripts to the ones you need, and test them with a keyboard. If you sell in the EU, the <a href="/blog/european-accessibility-act-technical-compliance">European Accessibility Act guide</a> covers what applies there. The <a href="/resources/wcag-2-2-checklist-for-online-stores">WCAG 2.2 checklist for online stores</a> maps the newer criteria onto a product page, a cart, and checkout.</p>
+
+      <h2 id="checklist">A Shopify Accessibility Checklist You Can Tick</h2>
+      <p>Tick these in the theme editor, then again on the live store. The ticks stay in this browser. Nothing is sent to AccessBell. This is a planning aid. It is not a conformance claim. See the <a href="/disclaimer">disclaimer</a> and the <a href="/resources">resources</a> hub this page belongs to.</p>
+      <div data-monitor-checklist data-storage-key="accessbell-shopify-checklist-v1">
+        {groups.map((group) => (
+          <fieldset class="monitor-checklist">
+            <legend>{group.legend}</legend>
+            {group.items.map((item) => (
+              <label>
+                <input type="checkbox" id={item.id} />
+                <span>{item.label}</span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+        <p data-checklist-status role="status">0 of {total} checked on this browser. Nothing is sent to AccessBell.</p>
+        <div class="monitor-actions">
+          <button class="btn btn-outline" type="button" data-checklist-reset>Clear checks on this browser</button>
+        </div>
+      </div>
+      <noscript><p>JavaScript is off, so these ticks are not saved. You can still check them while you read, or print the page. Nothing is sent to AccessBell either way.</p></noscript>
+
+      <h2 id="cannot-prove">What a Shopify Accessibility Checklist Cannot Prove</h2>
+      <p>Shopify’s help article says its guidelines alone do not guarantee an accessible store. Its checkout report says it is informational, not legal advice. The Department of Justice’s web guidance says a “clean” report does not necessarily mean everything is accessible. The W3C’s <a href="https://www.w3.org/WAI/test-evaluate/">evaluating web accessibility</a> overview says no tool alone can determine if a site meets accessibility standards.</p>
+      <p>Use the checklist to find the settings. Use a scan to see what the live HTML does. A person still checks whether the alt text describes the product, whether the cart drawer traps focus, and whether a video’s captions match the speech. <a href="/methodology">How AccessBell tests</a> separates automated results from items that need a person. The <a href="/platforms/shopify">Shopify accessibility checkers</a> and the <a href="/platforms/shopify/ada-compliance-checker">Shopify ADA compliance checker</a> run that scan on one public page.</p>
+      <p>A <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> is ${ONE_TIME.domainAudit.price} one time. It crawls up to {PLAN.urlsPerDomain} pages of the store, lists every automated issue with the fix, and includes a PDF evidence pack, a dated good-faith summary, and an accessibility statement. A <a href={ONE_TIME.pageReport.href}>Page Report</a> is ${ONE_TIME.pageReport.price} for one page, such as a product template. Neither one renews, and neither one is a promise that the store conforms to WCAG or the ADA.</p>
+      <p>Pro monitors up to {PLAN.urlsPerDomain} URLs per domain and offers guided fix suggestions, such as alt text, a button name, or the page language. Nothing is applied until you approve it. This is not an overlay. Pro is a 3-day free trial, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends. Cancel before then and you will not be charged. Prices are on the <a href="/pricing">pricing page</a>.</p>
+    </div>
+
+    <section class="section-tight" id="check-a-page" aria-labelledby="check-title">
+      <div class="container">
+        <div class="cc-prose">
+          <h2 id="check-title">Check a Shopify Page, Then Audit the Store</h2>
+          <p>Paste a public product, collection, or home page URL. The free scan lists automated issues on that page. If it finds critical or serious issues, the $79 Domain Audit checks the rest of the store in one pass.</p>
+        </div>
+        <div class="hero-checker">
+          <ScanForm id="shopify-check" buttonLabel="Scan this page">
+            <span slot="proof">Free scan of one public page, no account. <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> ${ONE_TIME.domainAudit.price} one time for up to {PLAN.urlsPerDomain} pages, or <a href="/app/signup">start a 3-day free trial</a> of Pro, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year.</span>
+          </ScanForm>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" id="scan-results" aria-live="polite" aria-busy="false" hidden>
+      <div class="container" data-results></div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="faq-title">
+      <div class="container cc-prose">
+        <h2 id="faq-title">Shopify Accessibility Checklist Questions</h2>
+        <Faq items={faqs} />
+      </div>
+    </section>
+
+    <div class="container cc-prose">
+      <SourceList ids={['shopify-themes-a11y', 'shopify-dev-a11y', 'shopify-theme-reqs', 'shopify-statement', 'shopify-vpat-checkout', 'wcag22', 'contrast-min', 'ada-web', 'ada-12181', 'wai-evaluate']} />
+      <p>Related pages: <a href="/resources">all resources</a>, the <a href="/platforms/shopify">Shopify checkers</a>, the <a href="/resources/shopify-checkout-accessibility-study">Shopify checkout accessibility study</a> plan, the <a href="/resources/squarespace-accessibility-checklist">Squarespace accessibility checklist</a>, the <a href="/resources/wix-accessibility-checklist">Wix accessibility checklist</a>, and the <a href="/wcag">WCAG library</a>.</p>
+    </div>
+  </article>
+  <CtaBand title="Scan a Shopify Page, Then Audit the Store" text="A $79 Domain Audit covers up to 500 pages once, with a prioritized fix list and a PDF evidence pack. Pro keeps the store monitored after a 3-day free trial, and applies fixes you approve. Or run a free one-page scan with no account." />
+</BaseLayout>
+<script>
+  import '../../scripts/free-scan.js';
+  import '../../scripts/monitoring-checklist.js';
+</script>

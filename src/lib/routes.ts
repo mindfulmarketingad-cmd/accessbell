@@ -30,6 +30,7 @@ const STATIC: Omit<RouteEntry, 'lastmod'>[] = [
   { path: '/resources/wcag-2-2-checklist-for-online-stores', label: 'WCAG 2.2 Checklist for Online Stores', note: 'The nine new WCAG 2.2 success criteria, mapped to product pages, carts, and checkout.', group: 'main' },
   { path: '/resources/squarespace-accessibility-checklist', label: 'Squarespace Accessibility Checklist', note: 'Squarespace editor fields for alt text, headings, contrast, focus, and checkout, mapped to WCAG 2.2.', group: 'main' },
   { path: '/resources/wix-accessibility-checklist', label: 'Wix Accessibility Checklist', note: 'What the Wix Accessibility Wizard scans, what it skips, and the WCAG 2.2 checks those tasks affect.', group: 'main' },
+  { path: '/resources/shopify-accessibility-checklist', label: 'Shopify Accessibility Checklist', note: 'Shopify theme, product page, cart drawer, app, and checkout checks from Shopify’s own docs and checkout VPAT.', group: 'main' },
   { path: '/blog', label: 'Blog', note: 'Accessibility guides and compliance insights', group: 'main' },
   { path: '/comparisons', label: 'Comparisons', note: 'AccessBell compared with other accessibility tools', group: 'main' },
   { path: '/use-cases', label: 'Use Cases', note: 'How customers use AccessBell to monitor accessibility compliance', group: 'main' },
@@ -88,6 +89,8 @@ export async function getRoutes(): Promise<RouteEntry[]> {
                   ? new Date('2026-11-12T00:00:00Z')
                 : r.path === '/resources/wix-accessibility-checklist'
                   ? new Date('2026-11-13T00:00:00Z')
+                : r.path === '/resources/shopify-accessibility-checklist'
+                  ? new Date('2026-12-09T00:00:00Z')
                   : r.path === '/tools/ada-ramp-slope-calculator'
                     ? new Date('2026-11-26T00:00:00Z')
                     : undefined,
