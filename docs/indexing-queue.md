@@ -4,7 +4,9 @@ Pages waiting for a manual Google Search Console request. Each growth run: resub
 
 Statuses: `queued` → `requested` → `indexed` (or `error` with a note).
 
-Last run (2026-11-26): sitemap resubmitted, 469 discovered pages. Confirmed indexed ("URL is on Google") on Nov 26 and removed from the table: `/blog/how-to-look-up-ada-lawsuits`, `/blog/ada-requirements-for-ramps`. `/tools/ada-ramp-slope-calculator` URL Inspection = "URL is unknown to Google"; Request Indexing returned "Quota Exceeded" (attempted 2026-11-26, kept queued, retry first next run). 0 Request Indexing succeeded, quota exceeded.
+Last run (2026-12-09): sitemap resubmitted (API 204). URL Inspection only; the API connector has no Request Indexing, so nothing was requested. `/resources/shopify-accessibility-checklist` = "URL is unknown to Google". `/blog/ada-lawsuit-what-to-do` = "Submitted and indexed", last crawl 2026-10-16 (needs a manual recrawl request for the new title). `/tools/ada-ramp-slope-calculator` = "Discovered – currently not indexed". Request these three by hand in Search Console, newest first.
+
+Previous run (2026-11-26): sitemap resubmitted, 469 discovered pages. Confirmed indexed ("URL is on Google") on Nov 26 and removed from the table: `/blog/how-to-look-up-ada-lawsuits`, `/blog/ada-requirements-for-ramps`. `/tools/ada-ramp-slope-calculator` URL Inspection = "URL is unknown to Google"; Request Indexing returned "Quota Exceeded" (attempted 2026-11-26, kept queued, retry first next run). 0 Request Indexing succeeded, quota exceeded.
 
 Previous run (2026-11-23): sitemap resubmitted, GSC showed 467 discovered pages (pre-refresh). Confirmed indexed ("URL is on Google") on Nov 23 and removed from the table: `/blog/ada-lawsuit-what-to-do`, `/blog/ada-website-lawsuits-by-industry`, `/blog/ada-lawsuits-2026`, `/blog/ada-lawsuit-process`. `/blog/how-to-look-up-ada-lawsuits` was "Discovered – currently not indexed"; Request Indexing succeeded Nov 23. 1 Request Indexing call used, no quota error.
 
@@ -12,6 +14,6 @@ Previous run (2026-11-20): sitemap resubmitted, 467 discovered; all 19 earlier b
 
 | URL | added | status | requested on | notes |
 | --- | --- | --- | --- | --- |
-| https://www.accessbell.co/resources/shopify-accessibility-checklist | 2026-12-09 | queued | | New page (Dec 9 growth run). |
-| https://www.accessbell.co/blog/ada-lawsuit-what-to-do | 2026-12-09 | queued | | Updated (Dec 9 growth run): retitled for "ada compliance lawsuit" (33 impr, pos 14.6, Nov 8–Dec 6). Request a recrawl. |
-| https://www.accessbell.co/tools/ada-ramp-slope-calculator | 2026-11-26 | queued | | New page (Nov 26 growth run). Supports /blog/ada-requirements-for-ramps (pos 11.1, 58 impr, 1 click, Oct 28–Nov 24). Nov 26: URL Inspection = "URL is unknown to Google"; Request Indexing returned "Quota Exceeded". Attempted 2026-11-26. Retry first next run. |
+| https://www.accessbell.co/resources/shopify-accessibility-checklist | 2026-12-09 | queued | | New page (Dec 9 growth run). Dec 9: URL Inspection = "URL is unknown to Google"; Request Indexing not available via API, request manually. |
+| https://www.accessbell.co/blog/ada-lawsuit-what-to-do | 2026-12-09 | queued | | Updated (Dec 9 growth run): retitled for "ada compliance lawsuit" (33 impr, pos 14.6, Nov 8–Dec 6). Dec 9: "Submitted and indexed", last crawl 2026-10-16. Request a recrawl manually. |
+| https://www.accessbell.co/tools/ada-ramp-slope-calculator | 2026-11-26 | queued | | New page (Nov 26 growth run). Supports /blog/ada-requirements-for-ramps (pos 11.1, 58 impr, 1 click, Oct 28–Nov 24). Nov 26: URL Inspection = "URL is unknown to Google"; Request Indexing returned "Quota Exceeded". Attempted 2026-11-26. Dec 9: "Discovered – currently not indexed". Retry first next run. |

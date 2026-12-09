@@ -14,7 +14,11 @@ A running record of shipped pages and conversion changes. One page and one site 
 
 **GSC supported (Nov 8–Dec 6, 2026):** `/blog/ada-lawsuit-what-to-do` had 189 impressions, 0 clicks, average position 22.8; its top queries were "ada compliance lawsuit" (33 impressions, position 14.6), "ada lawsuit" (30, 22.7), "ada claims" (7, 14.4) and "ada compliance insurance" (5, 21.8). The title did not contain "ADA compliance lawsuit", and the page did not answer the insurance question in an FAQ.
 
-**GA4 key events:** see the indexing/ops note below for whether `scan_submit`, `domain_audit_click`, `pro_trial_click`, `begin_checkout` and `trial_start` were marked as key events in GA4 (`purchase` is a key event by default).
+**GA4 key events:** marked in GA4 property 556804215 (AccessBell.co, stream G-9D58JPR6ZV) on Dec 9: `scan_submit` (once per event), `domain_audit_click` (once per session), `pro_trial_click` (once per session), `begin_checkout` (once per event) and `trial_start` (once per event). `purchase` was already a key event.
+
+**Deploy:** the push built only a preview (`dpl_5QysS6ze7vUCKeL2W7bcaxZWGfvQ`, target null), so production was built from the same commit with a Git-source production deployment (`dpl_5S4KsrBS44PK8KvWMN8sKHkLH3kY`, READY, aliased to www.accessbell.co and accessbell.co). Check the project's production branch setting in Vercel; pushes to `claude/busy-fermi-17jtrv` are not promoting on their own.
+
+**Indexing:** sitemap resubmitted (204). URL Inspection: `/resources/shopify-accessibility-checklist` = "URL is unknown to Google"; `/blog/ada-lawsuit-what-to-do` = "Submitted and indexed", last crawled Oct 16, 2026; `/tools/ada-ramp-slope-calculator` = "Discovered – currently not indexed". The Search Console connector can inspect but has no Request Indexing call, so all three stay queued for a manual request. See `docs/indexing-queue.md`.
 
 ## 2026-11-26
 
