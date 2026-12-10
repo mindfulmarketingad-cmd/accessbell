@@ -4,6 +4,7 @@ import '../styles/global.css';
 import { SITE, absoluteUrl, normalizePath } from '../config/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import DomainAuditPopup from '../components/DomainAuditPopup.astro';
 import JsonLd from '../components/JsonLd.astro';
 import Breadcrumbs, { type Crumb } from '../components/Breadcrumbs.astro';
 
@@ -36,6 +37,17 @@ const {
 
 const pathname = normalizePath(Astro.url.pathname);
 const canonical = absoluteUrl(pathname);
+
+// Slide-up Domain Audit popup: not on the Domain Audit page itself, the one-time
+// report page (where buyers land after checkout) or checkout/success/thank-you pages.
+const showAuditPopup = !(
+  pathname === '/solutions/domain-audit' ||
+  pathname.startsWith('/solutions/domain-audit/') ||
+  pathname === '/report' ||
+  pathname.startsWith('/report/') ||
+  pathname.startsWith('/app') ||
+  /(^|\/)(checkout|success|thank-you|thanks)(\/|$)/.test(pathname)
+);
 const imageUrl = new URL(image, SITE.url).toString();
 
 const crumbs: Crumb[] | undefined = breadcrumbs ? [{ label: 'Home', href: '/' }, ...breadcrumbs] : undefined;
@@ -141,5 +153,6 @@ graph.push(...schema);
       <slot />
     </main>
     <Footer />
+    {showAuditPopup && <DomainAuditPopup />}
   </body>
 </html>

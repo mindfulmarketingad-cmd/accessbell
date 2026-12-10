@@ -1,0 +1,206 @@
+---
+// Slide-up Domain Audit offer, site-wide on marketing pages (included from BaseLayout,
+// which skips /solutions/domain-audit, /report and checkout/success pages). Account and
+// auth pages use AppLayout/AuthLayout, so they never get it.
+// The checkout needs an email and a domain (POST /api/one-time-checkout), so the CTA
+// goes to the purchase form at /solutions/domain-audit#buy instead of duplicating it.
+import { ONE_TIME, PLAN } from '../data/pricing';
+---
+<div
+  class="da-popup"
+  role="dialog"
+  aria-label={`New: Domain Audit, $${ONE_TIME.domainAudit.price} one time`}
+  data-da-popup
+  data-cta-location="domain_audit_popup"
+  hidden
+>
+  <button type="button" class="da-popup-close" aria-label="Close the Domain Audit offer" data-da-popup-close>
+    <span aria-hidden="true">×</span>
+  </button>
+  <p class="da-popup-title"><span class="da-popup-badge">New</span> Domain Audit: ${ONE_TIME.domainAudit.price}, one time</p>
+  <p class="da-popup-desc">Up to {PLAN.urlsPerDomain} pages tested against WCAG 2.2 AA, with every issue, its fix, and a PDF evidence pack.</p>
+  <a class="btn btn-accent da-popup-cta" href={`${ONE_TIME.domainAudit.href}#buy`} data-da-popup-cta>Buy the Domain Audit — ${ONE_TIME.domainAudit.price}</a>
+</div>
+
+<style>
+  /* Fixed and out of flow, so showing it never shifts the page (no CLS).
+     Parked below the viewport until .is-open; visibility keeps it out of the
+     tab order and the accessibility tree while hidden. */
+  .da-popup {
+    position: fixed;
+    z-index: 45;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    display: grid;
+    gap: 8px;
+    padding: 16px 52px 16px 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: 0 8px 32px rgb(34 38 47 / 0.22);
+    transform: translateY(calc(100% + 32px));
+    visibility: hidden;
+    transition: transform 0.4s ease, visibility 0s linear 0.4s;
+  }
+  .da-popup[hidden] { display: none; }
+  .da-popup.is-open {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform 0.4s ease, visibility 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .da-popup,
+    .da-popup.is-open { transition: none; }
+  }
+  /* Wider screens: a card at the bottom-left. The visitor accessibility-preferences
+     button (AccessBellFix, when the site owner turns it on) sits bottom-right. */
+  @media (min-width: 720px) {
+    .da-popup {
+      left: 24px;
+      right: auto;
+      bottom: 24px;
+      width: 400px;
+    }
+  }
+  .da-popup p { margin: 0; }
+  .da-popup-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink-900);
+  }
+  .da-popup-badge {
+    display: inline-block;
+    margin-right: 4px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--sage-800);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    vertical-align: 2px;
+  }
+  .da-popup-desc {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .da-popup-cta {
+    justify-self: start;
+    margin-top: 4px;
+  }
+  .da-popup-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink-700);
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .da-popup-close:hover { background: var(--surface); color: var(--ink-900); }
+</style>
+
+<script>
+  // Shows the popup after 12 s on the page or 50% scroll (whichever comes first),
+  // unless it was closed or clicked in the last 7 days (localStorage).
+  const KEY = 'ab_da_popup_hidden_until';
+  const HIDE_MS = 7 * 24 * 60 * 60 * 1000;
+  const DELAY_MS = 12000;
+  const SCROLL_RATIO = 0.5;
+
+  const popup = document.querySelector<HTMLElement>('[data-da-popup]');
+  if (popup) {
+    const readUntil = () => {
+      try { return Number(localStorage.getItem(KEY)) || 0; } catch { return 0; }
+    };
+    const remember = () => {
+      try { localStorage.setItem(KEY, String(Date.now() + HIDE_MS)); } catch { /* storage blocked */ }
+    };
+    const track = (name: string) => {
+      try {
+        const w = window as any;
+        const g = w.gtag || function () { (w.dataLayer = w.dataLayer || []).push(arguments); };
+        g('event', name, { send_to: 'G-9D58JPR6ZV', page_path: location.pathname });
+      } catch { /* analytics blocked */ }
+    };
+
+    let timer = 0;
+    let shown = false;
+
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      if (max > 0 && window.scrollY / max >= SCROLL_RATIO) show();
+    };
+
+    const stopWaiting = () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
+    };
+
+    function hide(reason: 'close' | 'escape' | 'click') {
+      if (!popup || popup.hidden) return;
+      remember();
+      const hadFocus = popup.contains(document.activeElement);
+      popup.classList.remove('is-open');
+      // Sticky Domain Audit bar / blog sticky CTA: undo the hiding (and its spacing).
+      document.body.classList.remove('da-popup-visible');
+      const finish = () => {
+        popup.hidden = true;
+        if (hadFocus) {
+          const main = document.getElementById('main');
+          main?.focus({ preventScroll: true });
+        }
+      };
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || reason === 'click') finish();
+      else window.setTimeout(finish, 420);
+    }
+
+    function show() {
+      if (!popup || shown || Date.now() < readUntil()) return;
+      shown = true;
+      stopWaiting();
+      // Hide any sticky bottom bar while the popup is up (visibility only, so the
+      // body's bottom padding stays and nothing shifts).
+      const bars = Array.from(document.querySelectorAll<HTMLElement>('.sticky-cta')).filter((b) => !b.hidden && getComputedStyle(b).display !== 'none');
+      popup.hidden = false;
+      if (bars.length) document.body.classList.add('da-popup-visible');
+      // Next frame so the slide-up transition runs from the parked position.
+      requestAnimationFrame(() => requestAnimationFrame(() => popup.classList.add('is-open')));
+      track('domain_audit_popup_view');
+    }
+
+    if (Date.now() >= readUntil()) {
+      timer = window.setTimeout(show, DELAY_MS);
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    popup.querySelector('[data-da-popup-close]')?.addEventListener('click', () => hide('close'));
+    popup.querySelector('[data-da-popup-cta]')?.addEventListener('click', () => {
+      track('domain_audit_popup_click');
+      hide('click');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && shown && !popup.hidden) hide('escape');
+    });
+    // Another tab closed it: don't show it here either.
+    window.addEventListener('storage', (e) => {
+      if (e.key === KEY && Date.now() < readUntil()) {
+        if (shown) hide('close'); else stopWaiting();
+      }
+    });
+  }
+</script>

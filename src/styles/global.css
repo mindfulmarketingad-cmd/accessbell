@@ -9406,3 +9406,12 @@ body.has-sticky-audit { padding-bottom: 5rem; }
   cursor: pointer;
 }
 .sticky-cta-close:hover { color: var(--ink-900, #22262f); }
+
+/* Slide-up Domain Audit popup (src/components/DomainAuditPopup.astro): while it is
+   visible, hide any sticky bottom Domain Audit bar so the two offers don't stack.
+   The bar is position: fixed, so hiding it with visibility keeps the body's bottom
+   padding and causes no layout shift. The bar returns when the popup is closed. */
+body.da-popup-visible .sticky-cta {
+  visibility: hidden;
+  pointer-events: none;
+}
