@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import { postPath } from '../../../lib/posts';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import StickyAuditBar from '../../../components/StickyAuditBar.astro';
 import Icon from '../../../components/Icon.astro';
 import Faq from '../../../components/Faq.astro';
 import CtaBand from '../../../components/CtaBand.astro';
@@ -159,4 +160,5 @@ const schema = [
   </section>
 
   <CtaBand />
+  <StickyAuditBar />
 </BaseLayout>

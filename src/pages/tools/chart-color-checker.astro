@@ -2,6 +2,7 @@
 import CtaBand from '../../components/CtaBand.astro';
 import MoreTools from '../../components/MoreTools.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import StickyAuditBar from '../../components/StickyAuditBar.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import { faqSchema, type FaqItem } from '../../lib/schema';
@@ -142,6 +143,7 @@ const schema = [
   <MoreTools current="/tools/chart-color-checker" />
 
   <CtaBand title="Check Every Chart on Your Site" text="A $79 Domain Audit scans up to 500 pages once and lists the fixes, including contrast and missing text alternatives. Pro keeps checking every automated WCAG rule every day after a 3-day free trial." />
+  <StickyAuditBar />
 </BaseLayout>
 <script>
   import '../../scripts/chart-color-checker.js';

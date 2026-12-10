@@ -132,3 +132,5 @@ AccessBell keeps the dated record a lawyer needs as you work, so you do not have
 5. **Share it.** Each package carries a record ID and a SHA-256 fingerprint, so your lawyer can check it has not been changed. The [Compliance Vault help article](/resources/help-center/scans-and-reports/compliance-vault) walks through the export.
 
 AccessBell provides the automated testing and the dated record. For a lawsuit, pair it with manual testing of your key journeys by your team or an independent auditor. No tool can make a website 100% compliant or guarantee the outcome of a case. What it can do is give your lawyer clear, dated facts to work with. Start with the [free ADA compliance checker](/tools/ada-compliance-checker).
+
+Comparing audit options before you hire anyone? See [website accessibility audit cost](/blog/website-accessibility-audit-cost).

@@ -1,17 +1,24 @@
 ---
 title: 'WCAG 1.4.3 Contrast (Minimum) Explained in Plain English'
-seoTitle: 'WCAG 1.4.3 Contrast (Minimum) Explained'
-description: 'WCAG 1.4.3 Contrast (Minimum) explained simply: the 4.5:1 and 3:1 ratios, what counts as large text, the exceptions, fixes and how to test your colors.'
+seoTitle: 'WCAG Contrast Ratio: 1.4.3 Minimum (4.5:1 and 3:1)'
+description: 'WCAG 1.4.3 Contrast (Minimum) in plain English: the 4.5:1 and 3:1 contrast ratios, what counts as large text, exceptions, how to fix colors and check them free.'
 pubDate: 2026-09-29
+updatedDate: 2026-12-10
 category: 'WCAG Codes Explained'
 contributors:
   - author: anton-stewart
     role: Author
 history:
+  - date: 2026-12-10
+    note: 'Retitled and rewritten meta description around the contrast ratio search, added a quick-answer table and two FAQs, and linked the free contrast checker and scan. Ratios and large-text sizes rechecked against the W3C WCAG 2.2 Recommendation.'
   - date: 2026-09-29
     note: 'First published. Checked against the W3C WCAG 2.2 Recommendation and the Understanding document for 1.4.3 Contrast (Minimum).'
 related: ['wcag-1-4-1-use-of-color', 'we-tested-10-accessibility-checker-tools', 'wcag-1-4-8-visual-presentation']
 faqs:
+  - q: 'What contrast ratio do I need to pass WCAG AA?'
+    a: 'At least 4.5:1 for normal text and 3:1 for large text (18 point, about 24 CSS pixels, or 14 point bold, about 18.66 CSS pixels bold). Icons, input borders and chart elements have a separate 3:1 requirement under 1.4.11 Non-text Contrast.'
+  - q: 'How do I check the contrast ratio of my colors?'
+    a: 'Enter the text color and background color in the free WCAG color contrast checker at /tools/contrast-checker, which shows the ratio and whether it passes for normal text, large text and UI components. To find failing text across a real page, run a free AccessBell scan.'
   - q: 'What level is WCAG 1.4.3 Contrast (Minimum)?'
     a: 'Level AA. It has been part of WCAG since version 2.0, so it applies to every site that aims for WCAG 2.0, 2.1 or 2.2 Level AA, the level most accessibility laws point to.'
   - q: 'What contrast ratio does 1.4.3 Contrast (Minimum) require?'
@@ -23,6 +30,16 @@ faqs:
 ---
 
 **1.4.3 Contrast (Minimum)** is the WCAG success criterion that makes sure text stands out clearly from its background. Normal text needs a contrast ratio of at least **4.5:1**, and large text at least **3:1**. Light gray text on white, white text on a pale photo and faint placeholder text are among the most common accessibility failures on the web. This guide explains WCAG 1.4.3 Contrast (Minimum) in plain English: the ratios, what counts as large text, the exceptions, how to fix low contrast and how to test your colors.
+
+**Quick answer:** to pass WCAG 2.2 Level AA, text needs a contrast ratio of at least 4.5:1 against its background, or 3:1 if it is large text.
+
+| Text | Minimum ratio (Level AA) | Example that passes |
+| --- | --- | --- |
+| Normal text (under 18 pt, or under 14 pt bold) | 4.5:1 | `#767676` on white (4.5:1) |
+| Large text (18 pt and up, or 14 pt bold and up) | 3:1 | `#949494` on white (3.0:1) |
+| Logos, disabled controls, decorative text | No requirement | n/a |
+
+Check any pair of colors with the free [WCAG color contrast checker](/tools/contrast-checker), or [scan a live page](/#scan) to find every low-contrast element on it.
 
 > **The official wording:** "The visual presentation of text and images of text has a contrast ratio of at least 4.5:1", except that large text needs at least 3:1, and incidental text and logotypes have no contrast requirement. ([W3C, WCAG 2.2](https://www.w3.org/TR/WCAG22/#contrast-minimum))
 
@@ -148,6 +165,6 @@ For a quick reference, see our [1.4.3 Contrast (Minimum) page](/wcag/1-4-3-contr
 - [1.4.1 Use of Color](/wcag/1-4-1-use-of-color): color is never the only way information is shown.
 - [1.4.8 Visual Presentation](/wcag/1-4-8-visual-presentation): people can choose their own text and background colors.
 
-Want to find low-contrast text across a page in seconds? [Run a free WCAG scan](/#scan), then check text on images by hand.
+Want to find low-contrast text across a page in seconds? [Run a free WCAG scan](/#scan), then check text on images by hand. Contrast failures usually sit in shared templates and theme colors, so they repeat on every page: a [$79 Domain Audit](/solutions/domain-audit) tests up to 500 pages once and lists every low-contrast element with its fix, and [Pro](/app/signup) rechecks daily after a 3-day free trial.
 
 Builders put colors in global settings, so one fix can correct a whole site. See the [Elementor accessibility checker](/platforms/elementor/accessibility-checker), [Divi accessibility checker](/platforms/divi/accessibility-checker), [Wix accessibility checker](/platforms/wix/accessibility-checker) and [Squarespace accessibility checker](/platforms/squarespace/accessibility-checker) checkers.

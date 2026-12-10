@@ -9387,3 +9387,22 @@ img.platform-logo-lg {
   color: inherit;
 }
 .scan-handoff[hidden] { display: none; }
+
+/* Dismissible Domain Audit bar on tool and platform pages: shown at every width. */
+.sticky-cta-all[hidden] { display: none; }
+@media (min-width: 1040px) {
+  .sticky-cta-all:not([hidden]) { display: flex; }
+}
+body.has-sticky-audit { padding-bottom: 5rem; }
+.sticky-cta-close {
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-500);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.sticky-cta-close:hover { color: var(--ink-900, #22262f); }

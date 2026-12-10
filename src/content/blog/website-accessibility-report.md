@@ -134,3 +134,5 @@ Most automated tools, including AccessBell, label each issue as critical, seriou
 - **No scope or dates.** A report without a date, a standard and a list of pages tested is hard for anyone to rely on.
 - **Listing issues without locations.** "Some images lack alt text" does not help a developer. Give the page and the element.
 - **Never updating it.** A report describes the site on the day it was tested. Retest after major changes and keep the history.
+
+Not sure what a full test should cost? See [website accessibility audit cost](/blog/website-accessibility-audit-cost) for what drives the price and what to ask for in a quote.

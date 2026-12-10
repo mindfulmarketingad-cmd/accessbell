@@ -2,6 +2,7 @@
 import { getEntry, getEntries } from 'astro:content';
 import { postPath } from '../../lib/posts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import StickyAuditBar from '../../components/StickyAuditBar.astro';
 import Icon from '../../components/Icon.astro';
 import ScanForm from '../../components/ScanForm.astro';
 import Faq from '../../components/Faq.astro';
@@ -218,6 +219,7 @@ const schema = [
   <MoreTools current={checkerPath(c)} />
 
   <CtaBand />
+  <StickyAuditBar />
 </BaseLayout>
 <script>
   import '../../scripts/free-scan.js';

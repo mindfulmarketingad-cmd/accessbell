@@ -14,6 +14,8 @@ Previous run (2026-11-20): sitemap resubmitted, 467 discovered; all 19 earlier b
 
 | URL | added | status | requested on | notes |
 | --- | --- | --- | --- | --- |
+| https://www.accessbell.co/blog/website-accessibility-audit-cost | 2026-12-10 | queued | | New page (Dec 10 growth run). |
+| https://www.accessbell.co/wcag/1-4-3-contrast-minimum | 2026-12-10 | queued | | Updated (Dec 10 growth run): new title, meta, quick-answer table, FAQs. 118 impr, pos 10.0, 0 clicks (Nov 12–Dec 9). Request a recrawl manually. |
 | https://www.accessbell.co/resources/shopify-accessibility-checklist | 2026-12-09 | queued | | New page (Dec 9 growth run). Dec 9: URL Inspection = "URL is unknown to Google"; Request Indexing not available via API, request manually. |
 | https://www.accessbell.co/blog/ada-lawsuit-what-to-do | 2026-12-09 | queued | | Updated (Dec 9 growth run): retitled for "ada compliance lawsuit" (33 impr, pos 14.6, Nov 8–Dec 6). Dec 9: "Submitted and indexed", last crawl 2026-10-16. Request a recrawl manually. |
 | https://www.accessbell.co/tools/ada-ramp-slope-calculator | 2026-11-26 | queued | | New page (Nov 26 growth run). Supports /blog/ada-requirements-for-ramps (pos 11.1, 58 impr, 1 click, Oct 28–Nov 24). Nov 26: URL Inspection = "URL is unknown to Google"; Request Indexing returned "Quota Exceeded". Attempted 2026-11-26. Dec 9: "Discovered – currently not indexed". Retry first next run. |

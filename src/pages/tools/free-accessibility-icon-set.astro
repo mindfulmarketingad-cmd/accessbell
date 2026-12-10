@@ -2,6 +2,7 @@
 import CtaBand from '../../components/CtaBand.astro';
 import MoreTools from '../../components/MoreTools.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import StickyAuditBar from '../../components/StickyAuditBar.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import { faqSchema, type FaqItem } from '../../lib/schema';
@@ -152,6 +153,7 @@ const schema = [
   <MoreTools current="/tools/free-accessibility-icon-set" />
 
   <CtaBand />
+  <StickyAuditBar />
 </BaseLayout>
 <script>
   import '../../scripts/icon-set.js';

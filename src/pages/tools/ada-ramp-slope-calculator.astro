@@ -3,6 +3,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import MoreTools from '../../components/MoreTools.astro';
 import ScanForm from '../../components/ScanForm.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import StickyAuditBar from '../../components/StickyAuditBar.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import { faqSchema, type FaqItem } from '../../lib/schema';
@@ -200,6 +201,7 @@ const schema = [
 
   <MoreTools current={PATH} />
   <CtaBand title="Scan the Website, Then Keep It Fixed" text={`The ramp calculator does not test a website. A free scan checks one public page. A Domain Audit is $${ONE_TIME.domainAudit.price} once: up to ${PLAN.urlsPerDomain} pages and a prioritized fix list. Pro keeps that work going after a 3-day free trial.`} />
+  <StickyAuditBar />
 </BaseLayout>
 <script>
   import '../../scripts/ramp-calculator.js';

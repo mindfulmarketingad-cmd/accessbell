@@ -154,3 +154,5 @@ A site that passes today can fail next week. A new product, a theme update, a pl
 | Records | Dates of testing and fixes | n/a |
 
 Start with Step 2 now: [run a free scan](/#scan) of your home page and see what it finds.
+
+Want a whole-site test after your first check? Read [how much a website accessibility audit costs](/blog/website-accessibility-audit-cost), or go straight to the [$79 Domain Audit](/solutions/domain-audit).

@@ -1,0 +1,24 @@
+---
+import { ONE_TIME, PLAN } from '../data/pricing';
+---
+<div class="sticky-cta sticky-cta-all" role="complementary" aria-label="Get a Domain Audit" data-sticky-audit hidden>
+  <p><strong>Domain Audit — ${ONE_TIME.domainAudit.price}, one time.</strong> <span>Scan up to {PLAN.urlsPerDomain} pages, with fixes. Pro keeps it fixed: 3-day free trial, then ${PLAN.price}/month.</span></p>
+  <a class="btn btn-accent btn-sm" href={ONE_TIME.domainAudit.href}>Get the audit</a>
+  <button type="button" class="sticky-cta-close" aria-label="Dismiss this offer" data-sticky-audit-close>×</button>
+</div>
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-sticky-audit]');
+  if (bar) {
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem('ab_sticky_audit') === '1'; } catch {}
+    if (!dismissed) {
+      bar.hidden = false;
+      document.body.classList.add('has-sticky-audit');
+    }
+    bar.querySelector('[data-sticky-audit-close]')?.addEventListener('click', () => {
+      bar.hidden = true;
+      document.body.classList.remove('has-sticky-audit');
+      try { sessionStorage.setItem('ab_sticky_audit', '1'); } catch {}
+    });
+  }
+</script>
