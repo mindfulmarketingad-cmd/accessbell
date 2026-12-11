@@ -1,13 +1,16 @@
 ---
 title: '5 Best ADA Compliance Software for Small Businesses (Updated 2026)'
-seoTitle: 'Best ADA Compliance Software for Small Business'
-description: 'The 5 best ADA compliance software for small businesses in 2026: AccessBell, AccessibilityChecker.org, AudioEye, UserWay and accessiBe, by price and features.'
+seoTitle: 'ADA Compliance Software for Small Business, 2026'
+description: 'ADA compliance software for small businesses in 2026: what accessibility compliance software checks, how to choose a tool, and five options compared by price.'
 pubDate: 2026-10-01
+updatedDate: 2026-12-11
 category: 'Comparisons'
 contributors:
   - author: joseph-edwards
     role: Author
 history:
+  - date: 2026-12-11
+    note: 'Retitled the title tag around ADA compliance software, added a section on what accessibility compliance software and rule-checking software do (W3C evaluation tools, WCAG-EM, ADA.gov), expanded the how-to-choose checklist, and added two FAQs. accessiBe price rechecked on accessibe.com ($490/year for up to 5,000 visits) and the FTC order checked against the April 21, 2025 Decision and Order, Docket C-4817, $1,000,000. AccessibilityChecker.org Lite rechecked at $69 per domain per month billed annually for 25 URLs. UserWay and AudioEye dollar figures were not on a vendor pricing page we could read on this date, so those lines stay as of September 2026. The at-a-glance graphic was left as published because no starting price in it changed.'
   - date: 2026-10-01
     note: 'First published. Prices checked against each vendor''s pricing page where one is published, otherwise against software directories such as Capterra, as of September 2026. Lawsuit figures from Seyfarth Shaw and UsableNet''s 2025 reports.'
 related: ['digital-accessibility-platforms', '5-accessibe-alternatives', 'ada-website-compliance-guide']
@@ -15,16 +18,20 @@ faqs:
   - q: 'What is the best ADA compliance software for small businesses?'
     a: 'For most small businesses, AccessBell is the best fit: it monitors up to 500 pages per domain against WCAG, shows the exact code to fix, checks PDFs and keeps dated evidence of your work in its Compliance Vault, for a flat $29 per domain per month or $199 per year. Overlay widgets cost as much or more and do not fix your code.'
   - q: 'How much does ADA compliance software cost for a small business?'
-    a: 'It varies widely. AccessBell is $29 per domain per month or $199 per year. AccessibilityChecker.org starts at $69 per month billed annually. Overlay widgets such as UserWay and accessiBe start at about $490 per year, and accessiBe rises with your traffic. AudioEye lists several tiers, and managed plans cost more.'
+    a: 'It varies widely. AccessBell is $29 per domain per month or $199 per year. AccessibilityChecker.org’s Lite plan is $69 per domain per month, billed annually, for up to 25 URLs (its pricing page, checked December 11, 2026). accessiBe’s pricing page lists $490 per year, or $59 per month, for up to 5,000 visits a month, then higher tiers as traffic grows (checked December 11, 2026). UserWay’s paid plans were listed from $490 per year on Capterra as of September 2026. UserWay’s own pricing page did not show a dollar amount when rechecked on December 11, 2026. AudioEye’s pricing page could not be loaded that day, so the earlier directory figure is unchanged.'
   - q: 'Do accessibility widgets make a website ADA compliant?'
     a: 'No. A widget runs in the visitor''s browser and cannot rebuild missing labels, headings or keyboard support in your code. In 2025 the FTC ordered accessiBe to pay $1 million over claims that its widget could make any website compliant, and sites using widgets continued to be sued.'
   - q: 'Is there free ADA compliance software?'
     a: 'There are free checkers, including AccessBell''s free scan, WAVE and Google Lighthouse, which test one page at a time. They are a good start, but they do not monitor your whole site, alert you when something breaks or keep a record of your fixes.'
   - q: 'Is ADA compliance software enough to avoid a lawsuit?'
     a: 'No software can guarantee that. Automated tools find many, but not all, accessibility barriers, so you also need to fix what they find and test key tasks by hand. A documented, ongoing process, with scan history and a log of fixes, is the strongest position to be in if you receive a demand letter.'
+  - q: 'What is accessibility compliance software?'
+    a: 'Accessibility compliance software checks a website against accessibility rules, usually WCAG, and reports what failed. Automated rule checks find code-level problems such as a missing alt attribute, low contrast, or a field with no label. They do not decide that a page is fully compliant. ADA.gov says automated checkers can be helpful tools but need to be used carefully, and that a clean report does not necessarily mean everything is accessible.'
+  - q: 'What does accessibility rule-checking software catch?'
+    a: 'A rule is an automated check, such as the axe-core rules AccessBell runs: a missing alt attribute, text below the contrast ratio, an empty button, or a field with no label. The W3C says evaluation tools assist a review and can be inaccurate, so a person still tests key tasks with a keyboard. A free AccessBell scan runs those checks on one public page. A Domain Audit is $79 one time for up to 500 pages.'
 ---
 
-**ADA compliance software** helps small businesses find and fix the website barriers that lead to accessibility lawsuits: missing alt text, unlabeled form fields, low contrast and buttons a keyboard cannot reach. The best ADA compliance software for small businesses does this continuously, shows you exactly what to fix and keeps a record you can point to if a demand letter arrives. We compared five popular options by features, pricing and free resources. [AccessBell](/) is our tool and our top pick, and we explain below where each of the others fits.
+**ADA compliance software** helps small businesses find and fix the website barriers that lead to accessibility lawsuits: missing alt text, unlabeled form fields, low contrast and buttons a keyboard cannot reach. This kind of **accessibility compliance software** is rule-checking software. It runs automated checks against WCAG and lists what failed. The best ADA compliance software for small businesses does this continuously, shows you exactly what to fix, and keeps a record you can point to if a demand letter arrives. We compared five popular options by features, pricing, and free resources. [AccessBell](/) is our tool and our top pick, and we explain below where each of the others fits.
 
 <figure>
   <img src="/blog/best-ada-compliance-software-for-small-businesses/at-a-glance.svg" width="960" height="520" alt="The 5 best ADA compliance software for small businesses compared by type and starting price. 1, AccessBell: a scanner that fixes code, with monitoring and evidence, $29 a month or $199 a year per domain. 2, AccessibilityChecker.org: a scanner with AI-assisted fixes, from $69 a month billed annually. 3, AudioEye: automated fixes plus managed services, tiered plans. 4, UserWay: an overlay widget with a free tier, paid plans from $490 a year. 5, accessiBe: an overlay widget priced by traffic, from $490 a year.">
@@ -36,6 +43,21 @@ faqs:
 Small businesses are the main target of website accessibility lawsuits. Plaintiffs filed **3,117 website accessibility lawsuits in U.S. federal court in 2025**, up 27% from 2024 ([Seyfarth Shaw](https://www.adatitleiii.com/2026/03/federal-court-website-accessibility-lawsuit-filings-bounce-back-in-2025/)), and UsableNet found that **64% of the companies sued in the first half of 2025 had annual revenue under $25 million** ([UsableNet](https://blog.usablenet.com/2025-midyear-accessibility-lawsuit-report-key-legal-trends)).
 
 The Department of Justice says businesses open to the public must make their websites accessible to people with disabilities ([ADA.gov web guidance](https://www.ada.gov/resources/web-guidance/)). Courts and settlements usually measure that against the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA. ADA compliance software is how a small team without an accessibility specialist keeps up.
+
+## What Accessibility Compliance Software and Rule-Checking Software Do
+
+Accessibility compliance software, the kind of tool people also search for as accessibility rule checking software, runs automated rules against a page's code. A rule is a yes-or-no check a program can make, such as "this image has no alt attribute" or "this text is below 4.5:1 against its background." AccessBell runs [axe-core](https://github.com/dequelabs/axe-core) rules in a real Chrome browser. Deque publishes the [rule descriptions](https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md).
+
+Those checks are not the whole of WCAG. The W3C's guide to [selecting web accessibility evaluation tools](https://www.w3.org/WAI/test-evaluate/tools/selecting/) says some tools check one page and others check a whole site, that tools can produce inaccurate results, and that they assist an evaluation rather than finish it. The W3C's [WCAG-EM overview](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/) is the procedure for judging conformance: define the scope, explore the site, select a sample when you cannot test every page, evaluate that sample, and report the findings. Rule-checking software covers the automated part of that evaluation. A person still checks whether alt text describes the image, whether the focus order makes sense, and whether an error message is understandable.
+
+ADA.gov's [web guidance](https://www.ada.gov/resources/web-guidance/) (March 18, 2022) says automated checkers and overlays "can be helpful tools" but "need to be used carefully," and that pairing a manual check with automated checkers gives a better sense of a website's accessibility. The same page says a "clean" report does not necessarily mean everything is accessible. Read [automated vs manual accessibility testing](/blog/automated-vs-manual-accessibility-testing) for which checks fall on which side, and [what a website accessibility audit costs](/blog/website-accessibility-audit-cost) if you are comparing software with a manual audit.
+
+| What rule-checking software can flag | What a person still has to judge |
+| --- | --- |
+| A missing alt attribute, an empty button, or a field with no label | Whether the alt text, button name, or label is accurate |
+| Text contrast below the ratio in the rule | Whether color is the only way information is shown |
+| A missing page language or page title | Whether the reading order and headings make sense |
+| Some ARIA mistakes, such as a broken reference | Whether a status message was announced, and whether a keyboard path has a trap |
 
 ## How We Chose the Best ADA Compliance Software for Small Businesses
 
@@ -85,7 +107,7 @@ A [free website accessibility scan](/#scan), a [free PDF accessibility checker](
 
 AccessibilityChecker.org is a scanner, like AccessBell, not an overlay. It adds SmartFix, which suggests AI-written fixes for supported issues that you review before they go live, a generated accessibility statement and exportable audit records.
 
-- **Pricing:** from $69 per month billed annually for up to 25 URLs, with larger plans for bigger sites.
+- **Pricing:** $69 per domain per month, billed annually, for up to 25 URLs on the Lite plan, from [AccessibilityChecker.org's pricing page](https://www.accessibilitychecker.org/pricing/), checked December 11, 2026. Larger plans cover more URLs.
 - **Free resources:** a free scan and a 7-day free trial.
 - **Watch out for:** the entry plan covers far fewer pages than AccessBell's 500 per domain, at more than twice the monthly price.
 
@@ -115,9 +137,9 @@ UserWay is an accessibility overlay: a widget that changes how your page looks a
 
 accessiBe's accessWidget is the best-known accessibility overlay. It uses AI to adjust your page in the visitor's browser and offers a visitor toolbar.
 
-- **Pricing:** priced by monthly website visits, from $490 per year for up to 5,000 visits a month, rising to $1,490 and $3,990 per year for higher traffic ([accessiBe pricing](https://accessibe.com/pricing/accesswidget)).
+- **Pricing:** priced by monthly website visits. On [accessiBe's pricing page](https://accessibe.com/pricing/accesswidget), checked December 11, 2026, Micro is $490 per year ($59 per month) for up to 5,000 visits a month, Growth is $1,490 per year for up to 30,000 visits, and Scale is $3,990 per year for up to 100,000 visits.
 - **Free resources:** a free scanner and published guides.
-- **Watch out for:** the FTC ordered accessiBe to [pay $1 million](https://www.ftc.gov/news-events/news/press-releases/2025/04/ftc-approves-final-order-requiring-accessibe-pay-1-million) over claims that its widget could make any website compliant. See our [accessiBe alternative](/comparisons/accessibe-vs-accessbell) guide.
+- **Watch out for:** On April 21, 2025 the FTC issued a final [Decision and Order](https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf) (Docket No. C-4817) requiring accessiBe to pay $1,000,000. The order says accessiBe must not claim that accessWidget can make any website compliant with WCAG, or keep it compliant automatically as the site changes, unless the claim is non-misleading and backed by competent and reliable evidence. The older FTC press-release URL for this order now returns "not found." See our [accessiBe alternative](/comparisons/accessibe-vs-accessbell) guide.
 
 **Best for:** we do not recommend relying on it for compliance. If you already use it, pair it with a scanner that shows you what to fix in your code.
 
@@ -153,16 +175,26 @@ accessiBe's accessWidget is the best-known accessibility overlay. It uses AI to 
 | UserWay | Free widget, free scan |
 | accessiBe | Free scan, guides |
 
+<p class="compare-next" data-cta-location="comparison_table"><strong>Check your own site, not only the table.</strong> The free scan tests one public page. A <a href="/solutions/domain-audit">Domain Audit is $79</a>, one time, for up to 500 pages, with every issue and its fix. To keep it fixed, <a href="/app/signup">start a 3-day Pro trial</a>, then $29 per domain per month or $199 per year.</p>
+
 ## How to Choose ADA Compliance Software for Your Small Business
 
-1. **Run a free scan first.** [Scan your site](/#scan) to see how many issues you are starting with.
-2. **Choose a tool that changes your code.** Overlays can help some visitors, but lawsuits are about the barriers in your site. Our [ADA website compliance guide](/blog/ada-website-compliance-guide) explains what to fix first.
-3. **Make sure it monitors, not just scans once.** Every new product, post or plugin can add a barrier.
-4. **Keep evidence.** If you ever receive a demand letter, dated records of your testing and fixes matter. Read [what happens after being sued for ADA website compliance](/blog/what-happens-after-being-sued-for-ada-website-compliance).
-5. **Check the price at your size.** Traffic-based pricing can climb as you grow; per-domain pricing stays predictable.
+Use this checklist before you pay for ADA compliance software. It works on any tool in the tables above, including AccessBell.
+
+1. **Name the engine and the standard.** Ask which rules run, for example axe-core, and which WCAG version and level they map to. ADA compliance tools that will not say what they check are not something you can audit.
+2. **Ask what it cannot check.** Rule-checking software misses judgments. The vendor should say so. ADA.gov says a clean automated report is not proof of access.
+3. **Choose a tool that changes your code.** Overlays can help some visitors, but lawsuits are about the barriers in your site. Our [ADA website compliance guide](/blog/ada-website-compliance-guide) explains what to fix first.
+4. **Make sure it monitors, not just scans once.** Every new product, post, or plugin can add a barrier.
+5. **Keep evidence.** If you ever receive a demand letter, dated records of your testing and fixes matter. Read [what happens after being sued for ADA website compliance](/blog/what-happens-after-being-sued-for-ada-website-compliance).
+6. **Run a free scan first.** [Scan one page](/#scan) and see whether the findings match what you can see in the page source.
+7. **Check the price at your size.** Traffic-based pricing can climb as you grow. Per-domain pricing stays predictable. A [Domain Audit](/solutions/domain-audit) is $79 one time for up to 500 pages if you want the automated findings before a subscription.
+
+## Scan, a Domain Audit, or Pro
+
+[Scan one public page free](/#scan). No account. For the rest of the site, a [Domain Audit](/solutions/domain-audit) is $79 one time for up to 500 pages, with every automated issue, its fix, and a PDF evidence pack. It is an automated report, not a law-firm audit and not a promise of compliance. To keep the site checked, [start a 3-day free trial](/app/signup) of Pro, then $29 per domain per month or $199 per year. A card is added at checkout, and you are not charged until the trial ends.
 
 Need expert audits as well? See our comparison of [digital accessibility platforms with ongoing monitoring and audits](/blog/digital-accessibility-platforms), or compare the [best website accessibility testing software](/blog/best-website-accessibility-testing-software) for development teams.
 
-Not sure where to start? Scan your site with the [Shopify accessibility checker](/platforms/shopify/accessibility-checker), [WooCommerce accessibility checker](/platforms/woocommerce/accessibility-checker), [Wix accessibility checker](/platforms/wix/accessibility-checker) or [Squarespace accessibility checker](/platforms/squarespace/accessibility-checker) checker, or see [every platform checker](/platforms).
+Not sure where to start? If the store runs on WooCommerce, work through the [WooCommerce accessibility checklist](/resources/woocommerce-accessibility-checklist). Or scan with the [Shopify accessibility checker](/platforms/shopify/accessibility-checker), [WooCommerce accessibility checker](/platforms/woocommerce/accessibility-checker), [Wix accessibility checker](/platforms/wix/accessibility-checker), or [Squarespace accessibility checker](/platforms/squarespace/accessibility-checker), or see [every platform checker](/platforms).
 
 Want the head-to-head detail? Read [AudioEye vs. AccessBell](/comparisons/audioeye-vs-accessbell), [UserWay vs. AccessBell](/comparisons/userway-vs-accessbell) and [accessiBe vs. AccessBell](/comparisons/accessibe-vs-accessbell), or browse [all comparisons](/comparisons).

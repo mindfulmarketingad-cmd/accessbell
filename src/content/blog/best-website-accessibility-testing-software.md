@@ -147,6 +147,8 @@ Siteimprove bundles accessibility testing with SEO, content quality, analytics a
 | Pope Tech | Free 25-page plan, blog and training |
 | Siteimprove | Browser extension, guides and webinars |
 
+<p class="compare-next" data-cta-location="comparison_table"><strong>See what these checks find on your site.</strong> The free scan tests one public page. A <a href="/solutions/domain-audit">Domain Audit is $79</a>, one time, for up to 500 pages, with every issue and its fix. To keep it fixed, <a href="/app/signup">start a 3-day Pro trial</a>, then $29 per domain per month or $199 per year.</p>
+
 ## How to Build a Testing Stack With These Tools
 
 The best results come from combining tools, each where it is strongest:

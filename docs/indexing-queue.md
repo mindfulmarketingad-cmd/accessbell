@@ -14,6 +14,8 @@ Previous run (2026-11-20): sitemap resubmitted, 467 discovered; all 19 earlier b
 
 | URL | added | status | requested on | notes |
 | --- | --- | --- | --- | --- |
+| https://www.accessbell.co/resources/woocommerce-accessibility-checklist | 2026-12-11 | queued | | New page (Dec 11 growth run). |
+| https://www.accessbell.co/blog/best-ada-compliance-software-for-small-businesses | 2026-12-11 | queued | | Updated (Dec 11 growth run): title, meta, rule-checking section, how-to-choose checklist, accessiBe order, FAQs. 862 impr, 0 clicks, pos 56.1 (Nov 11–Dec 10). Request a recrawl manually. |
 | https://www.accessbell.co/blog/website-accessibility-audit-cost | 2026-12-10 | queued | | New page (Dec 10 growth run). |
 | https://www.accessbell.co/wcag/1-4-3-contrast-minimum | 2026-12-10 | queued | | Updated (Dec 10 growth run): new title, meta, quick-answer table, FAQs. 118 impr, pos 10.0, 0 clicks (Nov 12–Dec 9). Request a recrawl manually. |
 | https://www.accessbell.co/resources/shopify-accessibility-checklist | 2026-12-09 | queued | | New page (Dec 9 growth run). Dec 9: URL Inspection = "URL is unknown to Google"; Request Indexing not available via API, request manually. |

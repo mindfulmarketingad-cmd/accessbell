@@ -41,6 +41,8 @@ If you are comparing **accessiBe alternatives**, you are probably here for one o
 | EqualWeb | Overlay + manual service | Partially, via paid manual service | ~$29–$39/month | None advertised |
 | AudioEye | Hybrid overlay + managed service | Partially, via paid human audit | $199–$799+/month | None advertised |
 
+<p class="compare-next" data-cta-location="comparison_table"><strong>Check your own site before you switch.</strong> The free scan tests one public page. A <a href="/solutions/domain-audit">Domain Audit is $79</a>, one time, for up to 500 pages. To keep it fixed, <a href="/app/signup">start a 3-day Pro trial</a>, then $29 per domain per month or $199 per year.</p>
+
 ## 1. AccessBell
 
 [AccessBell](/) is built around one idea: an overlay cannot fix code it never touches, so we don't sell one. Every scan runs [axe-core](https://github.com/dequelabs/axe-core) inside a real, headless Chrome browser, the same engine behind Chrome DevTools, and the report shows you the exact failing HTML and a corrected example, not a generic description. See our full [testing methodology](/methodology) for the details.

@@ -9299,6 +9299,15 @@ img.platform-logo-lg {
 .article-results {
   padding-block: 0 24px;
 }
+/* Contextual Domain Audit prompt after a comparison table in a blog post. */
+.prose .compare-next {
+  margin: 1.25rem 0 1.75rem;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--sage-700);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
 
 /* ADA ramp slope calculator */
 .ramp-updated {

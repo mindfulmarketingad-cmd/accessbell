@@ -122,6 +122,8 @@ Before comparing vendors, decide what your team actually needs. These are the fe
 | Pricing | $29/month or $199/year per domain | Custom quote | Custom quote |
 | Free trial | 3 days | Contact vendor | Contact vendor |
 
+<p class="compare-next" data-cta-location="comparison_table"><strong>Start with your own site, not a quote.</strong> The free scan tests one public page. A <a href="/solutions/domain-audit">Domain Audit is $79</a>, one time, for up to 500 pages, with every issue and its fix. To keep it monitored, <a href="/app/signup">start a 3-day Pro trial</a>, then $29 per domain per month or $199 per year.</p>
+
 ## How to Choose Between These Digital Accessibility Platforms
 
 <figure>

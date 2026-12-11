@@ -102,6 +102,9 @@ const schema = [
       <ul class="focus-grid">
         {p.commonIssues.map((i) => <li><h3>{i.title}</h3><p>{i.text}</p></li>)}
       </ul>
+      {p.slug === 'woocommerce-accessibility-checker' && (
+        <p>WooCommerce’s help pages and its June 30, 2025 conformance report name the theme, alt text, label, and checkout checks a store owner still owns. The <a href="/resources/woocommerce-accessibility-checklist">WooCommerce accessibility checklist</a> quotes those pages and maps each check to a WCAG 2.2 success criterion.</p>
+      )}
       {p.slug === 'shopify-accessibility-checker' && (
         <p>Shopify’s help pages and theme best practices name the settings behind contrast, alt text, menus, and the cart drawer, and its checkout conformance report lists what is still partial. The <a href="/resources/shopify-accessibility-checklist">Shopify accessibility checklist</a> quotes those pages and maps each check to a WCAG 2.2 success criterion.</p>
       )}

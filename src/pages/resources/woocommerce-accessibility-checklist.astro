@@ -1,0 +1,280 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ScanForm from '../../components/ScanForm.astro';
+import SourceList from '../../components/SourceList.astro';
+import { SITE } from '../../config/site';
+import { PLAN, ONE_TIME } from '../../data/pricing';
+import { criterionPath, understandingUrl } from '../../lib/wcag-pages';
+import { faqSchema, type FaqItem } from '../../lib/schema';
+
+const PATH = '/resources/woocommerce-accessibility-checklist';
+const UPDATED = '2026-12-11';
+const title = 'WooCommerce Accessibility Checklist | AccessBell';
+const description = 'WooCommerce accessibility checklist for theme choice, product alt text, variations, cart, checkout, and WCAG 2.2 AA. Sources: WooCommerce, the W3C, and ADA.gov.';
+
+// Rows from WooCommerce's own Accessibility Conformance Report (VPAT 2.5),
+// product version 10.0, report date June 30, 2025. Remarks are paraphrased
+// from that report. Scope is the core plugin front end on Twenty Twenty-Four.
+const reportRows: { sc: string; name: string; level: string; result: string; remark: string }[] = [
+  { sc: '1.4.3', name: 'Contrast (Minimum)', level: 'AA', result: 'Supports', remark: 'Text in the product is at least 4.5:1. The default overlay on Featured Category and Featured Product blocks may fail if the image is light. Editors can change the overlay color and opacity.' },
+  { sc: '2.4.7', name: 'Focus Visible', level: 'AA', result: 'Partially Supports', remark: 'Linked images in the deprecated All Products block have no focus indicator. WooCommerce says to switch to the Product Collection block, which has focus indicators for images.' },
+  { sc: '2.4.11', name: 'Focus Not Obscured (Minimum)', level: 'AA', result: 'Supports', remark: 'When a control receives keyboard focus, it stays fully visible and is not covered by author-created content, on the theme they tested.' },
+  { sc: '2.5.8', name: 'Target Size (Minimum)', level: 'AA', result: 'Supports', remark: 'Pointer targets on controls in the product are at least 24 by 24 CSS pixels.' },
+  { sc: '3.3.1', name: 'Error Identification', level: 'A', result: 'Supports', remark: 'If an input error is detected, the item in error is identified and the error is described in text.' },
+  { sc: '3.3.2', name: 'Labels or Instructions', level: 'A', result: 'Partially Supports', remark: 'Filter by Attributes and All Products blocks (deprecated in 9.9), in dropdown mode, lack visible labels. WooCommerce says to upgrade to the new Product Filter or All Product blocks from version 9.9.' },
+  { sc: '3.3.8', name: 'Accessible Authentication (Minimum)', level: 'AA', result: 'Supports', remark: 'Login uses a username or email and a password. Browsers and password managers can fill the fields. The login forms do not use a cognitive function test such as a puzzle.' },
+  { sc: '4.1.3', name: 'Status Messages', level: 'AA', result: 'Partially Supports', remark: 'Deprecated filter blocks (Filter by Attribute, Filter by Price, Active Filters, Rating Filters, and Product Archive Results Count) are missing status messages. They were deprecated in 9.9.' },
+];
+
+const groups: { legend: string; items: { id: string; label: string }[] }[] = [
+  {
+    legend: 'Theme',
+    items: [
+      { id: 'woo-theme', label: 'The theme is marked accessibility-ready in the WordPress theme directory, or the developer gave me an accessibility conformance report. WordPress says it cannot guarantee every theme.' },
+      { id: 'woo-contrast', label: 'Body text is at least 4.5:1 against its background, including sale badges, prices, and text over images. I checked the colors the theme lets me change.' },
+      { id: 'woo-focus', label: 'Tabbing the home, shop, product, cart, and checkout pages shows a visible focus indicator. Theme CSS has not removed the outline WooCommerce sets.' },
+      { id: 'woo-sticky', label: 'A focused link or button is not completely hidden under a sticky header, announcement bar, or sticky add-to-cart bar.' },
+      { id: 'woo-targets', label: 'Add to cart, quantity, variation, and menu controls are at least 24 by 24 CSS pixels, with space around anything smaller.' },
+    ],
+  },
+  {
+    legend: 'Product images and variations',
+    items: [
+      { id: 'woo-alt', label: 'Every product image has alt text that describes that photo. WooCommerce says product images and linked images are never decorative.' },
+      { id: 'woo-decorative', label: 'Only purely decorative images have an empty alt attribute. I did not leave product photos with a blank alt or a file name.' },
+      { id: 'woo-variations', label: 'Each variation or attribute control has a visible label (Size, Color), not color or a swatch alone. A plugin that replaces the select still has a name a screen reader reads.' },
+      { id: 'woo-cart-status', label: 'Adding a product announces the result (added, out of stock, or an error) without moving focus. I tested it with a screen reader, not only by looking.' },
+    ],
+  },
+  {
+    legend: 'Cart and checkout',
+    items: [
+      { id: 'woo-qty', label: 'The cart quantity field has a visible label, and the plus and minus buttons have accessible names. I can change the quantity with the keyboard.' },
+      { id: 'woo-labels', label: 'Every checkout field has a visible label. Placeholder text is not the only label.' },
+      { id: 'woo-errors', label: 'A checkout error names the field and describes the problem in text, next to the field, and a screen reader announces it.' },
+      { id: 'woo-auth', label: 'Account login lets a password manager fill the email and password. I have not added a puzzle or a test that blocks paste.' },
+      { id: 'woo-keyboard', label: 'I can search, choose a variation, add to cart, open the cart, and complete checkout with the keyboard only.' },
+    ],
+  },
+  {
+    legend: 'Plugins, page builders, and overlays',
+    items: [
+      { id: 'woo-plugins', label: 'I retested the cart and checkout after every extension, page builder, and custom block. WooCommerce’s report does not cover add-ons.' },
+      { id: 'woo-blocks', label: 'I am not still using the filter and product blocks WooCommerce deprecated in 9.9. Those are the blocks its report marks as partial.' },
+      { id: 'woo-overlay', label: 'I am not treating an overlay widget as the fix. An overlay does not change the theme, the labels, or the checkout errors.' },
+      { id: 'woo-scan', label: 'I scanned the live store. A clean automated report is not proof the store is accessible.' },
+    ],
+  },
+];
+const total = groups.reduce((n, group) => n + group.items.length, 0);
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Is a WooCommerce store accessible by default?',
+    a: 'Not as a finished store. WooCommerce says the front end of the core plugin is substantially conformant with WCAG 2.2 Level AA, and its June 30, 2025 report tests version 10.0 on the Twenty Twenty-Four theme. The same report says other themes can change the result, and it does not cover extensions or the WordPress admin. Your theme, product images, and plugins are the rest of the work.',
+  },
+  {
+    q: 'Does WooCommerce’s conformance report cover my theme and plugins?',
+    a: 'No. The report’s notes limit the scope to front-end interfaces of WooCommerce 10.0, tested on Twenty Twenty-Four version 1.3 with default settings. It does not cover add-on plugins, the WordPress admin, or other themes. WooCommerce’s legal disclaimer says website owners are responsible for ADA, EAA, and Section 508 compliance.',
+  },
+  {
+    q: 'Where do I add alt text for WooCommerce product images?',
+    a: 'Product images are WordPress media. Set the alternative text on the image in the product editor or the Media Library. WooCommerce’s store-owner guide says to describe the image, and that product images and linked images are never decorative, so do not leave those alt fields empty.',
+  },
+  {
+    q: 'Will an accessibility overlay fix my WooCommerce store?',
+    a: 'No. An overlay does not change your theme, your missing labels, or your checkout errors. In an order issued April 21, 2025 (Docket No. C-4817), the FTC required accessiBe to pay $1,000,000 and ordered it not to claim that its widget can make any website WCAG-compliant unless that claim is non-misleading and substantiated. WooCommerce’s own guide tells store owners to test with a keyboard, a screen reader, and an automated checker.',
+  },
+  {
+    q: 'What does the Pro trial cost?',
+    a: `Pro is a 3-day free trial, then $${PLAN.price} per domain per month or $${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends. Cancel before then and you will not be charged. A <a href="${ONE_TIME.pageReport.href}">Page Report</a> is $${ONE_TIME.pageReport.price} for one page. A <a href="${ONE_TIME.domainAudit.href}">Domain Audit</a> is $${ONE_TIME.domainAudit.price} for up to ${PLAN.urlsPerDomain} pages. Neither renews.`,
+  },
+];
+
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${SITE.url}${PATH}#article`,
+    headline: 'WooCommerce Accessibility Checklist',
+    description,
+    datePublished: UPDATED,
+    dateModified: UPDATED,
+    mainEntityOfPage: { '@id': `${SITE.url}${PATH}#webpage` },
+    url: `${SITE.url}${PATH}`,
+    inLanguage: 'en-US',
+    author: { '@id': `${SITE.url}/#organization` },
+    publisher: { '@id': `${SITE.url}/#organization` },
+  },
+  faqSchema(faqs),
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{ published: `${UPDATED}T00:00:00.000Z`, modified: `${UPDATED}T00:00:00.000Z`, section: 'Resources' }}
+  breadcrumbs={[{ label: 'Resources', href: '/resources' }, { label: 'WooCommerce accessibility checklist', href: PATH }]}
+  schema={schema}
+>
+  <article>
+    <header class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Checklist</span>
+        <h1 id="woo-title">WooCommerce Accessibility Checklist</h1>
+        <p class="lead">This WooCommerce accessibility checklist turns WooCommerce’s own guidance into checks a store owner can tick: the theme, product image alt text, variation selects, the cart, and checkout. WooCommerce’s conformance report covers the core plugin’s front end on one theme, not your plugins or page builder. The ticks stay in this browser. A scan is a list of findings, not a legal opinion and not a conformance claim.</p>
+        <p>Last updated <time datetime={UPDATED}>December 11, 2026</time>. The quotes are from WooCommerce’s accessibility pages, its June 30, 2025 conformance report, WordPress.org, the W3C, and ADA.gov.</p>
+        <div class="solution-cta">
+          <a class="btn btn-accent" href="#check-a-page">Run a free scan <Icon name="arrow" /></a>
+          <a class="btn btn-outline" href={ONE_TIME.domainAudit.href}>Audit the whole store, ${ONE_TIME.domainAudit.price}</a>
+        </div>
+        <p class="monitor-offer">A <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> is ${ONE_TIME.domainAudit.price} one time for up to {PLAN.urlsPerDomain} pages. A <a href={ONE_TIME.pageReport.href}>Page Report</a> is ${ONE_TIME.pageReport.price}. Pro is a <a href="/app/signup">3-day free trial</a>, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends.</p>
+      </div>
+    </header>
+
+    <div class="container cc-prose monitor-guide">
+      <section class="monitor-facts" aria-labelledby="key-facts">
+        <h2 id="key-facts">Key Facts for a WooCommerce Accessibility Checklist</h2>
+        <p>Use these when you need a short, sourced summary. The store-by-store checks are below.</p>
+        <ul>
+          <li>WooCommerce says the front end of the core plugin is substantially conformant with WCAG 2.2 Level AA and Level AAA. Its accessibility page says statements and reports were last updated on April 1, 2025.</li>
+          <li>The conformance report (VPAT 2.5, WooCommerce version 10.0, report date June 30, 2025) tests the front end on the Twenty Twenty-Four theme, version 1.3, with default settings. It does not cover other themes, extensions, or the WordPress admin.</li>
+          <li>That report’s legal disclaimer says website owners are responsible for compliance with the ADA, the European Accessibility Act, and Section 508.</li>
+          <li>WooCommerce’s store-owner guide says to use an accessibility-ready theme, write alt text for product images, label form fields, and test the purchase with a keyboard and a screen reader.</li>
+          <li>WordPress says it aims for WCAG 2.2 AA in the admin and bundled themes where possible, and that it cannot guarantee every theme. Accessibility-ready themes have passed the Theme Review Team’s basic requirements.</li>
+        </ul>
+        <figure class="monitor-quote">
+          <blockquote cite="https://woocommerce.com/accessibility/woocommerce-accessibility-conformance-report/">
+            <p>Website owners are solely responsible for assessing and ensuring that their websites are compliant with any applicable laws and regulations, including the Americans with Disabilities Act (ADA), European Accessibility Act (EAA), and Section 508, among others.</p>
+          </blockquote>
+          <figcaption>
+            WooCommerce, <a href="https://woocommerce.com/accessibility/woocommerce-accessibility-conformance-report/">Accessibility Conformance Report</a>, legal disclaimer. Report date June 30, 2025. Product version 10.0.
+          </figcaption>
+        </figure>
+        <figure class="monitor-quote">
+          <blockquote cite="https://woocommerce.com/accessibility/">
+            <p>The front-end of the core WooCommerce plugin is substantially conformant with WCAG 2.2 level AA and level AAA.</p>
+          </blockquote>
+          <figcaption>
+            WooCommerce, <a href="https://woocommerce.com/accessibility/">Accessibility at Woo</a>. The same page says issues found in a 2024 audit were still being addressed, and that the statements were last updated on April 1, 2025.
+          </figcaption>
+        </figure>
+      </section>
+
+      <h2 id="who-is-responsible">Who a WooCommerce Accessibility Checklist Is For</h2>
+      <p>WooCommerce is a plugin on WordPress. WooCommerce maintains the cart, checkout, and product blocks it ships. You choose the theme, the product photos, the copy, and the extensions. <a href="https://wordpress.org/about/accessibility/">WordPress</a> says it aims to make the admin and bundled themes comply with WCAG 2.2 AA where possible, and that it cannot guarantee all themes. That split is why this checklist starts with the parts you control.</p>
+      <p>An online store open to the public is the kind of business the ADA covers. A sales or rental establishment is listed in <a href="https://www.law.cornell.edu/uscode/text/42/12181">42 U.S.C. § 12181(7)(E)</a>. The Department of Justice’s <a href="https://www.ada.gov/resources/web-guidance/">web guidance</a> (March 18, 2022) says the Department’s position is that the ADA applies to the goods and services businesses offer on the web, and points to WCAG as guidance. The guidance does not set a technical standard for private business websites. This page is not legal advice. If you have received a letter or a complaint, read <a href="/blog/ada-demand-letter">what to do after an ADA demand letter</a> or <a href="/blog/ada-lawsuit-what-to-do">what to do after an ADA compliance lawsuit</a>.</p>
+
+      <h2 id="theme">Theme Choice on a WooCommerce Accessibility Checklist</h2>
+      <p>WooCommerce’s <a href="https://woocommerce.com/document/accessibility-tips-for-store-owners/">guide for store owners</a> says to choose a theme marked accessibility-ready in the WordPress theme directory. It says those themes have passed WordPress’s accessibility review, which checks keyboard navigation, color contrast, and other WCAG criteria. If the theme is not in that directory, WooCommerce says to ask the developer for an accessibility conformance report before you buy it.</p>
+      <p>The same guide says to keep color contrast at least 4.5:1, which is <a href={criterionPath('1.4.3')}>WCAG 1.4.3 Contrast (Minimum)</a> for normal text. Large text (18 point, about 24 CSS pixels, or 14 point bold) can be 3:1. The <a href={understandingUrl('1.4.3')}>W3C’s explanation of 1.4.3</a> is the source of those ratios. Check sale badges, prices, buttons, and text that sits on a photo, not only the body color in the theme customizer. The <a href="/tools/contrast-checker">contrast checker</a> measures any pair of colors.</p>
+      <p>WooCommerce’s <a href="https://woocommerce.com/document/accessibility-features-in-woocommerce/">plugin accessibility features</a> say that, with an accessibility-ready theme, focus indicators are visible and theme styles can override what WooCommerce sets. Tab from the top of a product page. If the outline disappears, the theme or a page builder removed it. That is <a href={criterionPath('2.4.7')}>WCAG 2.4.7 Focus Visible</a>.</p>
+      <p><a href={criterionPath('2.4.11')}>WCAG 2.4.11 Focus Not Obscured (Minimum)</a>, added in WCAG 2.2, says a control that receives keyboard focus is not entirely hidden by content the author created. A sticky header, a cookie bar, or a sticky add-to-cart bar can cover the focused link even when the plugin’s own report passes this on Twenty Twenty-Four. The <a href={understandingUrl('2.4.11')}>Understanding document for 2.4.11</a> describes the rule. Scroll with the keyboard and watch whether the focused item stays on screen.</p>
+
+      <h2 id="products">Product Images on a WooCommerce Accessibility Checklist</h2>
+      <p>WooCommerce’s store-owner guide says to add descriptive alt text to product images and other visuals, and that product images and linked images are never decorative. Leave the alt field empty only for an image that adds no information. A file name such as <code>IMG_2044.jpg</code> is not a description. That is <a href={criterionPath('1.1.1')}>WCAG 1.1.1 Non-text Content</a>. Set the alternative text in the product editor or the WordPress Media Library when you upload the photo.</p>
+      <p>Gallery sliders, zoom, and lightbox scripts are often part of the theme or a gallery plugin, not the core plugin report. Open the gallery with the keyboard. If focus moves into the lightbox and cannot leave, that is a keyboard trap in the gallery, and the core report does not cover it.</p>
+
+      <h2 id="variations">Variations, the Cart, and Checkout</h2>
+      <p>A variation select needs a visible label that names the attribute, such as Size or Color. WooCommerce’s features page says form fields include labels and states such as pressed or expanded, and that theme styles and plugins which change checkout can remove them. A swatch plugin that replaces the select with colored boxes has to give each box an accessible name. Color alone is not enough (<a href={criterionPath('1.4.1')}>WCAG 1.4.1 Use of Color</a>). The name, role, and selected state are <a href={criterionPath('4.1.2')}>WCAG 4.1.2 Name, Role, Value</a>.</p>
+      <p>WooCommerce says dynamic updates such as cart totals and validation messages use ARIA live regions, so a screen reader can hear them without the focus moving. That is the idea behind <a href={criterionPath('4.1.3')}>WCAG 4.1.3 Status Messages</a>. The <a href={understandingUrl('4.1.3')}>Understanding document</a> says a status message is presented by assistive technology without receiving focus. Add a product and listen. If the only sign is a visual badge, and nothing is announced, the theme or a mini-cart plugin replaced the message WooCommerce ships.</p>
+      <p>On the cart, the quantity input needs a visible label, and plus and minus buttons need names such as “Increase quantity” rather than an unlabeled icon. <a href={criterionPath('2.5.8')}>WCAG 2.5.8 Target Size (Minimum)</a> asks for a target of at least 24 by 24 CSS pixels, with exceptions when there is enough space around a smaller target, another control does the same job, or the control sits in a line of text. WooCommerce’s report says the controls in the tested product meet 24 by 24. A theme can shrink them. The <a href={understandingUrl('2.5.8')}>Understanding document for 2.5.8</a> lists the exceptions.</p>
+      <p>Checkout is where missing labels cost the sale. WooCommerce’s accessibility page tells store owners to add form labels to all checkout fields, to make error messages clear and include a suggested fix, and to try the purchase with a screen reader and with the keyboard only. Its features page says every input is associated with a label, required fields are marked, and errors are communicated both visually and programmatically. It also says you may need to confirm the theme supports that, because a plugin that modifies checkout can remove the labels and the error text.</p>
+      <p>Two WCAG rules cover that checkout work. <a href={criterionPath('3.3.2')}>WCAG 3.3.2 Labels or Instructions</a> requires a label or instructions when a field expects input. Placeholder text disappears as the shopper types, so it is not a label on its own. WooCommerce’s store-owner guide says the same thing. <a href={criterionPath('3.3.1')}>WCAG 3.3.1 Error Identification</a> requires that, when an error is automatically detected, the field is identified and the error is described in text. The <a href={understandingUrl('3.3.1')}>Understanding document for 3.3.1</a> and the <a href={understandingUrl('3.3.2')}>one for 3.3.2</a> are the W3C write-ups. Submit checkout with an empty required field and read the message. A red border with no text fails 3.3.1.</p>
+      <p><a href={criterionPath('3.3.8')}>WCAG 3.3.8 Accessible Authentication (Minimum)</a>, added in WCAG 2.2, says a step in authentication does not rely on a cognitive function test (remembering a password, or solving a puzzle) unless there is another way, such as a password manager or support for paste. WooCommerce’s report says its login uses a username or email and a password, that browsers and password managers can fill those fields, and that the login forms do not include a puzzle. A captcha plugin you add on top of checkout is outside that report. The <a href={understandingUrl('3.3.8')}>Understanding document for 3.3.8</a> explains the allowed alternatives. Do not block paste on the password field.</p>
+
+      <h2 id="report">What WooCommerce’s Conformance Report Marks</h2>
+      <p>The <a href="https://woocommerce.com/accessibility/woocommerce-accessibility-conformance-report/">WooCommerce Accessibility Conformance Report</a> (VPAT 2.5, international edition) names the product as WooCommerce version 10.0 and the report date as June 30, 2025. Equalize Digital did the assessment, with automated tools and manual testing, including screen readers and keyboard testing, and with blind testers. The notes limit the scope to front-end user interfaces. They exclude the WordPress admin and any add-on plugin. Testing used Twenty Twenty-Four version 1.3 with default settings, and the report says the levels may not apply to other themes or to customized themes. These are the rows that match the checks on this page:</p>
+      <table>
+        <caption>Selected rows from WooCommerce’s Accessibility Conformance Report, version 10.0, June 30, 2025. The report’s scope is the core plugin front end on Twenty Twenty-Four, not your theme customizations or extensions.</caption>
+        <thead>
+          <tr>
+            <th scope="col">WCAG criterion</th>
+            <th scope="col">Level</th>
+            <th scope="col">WooCommerce’s report</th>
+            <th scope="col">What the report says</th>
+          </tr>
+        </thead>
+        <tbody>
+          {reportRows.map((row) => (
+            <tr>
+              <th scope="row"><a href={criterionPath(row.sc)}>{row.sc} {row.name}</a></th>
+              <td>{row.level}</td>
+              <td>{row.result}</td>
+              <td>{row.remark}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>The partial rows are mostly blocks WooCommerce deprecated in version 9.9. If an older store still has Filter by Attribute, Rating Filter, Stock Filter, or the old All Products block, replace them with the blocks WooCommerce names as the replacements. A new store should not insert the deprecated ones.</p>
+
+      <h2 id="plugins">Plugins, Page Builders, and Overlays</h2>
+      <p>WooCommerce’s store-owner guide lists third-party extensions, custom blocks, and custom CSS or JavaScript as known limits. It says not every extension is equally accessible, and that you should retest the affected flow after a change. A page builder (a product template, a checkout field editor, a popup) adds markup the June 2025 report did not test. Treat each one as part of your store, and test the path a shopper takes: choose a variation, add to cart, apply a coupon, and pay.</p>
+      <p>An accessibility overlay is not one of those fixes. It runs in the browser and does not rewrite the theme, the missing label, or the checkout error. On April 21, 2025 the Federal Trade Commission issued a final order in Docket No. C-4817 requiring accessiBe to pay $1,000,000. The order says accessiBe must not claim that accessWidget can make any website compliant with WCAG, or keep it compliant automatically as the site changes, unless the claim is non-misleading and supported by competent and reliable evidence. The order is the <a href="https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf">FTC Decision and Order</a>. See <a href="/comparisons/accessibe-vs-accessbell">accessiBe vs. AccessBell</a>. WooCommerce’s own testing advice is a keyboard pass, a screen reader, and an automated checker such as WAVE or axe, then a professional audit if you need one.</p>
+
+      <h2 id="checklist">A WooCommerce Accessibility Checklist You Can Tick</h2>
+      <p>Tick these in the theme and on the live store. The ticks stay in this browser. Nothing is sent to AccessBell. This is a planning aid. It is not a conformance claim. See the <a href="/disclaimer">disclaimer</a> and the <a href="/resources">resources</a> hub this page belongs to.</p>
+      <div data-monitor-checklist data-storage-key="accessbell-woocommerce-checklist-v1">
+        {groups.map((group) => (
+          <fieldset class="monitor-checklist">
+            <legend>{group.legend}</legend>
+            {group.items.map((item) => (
+              <label>
+                <input type="checkbox" id={item.id} />
+                <span>{item.label}</span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+        <p data-checklist-status role="status">0 of {total} checked on this browser. Nothing is sent to AccessBell.</p>
+        <div class="monitor-actions">
+          <button class="btn btn-outline" type="button" data-checklist-reset>Clear checks on this browser</button>
+        </div>
+      </div>
+      <noscript><p>JavaScript is off, so these ticks are not saved. You can still check them while you read, or print the page. Nothing is sent to AccessBell either way.</p></noscript>
+
+      <h2 id="cannot-prove">What a WooCommerce Accessibility Checklist Cannot Prove</h2>
+      <p>WooCommerce’s conformance report says it is informational, not legal advice, and not a guarantee of legal compliance. The Department of Justice’s web guidance says a “clean” report does not necessarily mean everything is accessible. The W3C’s <a href="https://www.w3.org/WAI/test-evaluate/">evaluating web accessibility</a> overview says no single tool can determine whether a site meets accessibility standards.</p>
+      <p>Use the checklist to find the settings. Use a scan to see what the live HTML does. A person still checks whether the alt text describes the product, whether the mini-cart traps focus, and whether a checkout error names the field. <a href="/methodology">How AccessBell tests</a> separates automated results from items that need a person. The <a href="/platforms/woocommerce/accessibility-checker">WooCommerce accessibility checker</a> and the <a href="/platforms/woocommerce/ada-compliance-checker">WooCommerce ADA compliance checker</a> run that scan on one public page. You can also start from the <a href="/#scan">homepage scan</a>.</p>
+      <p>A <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> is ${ONE_TIME.domainAudit.price} one time. It crawls up to {PLAN.urlsPerDomain} pages of the store, lists every automated issue with the fix, and includes a PDF evidence pack, a dated good-faith summary, and an accessibility statement. A <a href={ONE_TIME.pageReport.href}>Page Report</a> is ${ONE_TIME.pageReport.price} for one page, such as a product template. Neither one renews, and neither one is a promise that the store conforms to WCAG or the ADA.</p>
+      <p>Pro monitors up to {PLAN.urlsPerDomain} URLs per domain and offers guided fix suggestions, such as alt text, a button name, or the page language. Nothing is applied until you approve it. This is not an overlay. Pro is a 3-day free trial, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends. Cancel before then and you will not be charged. Prices are on the <a href="/pricing">pricing page</a>.</p>
+    </div>
+
+    <section class="section-tight" id="check-a-page" aria-labelledby="check-title">
+      <div class="container">
+        <div class="cc-prose">
+          <h2 id="check-title">Check a WooCommerce Page, Then Audit the Store</h2>
+          <p>Paste a public product, shop, or home page URL. The free scan lists automated issues on that page. If it finds critical or serious issues, the $79 Domain Audit checks the rest of the store in one pass. The same scan is on the <a href="/platforms/woocommerce/accessibility-checker">WooCommerce accessibility checker</a>.</p>
+        </div>
+        <div class="hero-checker">
+          <ScanForm id="woo-check" buttonLabel="Scan this page">
+            <span slot="proof">Free scan of one public page, no account. <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> ${ONE_TIME.domainAudit.price} one time for up to {PLAN.urlsPerDomain} pages, or <a href="/app/signup">start a 3-day free trial</a> of Pro, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year.</span>
+          </ScanForm>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" id="scan-results" aria-live="polite" aria-busy="false" hidden>
+      <div class="container" data-results></div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="faq-title">
+      <div class="container cc-prose">
+        <h2 id="faq-title">WooCommerce Accessibility Checklist Questions</h2>
+        <Faq items={faqs} />
+      </div>
+    </section>
+
+    <div class="container cc-prose">
+      <SourceList ids={['woo-a11y', 'woo-tips', 'woo-features', 'woo-acr', 'wp-a11y', 'wcag22', 'understanding', 'contrast-min', 'status-messages', 'focus-not-obscured', 'target-size', 'error-id', 'labels-instructions', 'accessible-auth', 'ada-web', 'ada-12181', 'wai-evaluate', 'ftc-accessibe-order']} />
+      <p>Related pages: <a href="/resources">all resources</a>, the <a href="/platforms/woocommerce">WooCommerce checkers</a>, the <a href="/platforms/woocommerce/accessibility-checker">WooCommerce accessibility checker</a>, the <a href="/resources/shopify-accessibility-checklist">Shopify accessibility checklist</a>, the <a href="/resources/squarespace-accessibility-checklist">Squarespace accessibility checklist</a>, the <a href="/resources/wix-accessibility-checklist">Wix accessibility checklist</a>, the <a href="/resources/wcag-2-2-checklist-for-online-stores">WCAG 2.2 checklist for online stores</a>, and the <a href="/wcag">WCAG library</a>.</p>
+    </div>
+  </article>
+  <CtaBand title="Scan a WooCommerce Page, Then Audit the Store" text="A $79 Domain Audit covers up to 500 pages once, with a prioritized fix list and a PDF evidence pack. Pro keeps the store monitored after a 3-day free trial, and applies fixes you approve. Or run a free one-page scan with no account." />
+</BaseLayout>
+<script>
+  import '../../scripts/free-scan.js';
+  import '../../scripts/monitoring-checklist.js';
+</script>

@@ -76,6 +76,8 @@ So we built a test website with 35 known barriers, ran all ten tools against it 
 
 "Findings not about a planted barrier" are not all mistakes. Some were real problems we had not planted (several tools correctly noticed an `aria-label` on a plain `div` in our carousel), and many were repeats or general "check this" prompts. The clear false positives were Pa11y's: it reported three correctly labelled social icon links as missing [alt text](/wcag/1-1-1-non-text-content).
 
+<p class="compare-next" data-cta-location="comparison_table"><strong>These results are from one test page.</strong> A free scan checks one public page of your site. A <a href="/solutions/domain-audit">Domain Audit is $79</a>, one time, for up to 500 pages, with every issue and its fix. To keep checking, <a href="/app/signup">start a 3-day Pro trial</a>, then $29 per domain per month or $199 per year.</p>
+
 ### Barrier-by-barrier results
 
 **✓** = flagged as a failure, **R** = flagged for manual review, **–** = missed.

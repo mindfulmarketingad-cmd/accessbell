@@ -95,6 +95,9 @@ const schema = [
         {p.commonIssues.map((i) => <li><Icon name="check" /><span><a href={`${platformPath(p)}#common-issues`}>{i.title}</a></span></li>)}
       </ul>
       <p>For context, see <a href={p.stat.href} rel="noopener noreferrer" target="_blank">{p.stat.label}<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+      {p.slug === 'woocommerce-accessibility-checker' && (
+        <p>WooCommerce’s accessibility pages and its June 30, 2025 conformance report name what the core plugin covers and what your theme and extensions still decide. The <a href="/resources/woocommerce-accessibility-checklist">WooCommerce accessibility checklist</a> maps those checks to WCAG 2.2 for product pages, the cart, and checkout.</p>
+      )}
       {p.slug === 'shopify-accessibility-checker' && (
         <p>A planned review of cart and checkout is outlined in the <a href="/resources/shopify-checkout-accessibility-study">Shopify checkout accessibility study</a>. That page is the method only. It does not report results.</p>
         <p>Shopify’s help pages, its theme best practices and its own checkout conformance report name what a store owner controls. The <a href="/resources/shopify-accessibility-checklist">Shopify accessibility checklist</a> turns them into checks and lists the checkout criteria Shopify marks “Partially Supports.”</p>

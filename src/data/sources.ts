@@ -70,6 +70,17 @@ export const SOURCES = {
   'shopify-theme-reqs': { label: 'Theme Store requirements (sections 6 and 12)', publisher: 'Shopify.dev', url: 'https://shopify.dev/docs/storefronts/themes/store/requirements' },
   'shopify-statement': { label: 'Shopify Accessibility Statement', publisher: 'Shopify', url: 'https://www.shopify.com/accessibility' },
   'shopify-vpat-checkout': { label: 'Accessibility Conformance Report: Shopify Checkout (VPAT 2.5, WCAG edition, March 2026)', publisher: 'Shopify', url: 'https://www.shopify.com/accessibility/vpat-checkout' },
+  'woo-a11y': { label: 'Accessibility at Woo', publisher: 'WooCommerce', url: 'https://woocommerce.com/accessibility/' },
+  'woo-tips': { label: 'Accessibility Tips for WooCommerce Store Owners', publisher: 'WooCommerce', url: 'https://woocommerce.com/document/accessibility-tips-for-store-owners/' },
+  'woo-features': { label: 'Accessibility features in the WooCommerce plugin', publisher: 'WooCommerce', url: 'https://woocommerce.com/document/accessibility-features-in-woocommerce/' },
+  'woo-acr': { label: 'WooCommerce Accessibility Conformance Report (VPAT 2.5, version 10.0, June 30, 2025)', publisher: 'WooCommerce', url: 'https://woocommerce.com/accessibility/woocommerce-accessibility-conformance-report/' },
+  'wp-a11y': { label: 'Accessibility', publisher: 'WordPress.org', url: 'https://wordpress.org/about/accessibility/' },
+  'status-messages': { label: 'Understanding Success Criterion 4.1.3: Status Messages', publisher: 'W3C Web Accessibility Initiative', url: 'https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html' },
+  'focus-not-obscured': { label: 'Understanding Success Criterion 2.4.11: Focus Not Obscured (Minimum)', publisher: 'W3C Web Accessibility Initiative', url: 'https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html' },
+  'target-size': { label: 'Understanding Success Criterion 2.5.8: Target Size (Minimum)', publisher: 'W3C Web Accessibility Initiative', url: 'https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html' },
+  'error-id': { label: 'Understanding Success Criterion 3.3.1: Error Identification', publisher: 'W3C Web Accessibility Initiative', url: 'https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html' },
+  'labels-instructions': { label: 'Understanding Success Criterion 3.3.2: Labels or Instructions', publisher: 'W3C Web Accessibility Initiative', url: 'https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html' },
+  'ftc-accessibe-order': { label: 'Decision and Order, In the Matter of accessiBe Inc. and accessiBe Ltd., Docket No. C-4817 (issued April 21, 2025)', publisher: 'Federal Trade Commission', url: 'https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf' },
 } as const;
 
 export type SourceId = keyof typeof SOURCES;
