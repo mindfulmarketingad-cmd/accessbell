@@ -14,6 +14,8 @@ Previous run (2026-11-20): sitemap resubmitted, 467 discovered; all 19 earlier b
 
 | URL | added | status | requested on | notes |
 | --- | --- | --- | --- | --- |
+| https://www.accessbell.co/resources/bigcommerce-accessibility-checklist | 2026-12-12 | queued | | New page (Dec 12 growth run). |
+| https://www.accessbell.co/blog/ada-website-compliance-guide | 2026-12-12 | queued | | Updated (Dec 12 growth run): retitled for "ada compliance for websites" (116 impr, pos 77.5), requirements table, Domain Audit step, 4 FAQs. Page: 473 impr, 0 clicks, pos 78.9 (Nov 12–Dec 9). Request a recrawl manually. |
 | https://www.accessbell.co/resources/woocommerce-accessibility-checklist | 2026-12-11 | queued | | New page (Dec 11 growth run). |
 | https://www.accessbell.co/blog/best-ada-compliance-software-for-small-businesses | 2026-12-11 | queued | | Updated (Dec 11 growth run): title, meta, rule-checking section, how-to-choose checklist, accessiBe order, FAQs. 862 impr, 0 clicks, pos 56.1 (Nov 11–Dec 10). Request a recrawl manually. |
 | https://www.accessbell.co/blog/website-accessibility-audit-cost | 2026-12-10 | queued | | New page (Dec 10 growth run). |

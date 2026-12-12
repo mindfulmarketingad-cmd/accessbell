@@ -3,6 +3,7 @@ import { getCollection, getEntries, render } from 'astro:content';
 import { fitTitle } from '../../lib/titles';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
+import StickyAuditBar from '../../components/StickyAuditBar.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import ScanForm from '../../components/ScanForm.astro';
 import AuthorAvatar from '../../components/AuthorAvatar.astro';
@@ -29,7 +30,6 @@ const url = `${SITE.url}/blog/${post.id}`;
 const minutes = readingTime(post.body ?? '');
 const { faqs, history } = post.data;
 // ADA, compliance, and lawsuit posts keep a mobile bar for the Domain Audit. Every article’s sidebar leads with that audit.
-const adaCta = post.data.category === 'Compliance' || /(^|-)(ada|lawsuit)(-|$)/.test(post.id);
 
 const people = await getEntries(post.data.contributors.map((c) => c.author));
 const contributors = post.data.contributors.map((c, i) => ({ role: c.role, author: people[i] }));
@@ -221,12 +221,7 @@ const schema = [
     </div>
   </article>
 
-  {adaCta && (
-    <div class="sticky-cta" role="complementary" aria-label="Get a Domain Audit">
-      <p><strong>Domain Audit — ${ONE_TIME.domainAudit.price}.</strong> <span>Full-site scan, once. Pro keeps it fixed after a 3-day trial.</span></p>
-      <a class="btn btn-accent btn-sm" href={ONE_TIME.domainAudit.href}>Get the audit</a>
-    </div>
-  )}
+  <StickyAuditBar location="blog_sticky_bar" />
 
   {related.length > 0 && (
     <section class="section section-surface" aria-labelledby="related-title">

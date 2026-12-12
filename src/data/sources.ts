@@ -80,6 +80,11 @@ export const SOURCES = {
   'target-size': { label: 'Understanding Success Criterion 2.5.8: Target Size (Minimum)', publisher: 'W3C Web Accessibility Initiative', url: 'https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html' },
   'error-id': { label: 'Understanding Success Criterion 3.3.1: Error Identification', publisher: 'W3C Web Accessibility Initiative', url: 'https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html' },
   'labels-instructions': { label: 'Understanding Success Criterion 3.3.2: Labels or Instructions', publisher: 'W3C Web Accessibility Initiative', url: 'https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html' },
+  'bc-themes-a11y': { label: 'Developing Accessible Themes', publisher: 'BigCommerce Developer Docs', url: 'https://docs.bigcommerce.com/developer/docs/storefront/stencil/themes/accessibility' },
+  'bc-wcag-levels': { label: 'WCAG Compliance Levels (Cornerstone)', publisher: 'BigCommerce Developer Docs', url: 'https://docs.bigcommerce.com/developer/docs/storefront/stencil/themes/accessibility/wcag-compliance-levels' },
+  'bc-implementing-wcag': { label: 'Implementing WCAG Guidelines - Examples', publisher: 'BigCommerce Developer Docs', url: 'https://docs.bigcommerce.com/developer/docs/storefront/stencil/themes/accessibility/implementing-wcag-guidelines' },
+  'bc-oopc-dev': { label: 'Optimized One-Page Checkout (customizing checkout restrictions)', publisher: 'BigCommerce Developer Docs', url: 'https://docs.bigcommerce.com/developer/docs/admin/checkout-and-cart/optimized-one-page-checkout' },
+  'bc-oopc-support': { label: 'Optimized One-Page Checkout', publisher: 'BigCommerce Help Center', url: 'https://support.bigcommerce.com/articles/en_US/Knowledge/Optimized-Single-Page-Checkout' },
   'ftc-accessibe-order': { label: 'Decision and Order, In the Matter of accessiBe Inc. and accessiBe Ltd., Docket No. C-4817 (issued April 21, 2025)', publisher: 'Federal Trade Commission', url: 'https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf' },
 } as const;
 

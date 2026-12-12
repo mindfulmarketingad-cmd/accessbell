@@ -120,6 +120,9 @@ const schema = [
           </li>
         ))}
       </ul>
+      {p.slug === 'bigcommerce-accessibility-checker' && (
+        <p>BigCommerce’s developer docs describe what the Cornerstone theme covers and what you may restyle in checkout. The <a href="/resources/bigcommerce-accessibility-checklist">BigCommerce accessibility checklist</a> turns that into WCAG 2.2 checks for the theme, product options, apps, and checkout.</p>
+      )}
       {p.slug === 'woocommerce-accessibility-checker' && (
         <p>WooCommerce’s own accessibility pages and its June 30, 2025 conformance report name what the core plugin covers and what the theme and extensions still decide. The <a href="/resources/woocommerce-accessibility-checklist">WooCommerce accessibility checklist</a> turns that into WCAG 2.2 checks for product pages, the cart, and checkout.</p>
       )}

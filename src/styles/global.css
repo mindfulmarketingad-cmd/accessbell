@@ -9397,7 +9397,7 @@ img.platform-logo-lg {
 }
 .scan-handoff[hidden] { display: none; }
 
-/* Dismissible Domain Audit bar on tool and platform pages: shown at every width. */
+/* Dismissible Domain Audit bar (StickyAuditBar) on tool, platform, blog and WCAG pages: shown at every width. */
 .sticky-cta-all[hidden] { display: none; }
 @media (min-width: 1040px) {
   .sticky-cta-all:not([hidden]) { display: flex; }

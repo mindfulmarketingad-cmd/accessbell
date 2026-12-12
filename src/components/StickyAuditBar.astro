@@ -1,7 +1,9 @@
 ---
 import { ONE_TIME, PLAN } from '../data/pricing';
+// location is sent to GA4 as cta_location by /js/gtag-config.js (data-cta-location).
+const { location = 'sticky_audit_bar' } = Astro.props as { location?: string };
 ---
-<div class="sticky-cta sticky-cta-all" role="complementary" aria-label="Get a Domain Audit" data-sticky-audit hidden>
+<div class="sticky-cta sticky-cta-all" role="complementary" aria-label="Get a Domain Audit" data-sticky-audit data-cta-location={location} hidden>
   <p><strong>Domain Audit — ${ONE_TIME.domainAudit.price}, one time.</strong> <span>Scan up to {PLAN.urlsPerDomain} pages, with fixes. Pro keeps it fixed: 3-day free trial, then ${PLAN.price}/month.</span></p>
   <a class="btn btn-accent btn-sm" href={ONE_TIME.domainAudit.href}>Get the audit</a>
   <button type="button" class="sticky-cta-close" aria-label="Dismiss this offer" data-sticky-audit-close>×</button>

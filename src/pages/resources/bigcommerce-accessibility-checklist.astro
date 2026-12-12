@@ -1,0 +1,279 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ScanForm from '../../components/ScanForm.astro';
+import SourceList from '../../components/SourceList.astro';
+import { SITE } from '../../config/site';
+import { PLAN, ONE_TIME } from '../../data/pricing';
+import { criterionPath, understandingUrl } from '../../lib/wcag-pages';
+import { faqSchema, type FaqItem } from '../../lib/schema';
+
+const PATH = '/resources/bigcommerce-accessibility-checklist';
+const UPDATED = '2026-12-12';
+const title = 'BigCommerce Accessibility Checklist | AccessBell';
+const description = 'BigCommerce accessibility checklist for Stencil themes, Page Builder alt text, Script Manager, and Optimized One-Page Checkout. Sources: BigCommerce and W3C.';
+
+// Rows from BigCommerce's "WCAG Compliance Levels" developer doc, which shows how
+// the Cornerstone theme meets selected WCAG 2.1 criteria. BigCommerce says the
+// list is not complete. Technique text is paraphrased from that page.
+const cornerstoneRows: { sc: string; name: string; level: string; technique: string }[] = [
+  { sc: '1.1.1', name: 'Non-text Content', level: 'A', technique: 'Alt text can be added in all areas of the theme: blogs, banners, the product editor, category pages, and Page Builder.' },
+  { sc: '1.4.3', name: 'Contrast (Minimum)', level: 'AA', technique: 'All text and images have a contrast ratio of at least 4.5:1, except where WCAG exempts them.' },
+  { sc: '2.4.1', name: 'Bypass Blocks', level: 'A', technique: 'An option to show a visible “Skip to Main” link on every page (in templates/components/common/header.html).' },
+  { sc: '2.4.5', name: 'Multiple Ways', level: 'AA', technique: 'A search bar in the top right, with results from quick search and from the search results page.' },
+  { sc: '3.1.1', name: 'Language of Page', level: 'A', technique: 'The lang attribute on the html element sets the display language.' },
+  { sc: '3.3.1', name: 'Error Identification', level: 'A', technique: 'An error message appears when an email address is missing the @ sign.' },
+];
+
+const groups: { legend: string; items: { id: string; label: string }[] }[] = [
+  {
+    legend: 'Theme',
+    items: [
+      { id: 'bc-theme', label: 'I know whether the store runs Cornerstone, an edited copy of it, or a marketplace theme. BigCommerce’s WCAG notes describe Cornerstone, not other themes.' },
+      { id: 'bc-skip', label: 'The “Skip to Main” link is turned on and visible when I press Tab on the first page load.' },
+      { id: 'bc-contrast', label: 'Body text, prices, sale badges, and buttons are at least 4.5:1 against their background. I checked the colors I changed in the theme editor.' },
+      { id: 'bc-headings', label: 'Each page has one H1 for the main content, and headings do not skip levels.' },
+      { id: 'bc-lang', label: 'The html element has the right lang attribute for the store’s language.' },
+    ],
+  },
+  {
+    legend: 'Images, links, and keyboard',
+    items: [
+      { id: 'bc-logo-alt', label: 'The store logo image has alt text (templates/components/common/store-logo.html).' },
+      { id: 'bc-product-alt', label: 'Every product image has alt text that describes that photo, set in the product editor.' },
+      { id: 'bc-pb-alt', label: 'Every Page Builder image widget (banners, promo tiles) has alt text. Offer text is not only inside the image.' },
+      { id: 'bc-links', label: 'Link text makes sense out of context. No “click here,” no bare URLs, and links that open a new window say so.' },
+      { id: 'bc-keyboard', label: 'With Tab only, I can reach the menu, search, product options, Add to Cart, the cart preview, and checkout, in a logical order.' },
+      { id: 'bc-focus', label: 'Every focused link, button, swatch, and field shows a visible focus indicator.' },
+    ],
+  },
+  {
+    legend: 'Product options, cart, and checkout',
+    items: [
+      { id: 'bc-options', label: 'Each product option (size, color, swatch) has a label a screen reader reads, and the selected option is not shown by color alone.' },
+      { id: 'bc-cart-status', label: 'Adding to cart announces the result to a screen reader. Quick view and cart preview dialogs take focus when they open and return it when they close.' },
+      { id: 'bc-checkout-styles', label: 'My optimized-checkout.scss changes only restyle the classes BigCommerce provides. I checked checkout text and button contrast after restyling.' },
+      { id: 'bc-checkout-errors', label: 'Submitting checkout with an empty required field shows a text error that names the field.' },
+      { id: 'bc-captcha', label: 'Sign-in and checkout do not rely on a visual CAPTCHA alone. BigCommerce’s theme guide suggests alternatives.' },
+      { id: 'bc-custom-checkout', label: 'If the store uses a custom checkout (Checkout SDK or Open Checkout), I test it myself after every change. It no longer gets BigCommerce’s automatic updates.' },
+    ],
+  },
+  {
+    legend: 'Apps, scripts, and overlays',
+    items: [
+      { id: 'bc-scripts', label: 'I retested the store after adding each app or Script Manager script: chat, reviews, pop-ups, and cookie banners.' },
+      { id: 'bc-overlay', label: 'I am not treating an overlay widget as the fix. An overlay does not change the theme, the labels, or the checkout errors.' },
+      { id: 'bc-scan', label: 'I scanned the live store. A clean automated report is not proof the store is accessible.' },
+    ],
+  },
+];
+const total = groups.reduce((n, group) => n + group.items.length, 0);
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Is a BigCommerce store accessible out of the box?',
+    a: 'Not as a finished store. BigCommerce’s developer docs show how its Cornerstone theme meets selected WCAG 2.1 success criteria at Level A, AA, and AAA, and say the list is not complete and was chosen to highlight possible solutions. Your theme edits, product images, Page Builder content, and apps are the rest of the work.',
+  },
+  {
+    q: 'Can I fix accessibility issues in BigCommerce’s checkout?',
+    a: 'Partly. On the default Optimized One-Page Checkout you can restyle the classes in optimized-checkout.scss, which fixes contrast and focus styling. BigCommerce’s docs say not to nest elements, change class names, or use other class selectors, so you cannot restructure the markup there. A custom checkout built with the Checkout SDK gives full control, and BigCommerce’s Help Center says custom checkouts no longer receive automatic updates such as bug fixes and security updates.',
+  },
+  {
+    q: 'Where do I add alt text on BigCommerce?',
+    a: 'Product images take alt text in the product editor. For Page Builder images, BigCommerce’s theme guide says to go to Storefront, My theme, Customize, open Page Builder, select the image widget, enter the alt text, and save. The store logo’s alt text is in templates/components/common/store-logo.html on Cornerstone.',
+  },
+  {
+    q: 'Will an accessibility overlay make my BigCommerce store compliant?',
+    a: 'No. An overlay does not change your theme, your labels, or your checkout errors. In an order issued April 21, 2025 (Docket No. C-4817), the FTC required accessiBe to pay $1,000,000 and ordered it not to claim that its widget can make any website WCAG-compliant unless that claim is non-misleading and substantiated.',
+  },
+  {
+    q: 'What does the Pro trial cost?',
+    a: `Pro is a 3-day free trial, then $${PLAN.price} per domain per month or $${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends. Cancel before then and you will not be charged. A <a href="${ONE_TIME.pageReport.href}">Page Report</a> is $${ONE_TIME.pageReport.price} for one page. A <a href="${ONE_TIME.domainAudit.href}">Domain Audit</a> is $${ONE_TIME.domainAudit.price} for up to ${PLAN.urlsPerDomain} pages. Neither renews.`,
+  },
+];
+
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${SITE.url}${PATH}#article`,
+    headline: 'BigCommerce Accessibility Checklist',
+    description,
+    datePublished: UPDATED,
+    dateModified: UPDATED,
+    mainEntityOfPage: { '@id': `${SITE.url}${PATH}#webpage` },
+    url: `${SITE.url}${PATH}`,
+    inLanguage: 'en-US',
+    author: { '@id': `${SITE.url}/#organization` },
+    publisher: { '@id': `${SITE.url}/#organization` },
+  },
+  faqSchema(faqs),
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{ published: `${UPDATED}T00:00:00.000Z`, modified: `${UPDATED}T00:00:00.000Z`, section: 'Resources' }}
+  breadcrumbs={[{ label: 'Resources', href: '/resources' }, { label: 'BigCommerce accessibility checklist', href: PATH }]}
+  schema={schema}
+>
+  <article>
+    <header class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Checklist</span>
+        <h1 id="bc-title">BigCommerce Accessibility Checklist</h1>
+        <p class="lead">This BigCommerce accessibility checklist turns BigCommerce’s own developer docs into checks a store owner can tick: the Stencil theme, Page Builder alt text, product options, apps added through Script Manager, and the Optimized One-Page Checkout. BigCommerce documents how its Cornerstone theme meets selected WCAG 2.1 criteria. That is a starting point, not a review of your store. The ticks stay in this browser. A scan is a list of findings, not a legal opinion and not a conformance claim.</p>
+        <p>Last updated <time datetime={UPDATED}>December 12, 2026</time>. The quotes are from BigCommerce’s developer docs and Help Center, the W3C, and ADA.gov.</p>
+        <div class="solution-cta">
+          <a class="btn btn-accent" href="#check-a-page">Run a free scan <Icon name="arrow" /></a>
+          <a class="btn btn-outline" href={ONE_TIME.domainAudit.href}>Audit the whole store, ${ONE_TIME.domainAudit.price}</a>
+        </div>
+        <p class="monitor-offer">A <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> is ${ONE_TIME.domainAudit.price} one time for up to {PLAN.urlsPerDomain} pages. A <a href={ONE_TIME.pageReport.href}>Page Report</a> is ${ONE_TIME.pageReport.price}. Pro is a <a href="/app/signup">3-day free trial</a>, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends.</p>
+      </div>
+    </header>
+
+    <div class="container cc-prose monitor-guide">
+      <section class="monitor-facts" aria-labelledby="key-facts">
+        <h2 id="key-facts">Key Facts for a BigCommerce Accessibility Checklist</h2>
+        <p>Use these when you need a short, sourced summary. The store-by-store checks are below.</p>
+        <ul>
+          <li>BigCommerce’s “WCAG Compliance Levels” doc shows how the default Cornerstone theme meets selected WCAG 2.1 success criteria at Levels A, AA, and AAA. It says the guidelines shown are not a complete list.</li>
+          <li>BigCommerce’s “Developing Accessible Themes” guide covers four areas: image alt text, text (contrast, headings, font size, link text), keyboard access, and customization. It cites WCAG 2.1 contrast minimums of 4.5:1 for standard text and 3:1 for large text.</li>
+          <li>All Stencil themes share one stylesheet for the Optimized One-Page Checkout. BigCommerce says you may change the contents of its classes but must not nest elements, rename classes, or use other class selectors.</li>
+          <li>BigCommerce’s Help Center says custom checkouts use the Checkout SDK and no longer receive automatic updates such as new features, bug fixes, and security updates.</li>
+          <li>The theme guide suggests alternatives to a visual CAPTCHA, because a visual CAPTCHA does not allow alt text.</li>
+        </ul>
+        <figure class="monitor-quote">
+          <blockquote cite="https://docs.bigcommerce.com/developer/docs/storefront/stencil/themes/accessibility/wcag-compliance-levels">
+            <p>The guidelines featured below are not a complete list and were chosen to highlight possible solutions for how to meet requirements.</p>
+          </blockquote>
+          <figcaption>
+            BigCommerce Developer Docs, <a href="https://docs.bigcommerce.com/developer/docs/storefront/stencil/themes/accessibility/wcag-compliance-levels">WCAG Compliance Levels</a>, on how Cornerstone meets WCAG 2.1.
+          </figcaption>
+        </figure>
+        <figure class="monitor-quote">
+          <blockquote cite="https://support.bigcommerce.com/articles/en_US/Knowledge/Optimized-Single-Page-Checkout">
+            <p>In addition, custom checkouts no longer receive automatic updates such as new features, bug fixes, and security updates.</p>
+          </blockquote>
+          <figcaption>
+            BigCommerce Help Center, <a href="https://support.bigcommerce.com/articles/en_US/Knowledge/Optimized-Single-Page-Checkout">Optimized One-Page Checkout</a>, custom checkout settings.
+          </figcaption>
+        </figure>
+      </section>
+
+      <h2 id="who-is-responsible">Who a BigCommerce Accessibility Checklist Is For</h2>
+      <p>BigCommerce hosts the platform and the Optimized One-Page Checkout. You choose the theme and how far it is edited, upload the product photos, write the copy, build Page Builder content, and install apps and scripts. The Cornerstone notes describe the default theme. A marketplace theme or a heavily edited Cornerstone can behave differently, which is why this checklist starts with the parts you control.</p>
+      <p>An online store open to the public is the kind of business the ADA covers. A sales or rental establishment is listed in <a href="https://www.law.cornell.edu/uscode/text/42/12181">42 U.S.C. § 12181(7)(E)</a>. The Department of Justice’s <a href="https://www.ada.gov/resources/web-guidance/">web guidance</a> (March 18, 2022) says the Department’s position is that the ADA applies to the goods and services businesses offer on the web, and points to WCAG as guidance. The guidance does not set a technical standard for private business websites. This page is not legal advice. If you have received a letter or a complaint, read <a href="/blog/ada-demand-letter">what to do after an ADA demand letter</a> or <a href="/blog/ada-lawsuit-what-to-do">what to do after an ADA compliance lawsuit</a>.</p>
+
+      <h2 id="theme">The Stencil Theme on a BigCommerce Accessibility Checklist</h2>
+      <p>Start with the theme. BigCommerce’s <a href="https://docs.bigcommerce.com/developer/docs/storefront/stencil/themes/accessibility/implementing-wcag-guidelines">WCAG examples</a> say Cornerstone has a “Skip to Main” link on each page, in <code>templates/components/common/header.html</code>, to meet <a href={criterionPath('2.4.1')}>WCAG 2.4.1 Bypass Blocks</a>. Press Tab once on a fresh page load. If no skip link appears, the theme or an edit removed it.</p>
+      <p>BigCommerce’s <a href="https://docs.bigcommerce.com/developer/docs/storefront/stencil/themes/accessibility">accessible themes guide</a> gives the contrast minimums from WCAG 2.1: 4.5:1 for standard text and 3:1 for large text. That is <a href={criterionPath('1.4.3')}>WCAG 1.4.3 Contrast (Minimum)</a>, and the <a href={understandingUrl('1.4.3')}>W3C’s explanation of 1.4.3</a> defines large text. The same guide uses the mobile menu button as an example of a control that may need more contrast. Check prices, sale badges, buttons, and text on banners, not only the body color. The <a href="/tools/contrast-checker">contrast checker</a> measures any pair of colors.</p>
+      <p>The guide says the main heading should be an H1 and that heading levels should not be skipped, which supports <a href={criterionPath('1.3.1')}>WCAG 1.3.1 Info and Relationships</a>. It also asks for link text that makes sense out of context: no “click here,” no URL as the link text, and a warning when a link opens a new window. That is <a href={criterionPath('2.4.4')}>WCAG 2.4.4 Link Purpose (In Context)</a>.</p>
+
+      <h2 id="images">Alt Text, Page Builder, and the Keyboard</h2>
+      <p>BigCommerce’s guide says every <code>img</code> element should use the alt attribute. On Cornerstone, the store logo’s alt text is in <code>templates/components/common/store-logo.html</code>. For Page Builder images the steps are: Storefront, My theme, Customize, launch Page Builder, select the image widget, enter the alt text, and save. Product images take alt text in the product editor. Describe the photo, not the file name. That is <a href={criterionPath('1.1.1')}>WCAG 1.1.1 Non-text Content</a>. If a banner’s offer is written inside the image, put the same words in the alt text or, better, in real text.</p>
+      <p>For the keyboard, BigCommerce says to make sure you can reach all links, menus, buttons, and form fields, and to Tab from the top of the page to the bottom to check that the order is logical. That is <a href={criterionPath('2.1.1')}>WCAG 2.1.1 Keyboard</a> and <a href={criterionPath('2.4.3')}>2.4.3 Focus Order</a>. Watch the focus indicator as you go (<a href={criterionPath('2.4.7')}>WCAG 2.4.7 Focus Visible</a>), and make sure a sticky header or cookie bar does not cover the focused item (<a href={criterionPath('2.4.11')}>WCAG 2.4.11 Focus Not Obscured (Minimum)</a>, described in the <a href={understandingUrl('2.4.11')}>Understanding document</a>).</p>
+
+      <h2 id="options">Product Options and the Cart</h2>
+      <p>Product pages are where themes are most customized. A size or color swatch restyled with CSS still needs a name a screen reader reads, and a selected state that is not shown by color alone (<a href={criterionPath('1.4.1')}>WCAG 1.4.1 Use of Color</a> and <a href={criterionPath('4.1.2')}>WCAG 4.1.2 Name, Role, Value</a>). Add a product and listen. If the only sign is a visual badge and nothing is announced, the add-to-cart message fails <a href={criterionPath('4.1.3')}>WCAG 4.1.3 Status Messages</a>; the <a href={understandingUrl('4.1.3')}>Understanding document</a> says a status message is presented by assistive technology without receiving focus. Quick view and cart preview dialogs should take focus when they open and return it when they close.</p>
+      <p>Controls such as quantity buttons and swatches should be at least 24 by 24 CSS pixels, or have enough space around them, under <a href={criterionPath('2.5.8')}>WCAG 2.5.8 Target Size (Minimum)</a>. The <a href={understandingUrl('2.5.8')}>Understanding document for 2.5.8</a> lists the exceptions.</p>
+
+      <h2 id="checkout">Checkout on a BigCommerce Accessibility Checklist</h2>
+      <p>The default checkout is the Optimized One-Page Checkout. BigCommerce’s <a href="https://docs.bigcommerce.com/developer/docs/admin/checkout-and-cart/optimized-one-page-checkout">developer docs</a> say Cornerstone includes <code>optimized-checkout.scss</code> and that all themes share the same checkout stylesheet. Under “Customizing checkout restrictions,” they say you are free to change the contents of the classes, but you must not nest elements, change class names, or use class selectors other than those provided, because each class maps to several checkout elements.</p>
+      <p>In practice, the stylesheet is where you fix contrast, font size, and focus styling in checkout. It is not where you add a missing label or restructure an error message. After any restyle, submit checkout with an empty required field. <a href={criterionPath('3.3.1')}>WCAG 3.3.1 Error Identification</a> requires the field to be identified and the error described in text, and <a href={criterionPath('3.3.2')}>WCAG 3.3.2 Labels or Instructions</a> requires a label or instructions for each field. The W3C write-ups are the <a href={understandingUrl('3.3.1')}>Understanding document for 3.3.1</a> and the <a href={understandingUrl('3.3.2')}>one for 3.3.2</a>. If the default checkout fails one of these and the stylesheet cannot fix it, report it to BigCommerce.</p>
+      <p>A custom checkout is a different trade. BigCommerce’s <a href="https://support.bigcommerce.com/articles/en_US/Knowledge/Optimized-Single-Page-Checkout">Help Center</a> says custom checkouts use the Checkout SDK, may affect PCI-DSS compliance, and no longer receive automatic updates such as new features, bug fixes, and security updates. You get full control of the markup, and you own its accessibility. Test it with a keyboard and a screen reader after every release.</p>
+      <p>The theme guide also suggests verifying identity with methods other than a CAPTCHA, because a visual CAPTCHA does not allow alt text. That lines up with <a href={criterionPath('3.3.8')}>WCAG 3.3.8 Accessible Authentication (Minimum)</a>, which the <a href={understandingUrl('3.3.8')}>Understanding document for 3.3.8</a> explains. Do not block paste on the password field.</p>
+
+      <h2 id="cornerstone">What BigCommerce Says Cornerstone Covers</h2>
+      <p>The <a href="https://docs.bigcommerce.com/developer/docs/storefront/stencil/themes/accessibility/wcag-compliance-levels">WCAG Compliance Levels</a> page lists one technique per guideline and level. These are the rows that match the checks on this page:</p>
+      <table>
+        <caption>Selected rows from BigCommerce’s “WCAG Compliance Levels” doc for the Cornerstone theme (WCAG 2.1). BigCommerce says the list is not complete. It does not test your theme edits, content, or apps.</caption>
+        <thead>
+          <tr>
+            <th scope="col">WCAG criterion</th>
+            <th scope="col">Level</th>
+            <th scope="col">Cornerstone technique, per BigCommerce</th>
+          </tr>
+        </thead>
+        <tbody>
+          {cornerstoneRows.map((row) => (
+            <tr>
+              <th scope="row"><a href={criterionPath(row.sc)}>{row.sc} {row.name}</a></th>
+              <td>{row.level}</td>
+              <td>{row.technique}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>These are techniques, not test results for a live store. A technique such as “alt text is available” only helps if someone writes the alt text.</p>
+
+      <h2 id="apps">Apps, Script Manager, and Overlays</h2>
+      <p>BigCommerce’s WCAG examples add footer links by pasting a script into Storefront, Script Manager. Chat widgets, review badges, pop-ups, and cookie banners arrive the same way or as apps, and they load on top of the theme. Treat each one as part of your store and retest the path a shopper takes after you add it: choose an option, add to cart, open the cart, and pay.</p>
+      <p>An accessibility overlay is not one of those fixes. It runs in the browser and does not rewrite the theme, the missing label, or the checkout error. On April 21, 2025 the Federal Trade Commission issued a final order in Docket No. C-4817 requiring accessiBe to pay $1,000,000. The order says accessiBe must not claim that accessWidget can make any website compliant with WCAG, or keep it compliant automatically as the site changes, unless the claim is non-misleading and supported by competent and reliable evidence. The order is the <a href="https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf">FTC Decision and Order</a>. See <a href="/comparisons/accessibe-vs-accessbell">accessiBe vs. AccessBell</a>.</p>
+
+      <h2 id="checklist">A BigCommerce Accessibility Checklist You Can Tick</h2>
+      <p>Tick these in the theme and on the live store. The ticks stay in this browser. Nothing is sent to AccessBell. This is a planning aid. It is not a conformance claim. See the <a href="/disclaimer">disclaimer</a> and the <a href="/resources">resources</a> hub this page belongs to.</p>
+      <div data-monitor-checklist data-storage-key="accessbell-bigcommerce-checklist-v1">
+        {groups.map((group) => (
+          <fieldset class="monitor-checklist">
+            <legend>{group.legend}</legend>
+            {group.items.map((item) => (
+              <label>
+                <input type="checkbox" id={item.id} />
+                <span>{item.label}</span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+        <p data-checklist-status role="status">0 of {total} checked on this browser. Nothing is sent to AccessBell.</p>
+        <div class="monitor-actions">
+          <button class="btn btn-outline" type="button" data-checklist-reset>Clear checks on this browser</button>
+        </div>
+      </div>
+      <noscript><p>JavaScript is off, so these ticks are not saved. You can still check them while you read, or print the page. Nothing is sent to AccessBell either way.</p></noscript>
+
+      <h2 id="cannot-prove">What a BigCommerce Accessibility Checklist Cannot Prove</h2>
+      <p>BigCommerce’s Cornerstone notes are examples of techniques, not a conformance claim for your store. The Department of Justice’s web guidance says a “clean” report does not necessarily mean everything is accessible. The W3C’s <a href="https://www.w3.org/WAI/test-evaluate/">evaluating web accessibility</a> overview says no single tool can determine whether a site meets accessibility standards.</p>
+      <p>Use the checklist to find the settings. Use a scan to see what the live HTML does. A person still checks whether the alt text describes the product, whether the cart preview traps focus, and whether a checkout error names the field. <a href="/methodology">How AccessBell tests</a> separates automated results from items that need a person. The <a href="/platforms/bigcommerce/accessibility-checker">BigCommerce accessibility checker</a> and the <a href="/platforms/bigcommerce/ada-compliance-checker">BigCommerce ADA compliance checker</a> run that scan on one public page. You can also start from the <a href="/#scan">homepage scan</a>.</p>
+      <p>A <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> is ${ONE_TIME.domainAudit.price} one time. It crawls up to {PLAN.urlsPerDomain} pages of the store, lists every automated issue with the fix, and includes a PDF evidence pack, a dated good-faith summary, and an accessibility statement. A <a href={ONE_TIME.pageReport.href}>Page Report</a> is ${ONE_TIME.pageReport.price} for one page, such as a product template. Neither one renews, and neither one is a promise that the store conforms to WCAG or the ADA.</p>
+      <p>Pro monitors up to {PLAN.urlsPerDomain} URLs per domain and offers guided fix suggestions, such as alt text, a button name, or the page language. Nothing is applied until you approve it. This is not an overlay. Pro is a 3-day free trial, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends. Cancel before then and you will not be charged. Prices are on the <a href="/pricing">pricing page</a>.</p>
+    </div>
+
+    <section class="section-tight" id="check-a-page" aria-labelledby="check-title">
+      <div class="container">
+        <div class="cc-prose">
+          <h2 id="check-title">Check a BigCommerce Page, Then Audit the Store</h2>
+          <p>Paste a public product, category, or home page URL. The free scan lists automated issues on that page. If it finds critical or serious issues, the $79 Domain Audit checks the rest of the store in one pass. The same scan is on the <a href="/platforms/bigcommerce/accessibility-checker">BigCommerce accessibility checker</a>.</p>
+        </div>
+        <div class="hero-checker">
+          <ScanForm id="bc-check" buttonLabel="Scan this page">
+            <span slot="proof">Free scan of one public page, no account. <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> ${ONE_TIME.domainAudit.price} one time for up to {PLAN.urlsPerDomain} pages, or <a href="/app/signup">start a 3-day free trial</a> of Pro, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year.</span>
+          </ScanForm>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" id="scan-results" aria-live="polite" aria-busy="false" hidden>
+      <div class="container" data-results></div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="faq-title">
+      <div class="container cc-prose">
+        <h2 id="faq-title">BigCommerce Accessibility Checklist Questions</h2>
+        <Faq items={faqs} />
+      </div>
+    </section>
+
+    <div class="container cc-prose">
+      <SourceList ids={['bc-themes-a11y', 'bc-wcag-levels', 'bc-implementing-wcag', 'bc-oopc-dev', 'bc-oopc-support', 'wcag22', 'understanding', 'contrast-min', 'status-messages', 'focus-not-obscured', 'target-size', 'error-id', 'labels-instructions', 'accessible-auth', 'ada-web', 'ada-12181', 'wai-evaluate', 'ftc-accessibe-order']} />
+      <p>Related pages: <a href="/resources">all resources</a>, the <a href="/platforms/bigcommerce">BigCommerce checkers</a>, the <a href="/platforms/bigcommerce/accessibility-checker">BigCommerce accessibility checker</a>, the <a href="/resources/shopify-accessibility-checklist">Shopify accessibility checklist</a>, the <a href="/resources/woocommerce-accessibility-checklist">WooCommerce accessibility checklist</a>, the <a href="/resources/wix-accessibility-checklist">Wix accessibility checklist</a>, the <a href="/resources/wcag-2-2-checklist-for-online-stores">WCAG 2.2 checklist for online stores</a>, and the <a href="/wcag">WCAG library</a>.</p>
+    </div>
+  </article>
+  <CtaBand title="Scan a BigCommerce Page, Then Audit the Store" text="A $79 Domain Audit covers up to 500 pages once, with a prioritized fix list and a PDF evidence pack. Pro keeps the store monitored after a 3-day free trial, and applies fixes you approve. Or run a free one-page scan with no account." />
+</BaseLayout>
+<script>
+  import '../../scripts/free-scan.js';
+  import '../../scripts/monitoring-checklist.js';
+</script>

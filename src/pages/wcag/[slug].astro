@@ -3,6 +3,7 @@ import { getEntries, getEntry, getCollection, render } from 'astro:content';
 import { fitTitle } from '../../lib/titles';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
+import StickyAuditBar from '../../components/StickyAuditBar.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import ScanForm from '../../components/ScanForm.astro';
 import AuthorAvatar from '../../components/AuthorAvatar.astro';
@@ -410,6 +411,7 @@ const schema = [
     title={`Check your site for WCAG ${c.sc}`}
     text={`The free scan checks one public page for ${c.sc} ${c.name} and the other rules an automated test can see. AccessBell is a website accessibility monitoring tool, not an overlay. The main report is a one-time Domain Audit. Pro keeps the site monitored.`}
   />
+  <StickyAuditBar location="wcag_sticky_bar" />
 </BaseLayout>
 <script>
   import '../../scripts/free-scan.js';

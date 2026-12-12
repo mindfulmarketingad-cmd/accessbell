@@ -50,7 +50,7 @@ export const MORE_PLATFORMS: Platform[] = [
     lead: 'Scan any BigCommerce storefront for real WCAG failures in your Stencil theme, product options and third-party scripts, with a fix for each one.',
     stat: {
       text: 'BigCommerce publishes guidance for building accessible Stencil themes and describes the WCAG levels its default Cornerstone theme targets. Custom themes, marketplace themes and the apps you add are not covered by that work.',
-      href: 'https://developer.bigcommerce.com/stencil-docs/accessibility/WCAG-compliance-levels',
+      href: 'https://docs.bigcommerce.com/developer/docs/storefront/stencil/themes/accessibility/wcag-compliance-levels',
       label: 'BigCommerce Developer Docs: WCAG compliance levels',
     },
     whatIs: [

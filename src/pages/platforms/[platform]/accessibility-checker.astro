@@ -102,6 +102,9 @@ const schema = [
       <ul class="focus-grid">
         {p.commonIssues.map((i) => <li><h3>{i.title}</h3><p>{i.text}</p></li>)}
       </ul>
+      {p.slug === 'bigcommerce-accessibility-checker' && (
+        <p>BigCommerce’s developer docs show how the Cornerstone theme meets selected WCAG 2.1 criteria and limit what you can change in the Optimized One-Page Checkout. The <a href="/resources/bigcommerce-accessibility-checklist">BigCommerce accessibility checklist</a> quotes those pages and maps each check to a WCAG 2.2 success criterion.</p>
+      )}
       {p.slug === 'woocommerce-accessibility-checker' && (
         <p>WooCommerce’s help pages and its June 30, 2025 conformance report name the theme, alt text, label, and checkout checks a store owner still owns. The <a href="/resources/woocommerce-accessibility-checklist">WooCommerce accessibility checklist</a> quotes those pages and maps each check to a WCAG 2.2 success criterion.</p>
       )}
