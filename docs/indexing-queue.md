@@ -4,7 +4,9 @@ Pages waiting for a manual Google Search Console request. Each growth run: resub
 
 Statuses: `queued` → `requested` → `indexed` (or `error` with a note).
 
-Last run (2026-12-09): sitemap resubmitted (API 204). URL Inspection only; the API connector has no Request Indexing, so nothing was requested. `/resources/shopify-accessibility-checklist` = "URL is unknown to Google". `/blog/ada-lawsuit-what-to-do` = "Submitted and indexed", last crawl 2026-10-16 (needs a manual recrawl request for the new title). `/tools/ada-ramp-slope-calculator` = "Discovered – currently not indexed". Request these three by hand in Search Console, newest first.
+Last run (2026-12-12): sitemap resubmitted (API 204). URL Inspection only; Request Indexing is not available through the API connector. `/resources/bigcommerce-accessibility-checklist` = "URL is unknown to Google". `/blog/ada-website-compliance-guide` = "Submitted and indexed", last crawl 2026-11-13 (needs a manual recrawl request for the new title). Request these by hand in Search Console, newest first, then the backlog below.
+
+Previous run (2026-12-09): sitemap resubmitted (API 204). URL Inspection only; the API connector has no Request Indexing, so nothing was requested. `/resources/shopify-accessibility-checklist` = "URL is unknown to Google". `/blog/ada-lawsuit-what-to-do` = "Submitted and indexed", last crawl 2026-10-16 (needs a manual recrawl request for the new title). `/tools/ada-ramp-slope-calculator` = "Discovered – currently not indexed". Request these three by hand in Search Console, newest first.
 
 Previous run (2026-11-26): sitemap resubmitted, 469 discovered pages. Confirmed indexed ("URL is on Google") on Nov 26 and removed from the table: `/blog/how-to-look-up-ada-lawsuits`, `/blog/ada-requirements-for-ramps`. `/tools/ada-ramp-slope-calculator` URL Inspection = "URL is unknown to Google"; Request Indexing returned "Quota Exceeded" (attempted 2026-11-26, kept queued, retry first next run). 0 Request Indexing succeeded, quota exceeded.
 
