@@ -20,6 +20,14 @@ include_config_on_deploy = true
 scopes = "read_themes"
 use_legacy_install_flow = false
 
+[network_access]
+# Required by Shopify for apps with a theme app extension (Jan 1, 2027).
+# The AccessBell fixes app embed loads https://www.accessbell.co/fix.js, which
+# fetches /api/app/fix and /api/app/fix/error from the same origin. The
+# PageAssist toolbar links to www.accessbell.co.
+allowed_navigation_hosts = ["www.accessbell.co"]
+allowed_sources = ["https://www.accessbell.co"]
+
 [auth]
 redirect_urls = ["https://www.accessbell.co/api/shopify/auth/callback"]
 
