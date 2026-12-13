@@ -112,6 +112,7 @@ export const COVER_TOPICS = {
   'how-to-check-if-website-is-ada-compliant': { ui: 'check', label: 'ADA', caption: 'Check your website' },
   'website-accessibility-report': { ui: 'doc', label: 'Report', caption: 'Accessibility reports' },
   'website-accessibility-audit-cost': { ui: 'check-circle', label: 'Audit', caption: 'What an audit costs' },
+  'accessibility-overlay-lawsuits': { ui: 'shield', label: 'ADA', caption: 'Overlay lawsuits' },
   'ada-website-compliance-guide': { ui: 'check-circle', label: 'ADA', caption: 'Website compliance' },
   'automated-vs-manual-accessibility-testing': { ui: 'code', label: 'Testing', caption: 'Automated vs manual' },
   'famous-people-with-disabilities': { ui: 'star', label: 'People', caption: 'Famous people with disabilities' },

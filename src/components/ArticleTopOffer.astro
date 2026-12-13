@@ -1,0 +1,15 @@
+---
+import { ONE_TIME, PLAN } from '../data/pricing';
+// Below 1040px the article sidebar (with the Domain Audit card) drops to the end of
+// the article, so phone and tablet readers saw no offer until they finished reading.
+// This compact card sits above the table of contents on those widths only.
+// location is sent to GA4 as cta_location by /js/gtag-config.js (data-cta-location).
+const { location = 'article_top_offer', scanHref = '#check-your-site' } = Astro.props as { location?: string; scanHref?: string };
+---
+<div class="article-top-offer" data-cta-location={location}>
+  <p><strong>Is your own site accessible?</strong> Scan one page free, no account. For the whole site, a Domain Audit checks up to {PLAN.urlsPerDomain} pages for ${ONE_TIME.domainAudit.price}, one time.</p>
+  <p class="article-top-offer-actions">
+    <a class="btn btn-accent btn-sm" href={ONE_TIME.domainAudit.href}>Domain Audit — ${ONE_TIME.domainAudit.price}</a>
+    <a class="btn btn-outline btn-sm" href={scanHref}>Free scan</a>
+  </p>
+</div>

@@ -104,7 +104,7 @@ Our guide to the [ADA lawsuit process](/blog/ada-lawsuit-process) explains what 
 ## What Not To Do After an ADA Lawsuit
 
 - **Do not ignore it.** A default judgment is usually worse than any settlement.
-- **Do not install an overlay widget and call it fixed.** Overlays do not change your code. In 2025 the Federal Trade Commission ordered overlay vendor accessiBe to pay $1 million over misleading claims about its product ([Seyfarth Shaw](https://www.adatitleiii.com/2025/05/federal-trade-commission-orders-accessibe-to-pay-1m-for-misleading-claims-relating-to-automated-website-accessibility-remediation-tool/)). See [accessiBe vs. AccessBell](/comparisons/accessibe-vs-accessbell).
+- **Do not install an overlay widget and call it fixed.** Overlays do not change your code. In 2025 the Federal Trade Commission ordered overlay vendor accessiBe to pay $1 million over misleading claims about its product ([Seyfarth Shaw](https://www.adatitleiii.com/2025/05/federal-trade-commission-orders-accessibe-to-pay-1m-for-misleading-claims-relating-to-automated-website-accessibility-remediation-tool/)). See [accessiBe vs. AccessBell](/comparisons/accessibe-vs-accessbell) and the numbers on [accessibility overlay lawsuits](/blog/accessibility-overlay-lawsuits).
 - **Do not promise anything in writing** to the plaintiff without your lawyer.
 
 ## If Your Business Is in Missouri, California or New York

@@ -4,6 +4,7 @@ import { fitTitle } from '../../lib/titles';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import StickyAuditBar from '../../components/StickyAuditBar.astro';
+import ArticleTopOffer from '../../components/ArticleTopOffer.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import ScanForm from '../../components/ScanForm.astro';
 import AuthorAvatar from '../../components/AuthorAvatar.astro';
@@ -211,6 +212,7 @@ const schema = [
 
     <div class="container article-layout">
       <div class="article-main">
+        <ArticleTopOffer location="wcag_top_offer" />
         <TableOfContents headings={toc} variant="inline" />
         <div class="prose">
           {full ? (

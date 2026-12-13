@@ -1,17 +1,24 @@
 ---
-title: "We Tested 10 Accessibility Checker Tools on the Same Website. Here's What Each One Actually Caught"
-seoTitle: 'We Tested 10 Accessibility Checker Tools 2026 Results'
-description: "We tested 10 accessibility checker tools on one website with 35 planted barriers. Here's what each tool caught, what it missed and what it flagged by mistake."
+title: "We Tested 10 Accessibility Testing Tools on the Same Website. Here's What Each One Actually Caught"
+seoTitle: 'Accessibility Testing Tools: 10 Checkers Tested on One Site'
+description: 'We ran 10 accessibility testing tools on one site with 35 planted barriers: what each checker caught, missed and flagged by mistake, and how to combine them.'
 pubDate: 2026-09-29
+updatedDate: 2026-12-13
 category: 'Comparisons'
 contributors:
   - author: joseph-edwards
     role: Author
 history:
+  - date: 2026-12-13
+    note: 'Retitled around accessibility testing tools, rewrote the introduction, and added two sections: the types of accessibility testing tools (from the W3C page Selecting Web Accessibility Evaluation Tools) and how to choose one. Added two FAQs. The September 29 test results are unchanged; no tool was re-run.'
   - date: 2026-09-29
     note: 'First published. All ten tools run on September 29, 2026 against the same test page, using the versions listed in the article.'
 related: ['website-accessibility-checkers', 'free-tools-to-check-website-accessibility', 'automated-vs-manual-accessibility-testing']
 faqs:
+  - q: 'What are the best accessibility testing tools?'
+    a: 'It depends on the job. In our test of 10 tools on one page with 35 planted barriers, IBM Equal Access and QualWeb flagged the most (24 each, many as review prompts), AccessLint and Lighthouse led on definite failures (18 and 17), and AccessBell caught 15 with no false alarms and is the only one here that monitors a whole site on a schedule. Pair one automated engine with a manual keyboard and screen reader check.'
+  - q: 'What types of accessibility testing tools are there?'
+    a: 'The W3C groups evaluation tools into browser plugins and extensions, command-line tools, desktop or mobile applications, and online services. Some test one page at a time, others scan whole websites, and some guide you through the checks that cannot be automated.'
   - q: 'Which accessibility checker tool caught the most issues in your test?'
     a: 'IBM Equal Access and QualWeb each flagged 24 of the 35 planted barriers, but many of those were "needs review" prompts rather than definite failures, and both produced far more findings to sort through (64 and 110). For definite errors, AccessLint (18) and Lighthouse (17) led. AccessBell caught 15, with no false alarms.'
   - q: 'Can an accessibility checker find every problem on a page?'
@@ -24,7 +31,7 @@ faqs:
     a: 'We make AccessBell, so we have an obvious interest. To keep the test honest we ran every tool against the same page on the same day, published the exact versions and settings, used one scoring rule for every tool, and report AccessBell''s misses as plainly as everyone else''s.'
 ---
 
-We tested 10 accessibility checker tools on the same website to answer a simple question: when you point a tool at a page full of real accessibility barriers, what does it actually catch? Every accessibility checker tool claims to find WCAG issues. Very few comparisons show which issues, side by side, on the same code.
+We tested 10 accessibility testing tools on the same website to answer a simple question: when you point a tool at a page full of real accessibility barriers, what does it actually catch? Every accessibility testing tool, from a free browser extension to a paid monitoring service, claims to find WCAG issues. Very few comparisons show which issues, side by side, on the same code.
 
 So we built a test website with 35 known barriers, ran all ten tools against it on the same day, and matched every finding back to the barrier it was about. Here is what each accessibility checker tool caught, what it missed and what it flagged by mistake.
 
@@ -38,7 +45,7 @@ So we built a test website with 35 known barriers, ran all ten tools against it 
 - **7 barriers** were only ever raised as prompts for a person to check, never as definite failures.
 - Google Lighthouse scored the page **41 out of 100**, despite it containing 35 deliberate barriers.
 
-## How We Tested the Accessibility Checker Tools
+## How We Tested the Accessibility Testing Tools
 
 **The test site.** We built a realistic one-page store for a fictional brand, Pinecrest Trail Supply, with a header, hero, product cards, a carousel, a video, a data table, a checkout form, a sign-in form, a chat box, an embedded map and a footer. Into it we planted **35 barriers**, each a real failure of a specific WCAG success criterion or a widely recognized best practice. Some are easy for software to find (an image with no alt attribute). Others need human judgment (an informative chart marked as decorative, or a chat box that traps keyboard focus). Every barrier is listed in the results table below.
 
@@ -59,7 +66,7 @@ So we built a test website with 35 known barriers, ran all ten tools against it 
 
 **How we scored.** A tool "caught" a barrier if it reported a finding that pointed at the barrier's element and was about that problem. We counted both definite failures (**✓**) and "needs review" prompts (**R**), because a prompt still sends a person to the right place. A finding on the right element about something else did not count, and neither did a vague page-wide prompt unless it named the specific problem. Every tool was scored with the same rules.
 
-## Results: How the 10 Accessibility Checker Tools Compared
+## Results: How the 10 Accessibility Testing Tools Compared
 
 | Tool | Barriers caught (of 35) | As definite failures | As review prompts | Total findings reported | Findings not about a planted barrier |
 | --- | --- | --- | --- | --- | --- |
@@ -209,6 +216,29 @@ The Nu checker is a markup validator, not an accessibility checker, and it score
 
 AccessLint was the only tool to fail the video without captions outright, and one of three to fail the placeholder-only email field. It has no review category, so it never flagged anything that needed human judgment.
 
+## Types of Accessibility Testing Tools
+
+The W3C page [Selecting Web Accessibility Evaluation Tools](https://www.w3.org/WAI/test-evaluate/tools/selecting/) sorts tools by type: plugins or extensions for browsers and authoring tools, command-line tools, desktop or mobile applications, and online services. It also notes that "some tools check one page at a time, while others can scan entire websites." The ten tools in this test fall into four groups:
+
+| Type of accessibility testing tool | Tools in this test | Best for |
+| --- | --- | --- |
+| Rule engines and command-line testers | axe-core, Pa11y, IBM Equal Access, QualWeb, Siteimprove Alfa, AccessLint | Developers who run checks in a build or test suite |
+| Browser-based audits | Google Lighthouse | A quick score for one page in Chrome |
+| Content-author checkers | Sa11y | Editors checking a page while they write |
+| Markup validators | W3C Nu Html Checker | Finding invalid HTML that can confuse assistive technology |
+| Hosted scanning and monitoring | AccessBell | Site owners who need many pages checked on a schedule, with fixes and reports |
+
+The W3C keeps a filterable [Web Accessibility Evaluation Tools List](https://www.w3.org/WAI/test-evaluate/tools/list/) if you need a tool for something this test did not cover, such as PDFs or mobile apps.
+
+## How to Choose an Accessibility Testing Tool
+
+The same W3C page is blunt about the limits: "Tools cannot check all accessibility aspects automatically. Human judgement is required," and "evaluation tools can not determine accessibility, they can only assist in doing so." Our results agree: five barriers were missed by every tool. With that in mind, ask four questions before you pick one:
+
+1. **One page or the whole site?** A browser extension or a single-page scan is enough to learn. A store or a site with templates needs a crawler that tests many pages, or you will only ever see the page you happened to open.
+2. **Once or every day?** Sites change. A one-time audit shows today's state; monitoring catches the new failure a theme update or a product upload adds next month.
+3. **Which standard?** Check that the tool tests the version you are held to, such as WCAG 2.2 Level AA, and whether rules like touch-target size are on by default. In our test, axe-core's default run missed the 16-pixel icons because that rule ships switched off.
+4. **Who reads the output?** Developers can work from raw rule IDs. Owners and managers need each issue explained, located and paired with a fix, and a dated report they can share.
+
 ## How to Use Accessibility Checker Tools Together
 
 No single tool caught more than 69% of our barriers, so a practical setup looks like this:
@@ -216,6 +246,8 @@ No single tool caught more than 69% of our barriers, so a practical setup looks 
 1. **Monitor continuously with one engine.** Use [AccessBell](/pricing) or another monitoring service so new failures are caught when pages change.
 2. **Add a second engine for audits.** IBM Equal Access or QualWeb use different rule sets and caught several barriers the axe-based tools did not.
 3. **Test by hand.** Use a keyboard, a screen reader and our [WCAG 2.2 checklist](/blog/wcag-2-2-checklist) for everything automation cannot judge.
+
+To run this kind of test on every page of your own site at once, a [Domain Audit](/solutions/domain-audit) is $79, one time, for up to 500 pages, with each issue, the failing code and a fix.
 
 For a broader buyer's view of paid checkers and overlays, see our comparison of the [best website accessibility checkers](/blog/website-accessibility-checkers), or start now with a [free scan of your own site](/#scan).
 

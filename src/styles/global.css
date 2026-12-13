@@ -9424,3 +9424,35 @@ body.da-popup-visible .sticky-cta {
   visibility: hidden;
   pointer-events: none;
 }
+
+/* ---------- Article top offer (phones and tablets; the sidebar card covers wide screens) ---------- */
+.article-top-offer {
+  border: 2px solid var(--sage);
+  background: var(--sage-50);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.article-top-offer p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink-700);
+}
+.article-top-offer strong {
+  color: var(--ink-900);
+}
+.article-top-offer .article-top-offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.article-top-offer .btn {
+  padding: 8px 14px;
+  font-size: 0.9375rem;
+}
+@media (min-width: 1040px) {
+  .article-top-offer {
+    display: none;
+  }
+}

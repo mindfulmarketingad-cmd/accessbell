@@ -28,7 +28,7 @@ If you are comparing **accessiBe alternatives**, you are probably here for one o
 
 - accessiBe's own pricing starts around $59/month for its Micro plan and scales up with monthly site traffic, reaching close to $4,000/year at 100,000 visitors.
 - In January 2025, the [FTC fined accessiBe $1 million](https://www.ftc.gov/news-events/news/press-releases/2025/04/ftc-approves-final-order-requiring-accessibe-pay-1-million) for deceptively claiming its widget could make any site WCAG 2.1 AA compliant within 48 hours.
-- The [Overlay Fact Sheet](https://overlayfactsheet.com/en/), signed by more than 1,000 accessibility professionals, names accessiBe, UserWay, EqualWeb and AudioEye specifically as overlay vendors whose products do not fix the underlying code.
+- The [Overlay Fact Sheet](https://overlayfactsheet.com/en/), signed by more than 1,000 accessibility professionals, names accessiBe, UserWay, EqualWeb and AudioEye specifically as overlay vendors whose products do not fix the underlying code. Sites running these widgets are still sued; see our [accessibility overlay lawsuits](/blog/accessibility-overlay-lawsuits) data.
 - Only two of the five tools below (AccessBell and AccessibilityChecker.org) scan your actual code rather than patching the page in the browser.
 
 ## Compare accessiBe Alternatives at a Glance

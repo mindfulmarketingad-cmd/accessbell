@@ -16,6 +16,8 @@ Previous run (2026-11-20): sitemap resubmitted, 467 discovered; all 19 earlier b
 
 | URL | added | status | requested on | notes |
 | --- | --- | --- | --- | --- |
+| https://www.accessbell.co/blog/accessibility-overlay-lawsuits | 2026-12-13 | queued | | New page (Dec 13 growth run). |
+| https://www.accessbell.co/blog/we-tested-10-accessibility-checker-tools | 2026-12-13 | queued | | Updated (Dec 13 growth run): retitled for "accessibility testing tools" (113 impr, pos 51.7), tool-types and how-to-choose sections, 2 FAQs. Page: 539 impr, 1 click, pos 48.4 (Nov 13–Dec 10). Request a recrawl manually. |
 | https://www.accessbell.co/resources/bigcommerce-accessibility-checklist | 2026-12-12 | queued | | New page (Dec 12 growth run). |
 | https://www.accessbell.co/blog/ada-website-compliance-guide | 2026-12-12 | queued | | Updated (Dec 12 growth run): retitled for "ada compliance for websites" (116 impr, pos 77.5), requirements table, Domain Audit step, 4 FAQs. Page: 473 impr, 0 clicks, pos 78.9 (Nov 12–Dec 9). Request a recrawl manually. |
 | https://www.accessbell.co/resources/woocommerce-accessibility-checklist | 2026-12-11 | queued | | New page (Dec 11 growth run). |

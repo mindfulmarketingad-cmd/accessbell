@@ -93,7 +93,7 @@ Big retailers are sued too. UsableNet found that 36% of the top 500 e-commerce r
 
 UsableNet counted 1,427 lawsuits in 2025 against companies that had already been sued, 45% of all federal cases. Its report says plaintiff firms watch past defendants, and a single lawsuit rarely ends the exposure unless the site is actually fixed. A settlement that pays money without fixing the website leaves the same barriers for the next plaintiff, which is the problem the Department of Justice raised in the Fashion Nova case covered in our [2026 ADA lawsuits guide](/blog/ada-lawsuits-2026).
 
-Widgets did not change this. UsableNet counted 1,416 lawsuits in 2025 against companies that already had an accessibility widget on the site, between 95 and 155 every month. A widget does not fix the code a screen reader reads.
+Widgets did not change this. UsableNet counted 1,416 lawsuits in 2025 against companies that already had an accessibility widget on the site, between 95 and 155 every month. A widget does not fix the code a screen reader reads. See the month-by-month numbers in our guide to [accessibility overlay lawsuits](/blog/accessibility-overlay-lawsuits).
 
 ## Demand Letters Do Not Show Up in These Numbers
 
