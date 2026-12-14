@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import StickyAuditBar from '../../components/StickyAuditBar.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -349,6 +350,7 @@ const schema = [
     </div>
   </article>
   <CtaBand title="Scan a Wix Page, Then Audit the Site" text="A $79 Domain Audit covers up to 500 pages once, with a prioritized fix list. Pro keeps the site monitored after a 3-day free trial, and applies fixes you approve. Or run a free one-page scan with no account." />
+  <StickyAuditBar location="resource_sticky_bar" />
 </BaseLayout>
 <script>
   import '../../scripts/free-scan.js';

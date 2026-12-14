@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import { postPath } from '../../lib/posts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import StickyAuditBar from '../../components/StickyAuditBar.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import DemoVideo from '../../components/DemoVideo.astro';
@@ -193,4 +194,5 @@ const schema = [
       <p class="muted">Comparison based on publicly available information as of {formatDate(checked)} and subject to change. {c.name} and all other product and company names are trademarks of their respective owners. AccessBell is not affiliated with, endorsed by or sponsored by {c.name}. No accessibility product makes an organization legally compliant on its own. See our <a href="/disclaimer">disclaimer</a>.</p>
     </div>
   </section>
+  <StickyAuditBar location="comparison_sticky_bar" />
 </BaseLayout>

@@ -1,17 +1,24 @@
 ---
-title: '5 Best Website Accessibility Testing Software Tools (Updated 2026)'
-seoTitle: '5 Best Website Accessibility Testing Software'
-description: 'Compare the 5 best website accessibility testing software tools of 2026: AccessBell, axe DevTools, WAVE, Pope Tech and Siteimprove, by features and pricing.'
+title: 'Best Web Accessibility Software: 5 Accessibility Testing Software Tools Compared (2026)'
+seoTitle: 'Best Web Accessibility Software: 5 Testing Tools Compared'
+description: 'The best web accessibility software for testing a site in 2026: AccessBell, axe DevTools, WAVE, Pope Tech and Siteimprove compared on features, pricing and limits.'
 pubDate: 2026-10-01
+updatedDate: 2026-12-14
 category: 'Comparisons'
 contributors:
   - author: joseph-edwards
     role: Author
 history:
+  - date: 2026-12-14
+    note: 'Retitled around web accessibility software, rewrote the introduction, and added two sections: the types of web accessibility software (testing tools vs. overlays vs. audits) and what web accessibility software costs. Rechecked Pope Tech pricing on its pricing page (unchanged) and noted its PDF scanning add-on. Added two FAQs.'
   - date: 2026-10-01
     note: 'First published. Prices checked against each vendor''s pricing page where one is published, otherwise against independent estimates, as of September 2026.'
 related: ['we-tested-10-accessibility-checker-tools', 'automated-vs-manual-accessibility-testing', 'best-ada-compliance-software-for-small-businesses']
 faqs:
+  - q: 'What is web accessibility software?'
+    a: 'Web accessibility software is any tool that helps make a website usable by people with disabilities. The main kind is accessibility testing software, which checks your pages against WCAG and shows what to fix: browser extensions such as WAVE and axe DevTools, and site-wide platforms such as AccessBell, Pope Tech and Siteimprove. Overlay widgets are sold under the same name but change the page in the visitor''s browser instead of fixing the source code.'
+  - q: 'Is an accessibility overlay the same as accessibility testing software?'
+    a: 'No. Testing software finds issues so you can fix them in your code. An overlay is a script that tries to change the page as it loads. In April 2025 the FTC ordered accessiBe to pay $1 million and barred unsupported claims that its widget can make any website WCAG-compliant. AccessBell''s optional fix script applies only fixes you approve, and the lasting fix still belongs in your source code.'
   - q: 'What is the best website accessibility testing software?'
     a: 'For most teams, AccessBell: it tests every page of your site on a schedule in a real Chrome browser, shows the failing code with a corrected example, checks PDFs and keeps a dated record of your results, for $29 per domain per month. Developers who test while they code should add axe DevTools or WAVE in the browser.'
   - q: 'Is there free website accessibility testing software?'
@@ -24,12 +31,24 @@ faqs:
     a: 'axe-core is Deque''s open-source testing engine. It powers axe DevTools and Google Lighthouse''s accessibility checks, and AccessBell runs it in a real Chrome browser for every page it scans.'
 ---
 
-**Website accessibility testing software** checks your pages against the Web Content Accessibility Guidelines (WCAG) and shows what blocks people with disabilities from using your site. Some tools test one page in your browser; others test your whole site on a schedule and track what changes. We compared the 5 best website accessibility testing software tools of 2026 on features, pricing and free resources. [AccessBell](/) is our product and our top pick for most teams, and we are clear about where the other four are the better choice.
+The best **web accessibility software** for most site owners is accessibility testing software: tools that check your pages against the Web Content Accessibility Guidelines (WCAG) and show what blocks people with disabilities from using your site. Some test one page in your browser; others test your whole site on a schedule and track what changes. We compared the 5 best accessibility testing software tools of 2026 on features, pricing, free resources and limits, and explain how they differ from overlay widgets sold under the same name. [AccessBell](/) is our product and our top pick for most teams, and we are clear about where the other four are the better choice.
 
 <figure>
   <img src="/blog/best-website-accessibility-testing-software/at-a-glance.svg" width="960" height="520" alt="The 5 best website accessibility testing software tools compared by type and starting price. 1, AccessBell: whole-site monitoring with code fixes, $29 a month or $199 a year per domain. 2, axe DevTools: a browser extension for developers, free with a paid Pro plan per user. 3, WAVE: a free visual browser extension. 4, Pope Tech: a site-wide platform built on WAVE, free for 25 pages, paid from $25 a month. 5, Siteimprove: an enterprise suite, by quote.">
   <figcaption>The five tools at a glance: two for testing in the browser, three for testing the whole site.</figcaption>
 </figure>
+
+## Types of Web Accessibility Software
+
+"Web accessibility software" covers three very different products. Know which one you are buying before you compare prices.
+
+| Type | What it does | Examples | Fixes your code? |
+| --- | --- | --- | --- |
+| Browser testing tools | Test the page you have open and highlight issues | axe DevTools, WAVE, Lighthouse | No, it shows you what to fix |
+| Site-wide testing and monitoring platforms | Crawl your whole site on a schedule, track issues and alert you | AccessBell, Pope Tech, Siteimprove | No, it shows the failing code and the fix |
+| Overlay widgets | Add a toolbar and try to change the page in the visitor's browser | accessiBe's accessWidget, UserWay's widget | No, the source stays the same |
+
+Testing software is what the W3C means by evaluation tools: it finds problems so people can fix them. Overlays are a different category. In its [Decision and Order against accessiBe](https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf) (Docket No. C-4817, April 2025), the FTC required a $1 million payment and barred claims that an automated tool can make any website compliant with WCAG unless the claim is substantiated. Our guide to [accessibility overlay lawsuits](/blog/accessibility-overlay-lawsuits) covers what the lawsuit data shows for sites using widgets. The third option, a manual audit by an accessibility specialist, is a service rather than software; see [what a website accessibility audit costs](/blog/website-accessibility-audit-cost).
 
 ## What Website Accessibility Testing Software Should Do
 
@@ -123,7 +142,7 @@ Siteimprove bundles accessibility testing with SEO, content quality, analytics a
 | Engine | axe-core in real Chrome | axe-core | WAVE | WAVE | Alfa, Siteimprove's own |
 | Scheduled monitoring | Yes | No (extension) | No | Yes | Yes |
 | Failing code and a fix | Yes, with a corrected example | Yes | Highlights on the page | WAVE results with guidance | Yes |
-| PDF testing | Yes | No | No | Contact vendor | Contact vendor |
+| PDF testing | Yes | No | No | Optional add-on (Business Plus) | Contact vendor |
 | Evidence and history | Compliance Vault, scan history | Saved results on paid plans | No | Reports and history | Reports and history |
 | Choice of WCAG version and level | 2.0, 2.1 or 2.2, A to AAA | Yes | No | Contact vendor | Yes |
 
@@ -148,6 +167,18 @@ Siteimprove bundles accessibility testing with SEO, content quality, analytics a
 | Siteimprove | Browser extension, guides and webinars |
 
 <p class="compare-next" data-cta-location="comparison_table"><strong>See what these checks find on your site.</strong> The free scan tests one public page. A <a href="/solutions/domain-audit">Domain Audit is $79</a>, one time, for up to 500 pages, with every issue and its fix. To keep it fixed, <a href="/app/signup">start a 3-day Pro trial</a>, then $29 per domain per month or $199 per year.</p>
+
+## How Much Does Web Accessibility Software Cost?
+
+Web accessibility software ranges from free to five figures a year, and the price follows what is being measured:
+
+- **Free:** browser extensions (WAVE, axe DevTools' free extension, Lighthouse) and single-page scans, including [AccessBell's free scan](/#scan). Good for one page at a time; none of them monitor a site.
+- **Per page tier:** Pope Tech is free for 25 pages, then from $25 per month billed annually for 50 pages ($30 billed monthly), with Business Plus from $225 per month for 500 pages, per its [pricing page](https://www.pope.tech/websites/pricing), checked December 14, 2026.
+- **Per domain:** AccessBell Pro is $29 per domain per month or $199 per year, after a 3-day free trial, for up to 500 URLs.
+- **Per user:** axe DevTools Pro is priced per user on [Deque's plans page](https://axe.deque.com/plans).
+- **By quote:** Siteimprove and other enterprise suites do not publish prices.
+
+If you need a one-time answer rather than a subscription, for example after an ADA demand letter or before a redesign, a [Domain Audit](/solutions/domain-audit) is $79, one time, for up to 500 pages, with every automated issue, its fix and a PDF evidence pack. A [Page Report](/solutions/page-report) is $19 for one page. Neither renews.
 
 ## How to Build a Testing Stack With These Tools
 

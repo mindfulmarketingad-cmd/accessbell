@@ -85,6 +85,10 @@ export const SOURCES = {
   'bc-implementing-wcag': { label: 'Implementing WCAG Guidelines - Examples', publisher: 'BigCommerce Developer Docs', url: 'https://docs.bigcommerce.com/developer/docs/storefront/stencil/themes/accessibility/implementing-wcag-guidelines' },
   'bc-oopc-dev': { label: 'Optimized One-Page Checkout (customizing checkout restrictions)', publisher: 'BigCommerce Developer Docs', url: 'https://docs.bigcommerce.com/developer/docs/admin/checkout-and-cart/optimized-one-page-checkout' },
   'bc-oopc-support': { label: 'Optimized One-Page Checkout', publisher: 'BigCommerce Help Center', url: 'https://support.bigcommerce.com/articles/en_US/Knowledge/Optimized-Single-Page-Checkout' },
+  'wp-coding-standards': { label: 'Accessibility Coding Standards (Coding Standards Handbook)', publisher: 'WordPress Developer Resources', url: 'https://developer.wordpress.org/coding-standards/wordpress-coding-standards/accessibility/' },
+  'wp-theme-a11y-required': { label: 'Accessibility-Ready Theme Requirements', publisher: 'Make WordPress Themes', url: 'https://make.wordpress.org/themes/handbook/review/accessibility/required/' },
+  'wp-theme-a11y-review': { label: 'Accessibility (theme review handbook)', publisher: 'Make WordPress Themes', url: 'https://make.wordpress.org/themes/handbook/review/accessibility/' },
+  'wp-image-block': { label: 'Image block', publisher: 'WordPress.org Documentation', url: 'https://wordpress.org/documentation/article/image-block/' },
   'ftc-accessibe-order': { label: 'Decision and Order, In the Matter of accessiBe Inc. and accessiBe Ltd., Docket No. C-4817 (issued April 21, 2025)', publisher: 'Federal Trade Commission', url: 'https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf' },
 } as const;
 

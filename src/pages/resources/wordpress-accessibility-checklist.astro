@@ -1,0 +1,271 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StickyAuditBar from '../../components/StickyAuditBar.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ScanForm from '../../components/ScanForm.astro';
+import SourceList from '../../components/SourceList.astro';
+import { SITE } from '../../config/site';
+import { PLAN, ONE_TIME } from '../../data/pricing';
+import { criterionPath, understandingUrl } from '../../lib/wcag-pages';
+import { faqSchema, type FaqItem } from '../../lib/schema';
+
+const PATH = '/resources/wordpress-accessibility-checklist';
+const UPDATED = '2026-12-14';
+const title = 'WordPress Accessibility Checklist | AccessBell';
+const description = 'WordPress accessibility checklist: theme, alt text, headings, links, forms, plugins, and WCAG 2.2 AA. Sources: WordPress.org, the W3C, and ADA.gov.';
+
+// The 18 items WordPress requires for the accessibility-ready theme tag, as listed on
+// "Accessibility-Ready Theme Requirements" (Make WordPress Themes, last updated May 12, 2026).
+// The WCAG column is AccessBell's own mapping to the closest WCAG 2.2 success criteria.
+const readyRows: { item: string; sc: string[]; note?: string }[] = [
+  { item: 'Skip to Content link', sc: ['2.4.1'] },
+  { item: 'Meaningful landmark roles and names', sc: ['1.3.1'] },
+  { item: 'Keyboard navigation support', sc: ['2.1.1', '2.4.7'] },
+  { item: 'Controls with accessible names, roles, and states', sc: ['4.1.2'] },
+  { item: 'Labelled form fields', sc: ['3.3.2', '1.3.1'] },
+  { item: 'Headings with meaningful structure', sc: ['1.3.1', '2.4.6'] },
+  { item: 'Underlined links in text', sc: ['1.4.1'] },
+  { item: 'No ambiguous link text', sc: ['2.4.4'] },
+  { item: 'Sufficient color contrast of text and UI controls', sc: ['1.4.3', '1.4.11'] },
+  { item: 'Alternative text on images and graphics', sc: ['1.1.1'] },
+  { item: 'Accessible audio, video, and animations', sc: ['1.2.2', '2.2.2'] },
+  { item: 'Support for reflow, resize, and text spacing changes', sc: ['1.4.10', '1.4.4', '1.4.12'] },
+  { item: 'No unexpected changes of context', sc: ['3.2.2'] },
+  { item: 'No links opening new windows or tabs without warning', sc: [], note: 'No single Level A or AA criterion. A warning is good practice.' },
+  { item: 'Content on hover or focus is accessible', sc: ['1.4.13'] },
+  { item: 'Accessibility statement', sc: [], note: 'Not a WCAG criterion. The theme documents its accessibility.' },
+  { item: 'Must not recommend or require inaccessible plugins', sc: [], note: 'A theme directory rule, not a WCAG criterion.' },
+  { item: 'Screen reader text supported', sc: [], note: 'A technique (visually hidden text) that helps with 1.1.1, 2.4.4, and 4.1.2.' },
+];
+
+const groups: { legend: string; items: { id: string; label: string }[] }[] = [
+  {
+    legend: 'Theme',
+    items: [
+      { id: 'wp-ready', label: 'My theme has the accessibility-ready tag in the WordPress theme directory, or the developer gave me an accessibility conformance report. I know the tag is a minimum, not a WCAG AA claim.' },
+      { id: 'wp-skip', label: 'Pressing Tab on a fresh page load shows a “Skip to content” link first, and it moves focus to the main content.' },
+      { id: 'wp-focus', label: 'Tabbing through the header menu, search, and footer shows a visible focus indicator on every link and button. A child theme or page builder has not removed the outline.' },
+      { id: 'wp-menu', label: 'The mobile menu and any dropdown submenus open, close, and can be used with the keyboard. The menu button has a name a screen reader reads.' },
+      { id: 'wp-contrast', label: 'Body text is at least 4.5:1 against its background, and buttons and form borders are at least 3:1. I checked the colors I changed in the Site Editor or Customizer, not only the defaults.' },
+      { id: 'wp-reflow', label: 'At 400% zoom (or a 320 CSS pixel wide window) the page reads in one column without sideways scrolling.' },
+    ],
+  },
+  {
+    legend: 'Content in the editor',
+    items: [
+      { id: 'wp-alt-library', label: 'Images that carry information have alt text set in the Media Library, so the default follows the image to every page.' },
+      { id: 'wp-alt-block', label: 'Where an image needs different alt text on one page, I set it in that Image block’s settings. Purely decorative images are marked decorative, not given a file name.' },
+      { id: 'wp-headings', label: 'Each page has one H1, and the Heading block levels follow the outline (H2, then H3). I did not pick a heading level for its size.' },
+      { id: 'wp-links', label: 'Link text says where it goes. No “click here” or “read more” on its own, and links in body text are underlined or otherwise not shown by color alone.' },
+      { id: 'wp-video', label: 'Embedded videos with speech have captions, and nothing on the page auto-plays for more than five seconds without a pause control.' },
+    ],
+  },
+  {
+    legend: 'Plugins, forms, and page builders',
+    items: [
+      { id: 'wp-form-labels', label: 'Every contact, booking, and newsletter form field has a visible label. Placeholder text is not the only label.' },
+      { id: 'wp-form-errors', label: 'Submitting a form with a required field empty names the field and describes the problem in text.' },
+      { id: 'wp-popups', label: 'Popups, cookie banners, and sliders can be closed or paused with the keyboard, and they do not cover the focused element.' },
+      { id: 'wp-builder', label: 'I retested pages after adding or updating a page builder, form plugin, or slider. WordPress’s statement covers core and bundled themes, not third-party plugins.' },
+      { id: 'wp-overlay', label: 'I am not treating an accessibility overlay plugin as the fix. It does not change my theme, my alt text, or my form labels.' },
+      { id: 'wp-scan', label: 'I scanned the live site. A clean automated report is not proof the site is accessible.' },
+    ],
+  },
+];
+const total = groups.reduce((n, group) => n + group.items.length, 0);
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Is WordPress accessible out of the box?',
+    a: 'The core software aims to be. WordPress.org says it aims to make the WordPress admin and bundled themes fully compliant with WCAG 2.2 AA where possible, and its Accessibility Coding Standards expect code in core, WordPress.org sites, and official plugins to conform to WCAG 2.2 Level AA. It also says it cannot guarantee that all themes are compliant. Your theme, plugins, page builder, and content decide whether your site is accessible.',
+  },
+  {
+    q: 'Does an accessibility-ready WordPress theme make my site WCAG compliant?',
+    a: 'No. WordPress’s theme review handbook says “Accessibility Ready” does not mean the theme meets WCAG AA. It means the theme meets the minimum standards the theme review team set, such as a skip link, keyboard navigation, labelled form fields, and sufficient contrast. It is a good starting point. Your content and plugins still need checking.',
+  },
+  {
+    q: 'Where do I add alt text in WordPress?',
+    a: 'In the Media Library or in the Image block settings. WordPress’s Image block documentation says alt text added in the block settings applies only to the image on that page or post, while alt text added in the Media Library sets the default when you insert the image elsewhere. Describe the image’s purpose, or mark it decorative if it adds no information.',
+  },
+  {
+    q: 'Will an accessibility plugin or overlay make my WordPress site ADA compliant?',
+    a: 'No plugin can promise that. An overlay runs in the visitor’s browser and does not rewrite your theme, alt text, or form labels. In an order issued April 21, 2025 (Docket No. C-4817), the FTC required accessiBe to pay $1,000,000 and ordered it not to claim that its widget can make any website WCAG-compliant unless the claim is non-misleading and substantiated. The Department of Justice’s web guidance says automated checkers and overlays need to be used carefully.',
+  },
+  {
+    q: 'What does the Pro trial cost?',
+    a: `Pro is a 3-day free trial, then $${PLAN.price} per domain per month or $${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends. Cancel before then and you will not be charged. A <a href="${ONE_TIME.pageReport.href}">Page Report</a> is $${ONE_TIME.pageReport.price} for one page. A <a href="${ONE_TIME.domainAudit.href}">Domain Audit</a> is $${ONE_TIME.domainAudit.price} for up to ${PLAN.urlsPerDomain} pages. Neither renews.`,
+  },
+];
+
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${SITE.url}${PATH}#article`,
+    headline: 'WordPress Accessibility Checklist',
+    description,
+    datePublished: UPDATED,
+    dateModified: UPDATED,
+    mainEntityOfPage: { '@id': `${SITE.url}${PATH}#webpage` },
+    url: `${SITE.url}${PATH}`,
+    inLanguage: 'en-US',
+    author: { '@id': `${SITE.url}/#organization` },
+    publisher: { '@id': `${SITE.url}/#organization` },
+  },
+  faqSchema(faqs),
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{ published: `${UPDATED}T00:00:00.000Z`, modified: `${UPDATED}T00:00:00.000Z`, section: 'Resources' }}
+  breadcrumbs={[{ label: 'Resources', href: '/resources' }, { label: 'WordPress accessibility checklist', href: PATH }]}
+  schema={schema}
+>
+  <article>
+    <header class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Checklist</span>
+        <h1 id="wp-title">WordPress Accessibility Checklist</h1>
+        <p class="lead">This WordPress accessibility checklist turns WordPress.org’s own rules into checks a site owner can tick: the theme, alt text in the Media Library and Image block, headings, link text, forms, and the plugins you added. WordPress core aims for WCAG 2.2 AA; your theme, plugins, and content are your part. The ticks stay in this browser. A scan is a list of findings, not a legal opinion and not a conformance claim.</p>
+        <p>Last updated <time datetime={UPDATED}>December 14, 2026</time>. The quotes are from WordPress.org, the WordPress theme review and coding standards handbooks, the W3C, and ADA.gov.</p>
+        <div class="solution-cta">
+          <a class="btn btn-accent" href="#check-a-page">Run a free scan <Icon name="arrow" /></a>
+          <a class="btn btn-outline" href={ONE_TIME.domainAudit.href}>Audit the whole site, ${ONE_TIME.domainAudit.price}</a>
+        </div>
+        <p class="monitor-offer">A <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> is ${ONE_TIME.domainAudit.price} one time for up to {PLAN.urlsPerDomain} pages. A <a href={ONE_TIME.pageReport.href}>Page Report</a> is ${ONE_TIME.pageReport.price}. Pro is a <a href="/app/signup">3-day free trial</a>, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends.</p>
+      </div>
+    </header>
+
+    <div class="container cc-prose monitor-guide">
+      <section class="monitor-facts" aria-labelledby="key-facts">
+        <h2 id="key-facts">Key Facts for a WordPress Accessibility Checklist</h2>
+        <p>Use these when you need a short, sourced summary. The site-by-site checks are below.</p>
+        <ul>
+          <li>WordPress.org says WordPress aims to make the WordPress Admin and bundled themes fully compliant with WCAG 2.2 AA, where possible, and that it cannot guarantee that all themes are compliant.</li>
+          <li>The WordPress Accessibility Coding Standards (last updated October 14, 2026) say code in WordPress core, WordPress.org websites, and official plugins is expected to conform to WCAG 2.2 at Level AA. Third-party plugins and themes are not part of that commitment.</li>
+          <li>The accessibility-ready theme tag has 18 required items, from a skip link to an accessibility statement (Make WordPress Themes, last updated May 12, 2026).</li>
+          <li>WordPress’s theme review handbook says “Accessibility Ready” does not mean the theme meets WCAG AA. It means the theme meets the theme review team’s minimum standards.</li>
+          <li>WordPress’s Image block documentation says alt text set in the block applies only to that page or post, while alt text set in the Media Library is the default wherever the image is inserted.</li>
+        </ul>
+        <figure class="monitor-quote">
+          <blockquote cite="https://make.wordpress.org/themes/handbook/review/accessibility/">
+            <p>“Accessibility Ready” does not mean that the theme meets the WCAG guidelines AA-level. It means that the theme reaches the minimum standards that the theme review team has set.</p>
+          </blockquote>
+          <figcaption>
+            Make WordPress Themes, <a href="https://make.wordpress.org/themes/handbook/review/accessibility/">Accessibility</a> (theme review handbook). Last updated May 6, 2026.
+          </figcaption>
+        </figure>
+        <figure class="monitor-quote">
+          <blockquote cite="https://wordpress.org/about/accessibility/">
+            <p>While the WordPress project cannot guarantee that all Themes are compliant, the accessibility-ready themes have been checked by the Theme Review Team to ensure that these themes pass their basic accessibility requirements.</p>
+          </blockquote>
+          <figcaption>
+            WordPress.org, <a href="https://wordpress.org/about/accessibility/">Accessibility</a>.
+          </figcaption>
+        </figure>
+      </section>
+
+      <h2 id="who-is-responsible">Who a WordPress Accessibility Checklist Is For</h2>
+      <p>WordPress is the software. The WordPress project maintains the admin screens, the core blocks, and the bundled default themes, and its <a href="https://developer.wordpress.org/coding-standards/wordpress-coding-standards/accessibility/">Accessibility Coding Standards</a> commit that code to WCAG 2.2 Level A and AA. You choose the theme, write the content, and install the plugins. That split is why this WordPress accessibility checklist starts with the parts you control. If your store runs on WooCommerce, the <a href="/resources/woocommerce-accessibility-checklist">WooCommerce accessibility checklist</a> adds the product, cart, and checkout checks.</p>
+      <p>Title III of the ADA covers places of public accommodation, and <a href="https://www.law.cornell.edu/uscode/text/42/12181">42 U.S.C. § 12181(7)</a> lists the kinds of businesses that count, from restaurants and stores to doctors’ and lawyers’ offices. The Department of Justice’s <a href="https://www.ada.gov/resources/web-guidance/">web guidance</a> (March 18, 2022) says the Department’s position is that the ADA applies to the goods and services businesses offer on the web, and points to WCAG as guidance. It does not set a technical standard for private business websites. This page is not legal advice. If you have received a letter or a complaint, read <a href="/blog/ada-demand-letter">what to do after an ADA demand letter</a> or <a href="/blog/ada-lawsuit-what-to-do">what to do after an ADA compliance lawsuit</a>.</p>
+
+      <h2 id="theme">Theme Choice on a WordPress Accessibility Checklist</h2>
+      <p>Start in the theme directory. Themes with the accessibility-ready tag have passed a manual review by a member of WordPress’s accessibility team, and the <a href="https://make.wordpress.org/themes/handbook/review/accessibility/">theme review handbook</a> says a tagged theme can be re-reviewed at any time and must fix issues promptly or lose the tag. A premium theme sold outside the directory has had no such review. Ask the developer for an accessibility conformance report before you buy it.</p>
+      <p>These are the 18 items the <a href="https://make.wordpress.org/themes/handbook/review/accessibility/required/">Accessibility-Ready Theme Requirements</a> list. The WCAG column is our mapping to the closest WCAG 2.2 success criteria, so you can look up what each item asks for. It is not part of WordPress’s list.</p>
+      <table>
+        <caption>The accessibility-ready theme requirements from Make WordPress Themes (last updated May 12, 2026), with AccessBell’s mapping to WCAG 2.2.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Accessibility-ready requirement</th>
+            <th scope="col">Closest WCAG 2.2 criteria (our mapping)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {readyRows.map((row) => (
+            <tr>
+              <th scope="row">{row.item}</th>
+              <td>
+                {row.sc.length > 0 ? row.sc.map((sc, i) => (<>{i > 0 && ', '}<a href={criterionPath(sc)}>{sc}</a></>)) : row.note}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>The tag covers the theme as shipped. If you change the colors in the Site Editor or the Customizer, check them again against <a href={criterionPath('1.4.3')}>WCAG 1.4.3 Contrast (Minimum)</a>: 4.5:1 for normal text and 3:1 for large text, per the <a href={understandingUrl('1.4.3')}>W3C’s explanation of 1.4.3</a>. The <a href="/tools/contrast-checker">contrast checker</a> measures any pair of colors. A child theme or custom CSS that sets <code>outline: none</code> breaks <a href={criterionPath('2.4.7')}>WCAG 2.4.7 Focus Visible</a>, and a sticky header that covers the focused link fails <a href={criterionPath('2.4.11')}>WCAG 2.4.11 Focus Not Obscured (Minimum)</a>.</p>
+
+      <h2 id="content">Content Checks on a WordPress Accessibility Checklist</h2>
+      <p>Most accessibility problems on a WordPress site are in the content, and the editor puts the fixes in your hands. Alt text is <a href={criterionPath('1.1.1')}>WCAG 1.1.1 Non-text Content</a>. WordPress’s <a href="https://wordpress.org/documentation/article/image-block/">Image block documentation</a> says to add meaningful alternative text or mark the image as decorative, and explains where to put it: alt text added in the block settings applies only to that image on that page or post, while alt text added in the Media Library sets the default when you insert the image elsewhere. Fix the Media Library entry once for a logo or product photo you reuse. A file name such as <code>IMG_2044.jpg</code> is not a description.</p>
+      <p>Headings are structure, not font sizes. Use one H1 per page and pick Heading block levels in order, so a screen reader user can jump through the outline. That is <a href={criterionPath('1.3.1')}>WCAG 1.3.1 Info and Relationships</a> and <a href={criterionPath('2.4.6')}>2.4.6 Headings and Labels</a>. Link text should say where the link goes; a page of “Read more” links fails <a href={criterionPath('2.4.4')}>WCAG 2.4.4 Link Purpose (In Context)</a>. Embedded videos with speech need captions (<a href={criterionPath('1.2.2')}>WCAG 1.2.2</a>), and a slider or animation that runs for more than five seconds needs a pause control (<a href={criterionPath('2.2.2')}>WCAG 2.2.2 Pause, Stop, Hide</a>).</p>
+
+      <h2 id="plugins">Plugins, Forms, and Page Builders</h2>
+      <p>WordPress’s commitment covers core, WordPress.org sites, and official plugins. A form plugin, a page builder, a slider, or a cookie banner from a third party brings its own markup. Test each one on the page where it runs. Every form field needs a visible label (<a href={criterionPath('3.3.2')}>WCAG 3.3.2 Labels or Instructions</a>); placeholder text disappears as the visitor types, so it is not a label on its own. When the form finds an error, it must name the field and describe the problem in text (<a href={criterionPath('3.3.1')}>WCAG 3.3.1 Error Identification</a>). Custom buttons and toggles need a name, role, and state a screen reader can read (<a href={criterionPath('4.1.2')}>WCAG 4.1.2 Name, Role, Value</a>). The <a href={understandingUrl('3.3.1')}>Understanding document for 3.3.1</a> and the <a href={understandingUrl('3.3.2')}>one for 3.3.2</a> are the W3C write-ups.</p>
+      <p>An accessibility overlay plugin is not one of those fixes. It runs in the browser and does not rewrite the theme, the missing label, or the alt text. On April 21, 2025 the Federal Trade Commission issued a final order in Docket No. C-4817 requiring accessiBe to pay $1,000,000. The order says accessiBe must not claim that accessWidget can make any website compliant with WCAG unless the claim is non-misleading and supported by competent and reliable evidence. The order is the <a href="https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf">FTC Decision and Order</a>. See <a href="/blog/accessibility-overlay-lawsuits">accessibility overlay lawsuits</a> for what the lawsuit data says about widgets.</p>
+
+      <h2 id="checklist">A WordPress Accessibility Checklist You Can Tick</h2>
+      <p>Tick these in the theme and on the live site. The ticks stay in this browser. Nothing is sent to AccessBell. This is a planning aid. It is not a conformance claim. See the <a href="/disclaimer">disclaimer</a> and the <a href="/resources">resources</a> hub this page belongs to.</p>
+      <div data-monitor-checklist data-storage-key="accessbell-wordpress-checklist-v1">
+        {groups.map((group) => (
+          <fieldset class="monitor-checklist">
+            <legend>{group.legend}</legend>
+            {group.items.map((item) => (
+              <label>
+                <input type="checkbox" id={item.id} />
+                <span>{item.label}</span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+        <p data-checklist-status role="status">0 of {total} checked on this browser. Nothing is sent to AccessBell.</p>
+        <div class="monitor-actions">
+          <button class="btn btn-outline" type="button" data-checklist-reset>Clear checks on this browser</button>
+        </div>
+      </div>
+      <noscript><p>JavaScript is off, so these ticks are not saved. You can still check them while you read, or print the page. Nothing is sent to AccessBell either way.</p></noscript>
+
+      <h2 id="cannot-prove">What a WordPress Accessibility Checklist Cannot Prove</h2>
+      <p>The accessibility-ready tag is a minimum, and WordPress says so. The Department of Justice’s web guidance says a “clean” report from an automated checker does not necessarily mean everything is accessible. The W3C’s <a href="https://www.w3.org/WAI/test-evaluate/">evaluating web accessibility</a> overview says no single tool can determine whether a site meets accessibility standards.</p>
+      <p>Use the checklist to find the settings. Use a scan to see what the live HTML does. A person still checks whether the alt text describes the image, whether the menu traps focus, and whether a form error names the field. <a href="/methodology">How AccessBell tests</a> separates automated results from items that need a person. The <a href="/platforms/wordpress/accessibility-checker">WordPress accessibility checker</a> and the <a href="/platforms/wordpress/ada-compliance-checker">WordPress ADA compliance checker</a> run that scan on one public page. You can also start from the <a href="/#scan">homepage scan</a>.</p>
+      <p>A <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> is ${ONE_TIME.domainAudit.price} one time. It crawls up to {PLAN.urlsPerDomain} pages of the site, lists every automated issue with the fix, and includes a PDF evidence pack, a dated good-faith summary, and an accessibility statement. A <a href={ONE_TIME.pageReport.href}>Page Report</a> is ${ONE_TIME.pageReport.price} for one page, such as your home page or contact form. Neither one renews, and neither one is a promise that the site conforms to WCAG or the ADA.</p>
+      <p>Pro monitors up to {PLAN.urlsPerDomain} URLs per domain and offers guided fix suggestions, such as alt text, a button name, or the page language. Nothing is applied until you approve it. This is not an overlay. Pro is a 3-day free trial, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends. Cancel before then and you will not be charged. Prices are on the <a href="/pricing">pricing page</a>.</p>
+    </div>
+
+    <section class="section-tight" id="check-a-page" aria-labelledby="check-title">
+      <div class="container">
+        <div class="cc-prose">
+          <h2 id="check-title">Check a WordPress Page, Then Audit the Site</h2>
+          <p>Paste a public home, contact, or blog page URL. The free scan lists automated issues on that page. If it finds critical or serious issues, the $79 Domain Audit checks the rest of the site in one pass. The same scan is on the <a href="/platforms/wordpress/accessibility-checker">WordPress accessibility checker</a>.</p>
+        </div>
+        <div class="hero-checker">
+          <ScanForm id="wp-check" buttonLabel="Scan this page">
+            <span slot="proof">Free scan of one public page, no account. <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> ${ONE_TIME.domainAudit.price} one time for up to {PLAN.urlsPerDomain} pages, or <a href="/app/signup">start a 3-day free trial</a> of Pro, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year.</span>
+          </ScanForm>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" id="scan-results" aria-live="polite" aria-busy="false" hidden>
+      <div class="container" data-results></div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="faq-title">
+      <div class="container cc-prose">
+        <h2 id="faq-title">WordPress Accessibility Checklist Questions</h2>
+        <Faq items={faqs} />
+      </div>
+    </section>
+
+    <div class="container cc-prose">
+      <SourceList ids={['wp-a11y', 'wp-coding-standards', 'wp-theme-a11y-required', 'wp-theme-a11y-review', 'wp-image-block', 'wcag22', 'understanding', 'contrast-min', 'focus-not-obscured', 'error-id', 'labels-instructions', 'ada-web', 'ada-12181', 'wai-evaluate', 'ftc-accessibe-order']} />
+      <p>Related pages: <a href="/resources">all resources</a>, the <a href="/platforms/wordpress">WordPress checkers</a>, the <a href="/platforms/wordpress/accessibility-checker">WordPress accessibility checker</a>, the <a href="/resources/woocommerce-accessibility-checklist">WooCommerce accessibility checklist</a>, the <a href="/resources/wix-accessibility-checklist">Wix accessibility checklist</a>, the <a href="/resources/squarespace-accessibility-checklist">Squarespace accessibility checklist</a>, the <a href="/resources/website-accessibility-monitoring-tool">website accessibility monitoring tool guide</a>, and the <a href="/wcag">WCAG library</a>.</p>
+    </div>
+  </article>
+  <CtaBand title="Scan a WordPress Page, Then Audit the Site" text="A $79 Domain Audit covers up to 500 pages once, with a prioritized fix list and a PDF evidence pack. Pro keeps the site monitored after a 3-day free trial, and applies fixes you approve. Or run a free one-page scan with no account." />
+  <StickyAuditBar location="resource_sticky_bar" />
+</BaseLayout>
+<script>
+  import '../../scripts/free-scan.js';
+  import '../../scripts/monitoring-checklist.js';
+</script>
