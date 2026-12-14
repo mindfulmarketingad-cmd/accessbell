@@ -792,6 +792,38 @@ a:hover {
   min-height: 52px;
   border-radius: var(--radius);
 }
+/* Optional "Email me the results" row under the URL field. */
+.scan-form .scan-email-opt {
+  display: grid;
+  gap: 4px;
+  padding: 4px 6px 6px;
+}
+@media (min-width: 720px) {
+  .scan-form .scan-email-opt {
+    grid-column: 1 / -1;
+  }
+}
+.scan-form .scan-email-opt label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+.scan-form .scan-email-optional {
+  font-weight: 400;
+  color: var(--ink-500);
+}
+.scan-form .scan-email-opt input {
+  min-height: 46px;
+  padding: 10px 12px;
+  border-color: var(--border);
+  font-size: 1rem;
+}
+.scan-form .scan-email-consent {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-500);
+}
 .scan-meta {
   margin-top: 18px;
   display: flex;

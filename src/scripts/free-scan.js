@@ -48,6 +48,21 @@ function setError(form, message) {
   }
 }
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** POST an optional email to /api/scan-lead, which stores it in app.scan_leads and emails the results. */
+async function sendScanLead(email, url) {
+  const res = await fetch('/api/scan-lead', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, url }),
+    credentials: 'same-origin',
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Could not save your email.');
+  return data;
+}
+
 // What the scan checks, shown while it runs. The engine runs every rule at
 // once; the checklist is paced so people can see what is being tested.
 const TARGETS = {
@@ -393,7 +408,7 @@ function failingCode(samples) {
 }
 
 /** The results list, then a prompt to start the trial for fixes and monitoring. */
-function showResults(r, url, form) {
+function showResults(r, url, form, emailLead = null) {
   section.setAttribute('aria-busy', 'false');
   // The free scan tests one URL. Show which one: the domain plus any path.
   const { host, page } = (() => {
@@ -559,34 +574,48 @@ function showResults(r, url, form) {
     el('p', { id: 'scan-lead-consent', class: 'scan-lead-consent', text: "We'll email your results and occasional follow-ups; unsubscribe anytime." }),
     leadNote,
   ]);
+  const input0 = leadForm.elements.email;
+  const leadDone = (email, data) => {
+    leadNote.textContent = data.emailed === false ? `Saved. Your results email to ${email} is on its way shortly.` : `Sent. Check ${email} for your results.`;
+    leadForm.querySelector('button[type="submit"]')?.remove();
+    input0.setAttribute('readonly', '');
+    leadNote.hidden = false;
+  };
+  // The visitor already gave an email on the scan form: show its status instead of asking again.
+  if (emailLead?.email) {
+    input0.value = emailLead.email;
+    const preButton = leadForm.querySelector('button[type="submit"]');
+    if (preButton) preButton.disabled = true;
+    leadNote.textContent = `Emailing your results to ${emailLead.email}…`;
+    leadNote.hidden = false;
+    emailLead.promise.then((out) => {
+      if (out.ok) leadDone(emailLead.email, out.data);
+      else {
+        leadNote.textContent = out.error || 'Could not save your email. Please try again.';
+        leadNote.hidden = false;
+        if (preButton) preButton.disabled = false;
+      }
+    });
+  }
   leadForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const button = leadForm.querySelector('button[type="submit"]');
     const input = leadForm.elements.email;
     const email = (input.value || '').trim();
-    if (!email.includes('@')) {
+    if (!EMAIL_RE.test(email)) {
       leadNote.textContent = 'Enter a valid email address.';
       leadNote.hidden = false;
       input.focus();
       return;
     }
     button.disabled = true;
+    gaEvent('scan_email_capture', { capture_location: 'scan_results' });
     try {
-      const res = await fetch('/api/scan-lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, url }),
-        credentials: 'same-origin',
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || 'Could not save your email.');
-      leadNote.textContent = data.emailed === false ? 'Saved. Your results email is on its way shortly.' : 'Sent. Check your inbox for your results.';
-      leadForm.querySelector('button[type="submit"]').remove();
-      input.setAttribute('readonly', '');
+      const data = await sendScanLead(email, url);
+      leadDone(email, data);
     } catch (err) {
       leadNote.textContent = err.message || 'Could not save your email. Please try again.';
       button.disabled = false;
-    } finally {
       leadNote.hidden = false;
     }
   });
@@ -630,6 +659,15 @@ for (const form of forms) {
       return;
     }
     setError(form, null);
+    // Optional "Email me the results" field. Blank: nothing changes. Filled but
+    // invalid: point it out before scanning so the address is not silently lost.
+    const emailInput = form.elements.email;
+    const leadEmail = (emailInput?.value || '').trim();
+    if (leadEmail && (!EMAIL_RE.test(leadEmail) || leadEmail.length > 254)) {
+      setError(form, 'That email address does not look right. Fix it, or clear it to scan without an email.');
+      emailInput.focus();
+      return;
+    }
     busy = true;
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
@@ -648,7 +686,16 @@ for (const form of forms) {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'The scan could not be completed. Please try again.');
       await scan.toLastStep();
-      showResults(data, parsed.url, form);
+      let lead = null;
+      if (leadEmail) {
+        gaEvent('scan_email_capture', { capture_location: 'scan_form' });
+        lead = { email: leadEmail, promise: null };
+        lead.promise = sendScanLead(leadEmail, parsed.url).then(
+          (d) => ({ ok: true, data: d }),
+          (err) => ({ ok: false, error: err.message }),
+        );
+      }
+      showResults(data, parsed.url, form, lead);
       trackFreeScan();
       gaEvent('scan_complete', { scan_standard: form.elements.standard.value, critical_serious: (data.summary?.critical || 0) + (data.summary?.serious || 0) });
     } catch (err) {

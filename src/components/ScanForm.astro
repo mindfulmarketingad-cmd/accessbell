@@ -39,6 +39,21 @@ const { id, buttonLabel = 'Check accessibility', standard } = Astro.props;
     {buttonLabel}
     <Icon name="arrow" />
   </button>
+  <div class="scan-email-opt">
+    <label for={`${id}-email`}>Email me the results <span class="scan-email-optional">(optional)</span></label>
+    <input
+      id={`${id}-email`}
+      name="email"
+      type="email"
+      autocomplete="email"
+      spellcheck="false"
+      autocapitalize="off"
+      placeholder="you@example.com"
+      maxlength="254"
+      aria-describedby={`${id}-email-consent`}
+    />
+    <p class="scan-email-consent" id={`${id}-email-consent`}>Email me this report plus occasional accessibility tips. Unsubscribe anytime. Leave this blank to just see your results.</p>
+  </div>
 </form>
 <p class="scan-error" id={`${id}-error`} role="alert" data-scan-error hidden></p>
 <p class="scan-proof scan-proof-form">
