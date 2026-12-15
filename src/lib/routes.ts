@@ -33,6 +33,7 @@ const STATIC: Omit<RouteEntry, 'lastmod'>[] = [
   { path: '/resources/shopify-accessibility-checklist', label: 'Shopify Accessibility Checklist', note: 'Shopify theme, product page, cart drawer, app, and checkout checks from Shopify’s own docs and checkout VPAT.', group: 'main' },
   { path: '/resources/bigcommerce-accessibility-checklist', label: 'BigCommerce Accessibility Checklist', note: 'BigCommerce Stencil theme, Page Builder alt text, Script Manager, and Optimized One-Page Checkout checks from BigCommerce’s own docs.', group: 'main' },
   { path: '/resources/woocommerce-accessibility-checklist', label: 'WooCommerce Accessibility Checklist', note: 'WooCommerce theme, product image, variation, cart, and checkout checks from WooCommerce’s own docs and June 2025 conformance report.', group: 'main' },
+  { path: '/resources/drupal-accessibility-checklist', label: 'Drupal Accessibility Checklist', note: 'Olivero and custom theme, image field alt text, CKEditor 5, Inline Form Errors, and contributed module checks from Drupal.org, mapped to WCAG 2.2.', group: 'main' },
   { path: '/resources/wordpress-accessibility-checklist', label: 'WordPress Accessibility Checklist', note: 'The accessibility-ready theme requirements, alt text, headings, forms, and plugin checks from WordPress.org, mapped to WCAG 2.2.', group: 'main' },
   { path: '/blog', label: 'Blog', note: 'Accessibility guides and compliance insights', group: 'main' },
   { path: '/comparisons', label: 'Comparisons', note: 'AccessBell compared with other accessibility tools', group: 'main' },
@@ -100,12 +101,14 @@ export async function getRoutes(): Promise<RouteEntry[]> {
                   ? new Date('2026-12-12T00:00:00Z')
                 : r.path === '/resources/wordpress-accessibility-checklist'
                   ? new Date('2026-12-14T00:00:00Z')
+                : r.path === '/resources/drupal-accessibility-checklist'
+                  ? new Date('2026-12-15T00:00:00Z')
                   : r.path === '/tools/ada-ramp-slope-calculator'
                     ? new Date('2026-11-26T00:00:00Z')
                     : undefined,
     })),
     ...CHECKERS.map((c) => ({ path: checkerPath(c), label: c.name, note: `Free WCAG ${c.version} Level ${c.level} scan`, group: 'main' as const })),
-    ...COMPARISONS.map((c) => ({ path: comparisonPath(c), label: `${c.name} vs. AccessBell`, note: c.kind, group: 'main' as const })),
+    ...COMPARISONS.map((c) => ({ path: comparisonPath(c), label: `${c.name} vs. AccessBell`, note: c.kind, lastmod: new Date(`${c.checked}T00:00:00Z`), group: 'main' as const })),
     ...USE_CASES.map((x) => ({ path: useCasePath(x), label: x.h1, note: x.summary, lastmod: x.pubDate, group: 'main' as const })),
     ...SOLUTIONS.map((x) => ({ path: solutionPath(x), label: x.h1, note: x.summary, group: 'main' as const })),
     ...PLATFORMS.map((p) => ({ path: platformHome(p), label: `${p.name} Accessibility Checkers`, note: 'All free checkers for this platform', group: 'main' as const })),

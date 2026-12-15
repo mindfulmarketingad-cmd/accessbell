@@ -7,6 +7,7 @@ import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import DemoVideo from '../../components/DemoVideo.astro';
 import CompareCell from '../../components/CompareCell.astro';
+import ScanForm from '../../components/ScanForm.astro';
 import { SITE } from '../../config/site';
 import { faqSchema } from '../../lib/schema';
 import { formatDate } from '../../lib/format';
@@ -49,7 +50,7 @@ const schema = [
 ];
 ---
 <BaseLayout
-  title={`${title}: Features and Pricing Compared | AccessBell`.length > 60 ? `${title} Compared | AccessBell` : `${title}: Features and Pricing Compared | AccessBell`}
+  title={c.seoTitle ?? (`${title}: Features and Pricing Compared | AccessBell`.length > 60 ? `${title} Compared | AccessBell` : `${title}: Features and Pricing Compared | AccessBell`)}
   description={c.description}
   breadcrumbs={[{ label: 'Comparisons', href: '/comparisons' }, { label: title, href: comparisonPath(c) }]}
   schema={schema}
@@ -61,7 +62,7 @@ const schema = [
       <p class="cmp-lead" set:html={md(c.intro[0])} />
       <div class="cmp-cta">
         <a class="btn btn-accent" href="/app/signup">Start 3-day free trial <Icon name="arrow" /></a>
-        <a class="btn cmp-btn-ghost" href="/#scan">Run a free scan</a>
+        <a class="btn cmp-btn-ghost" href="#check-your-site">Run a free scan</a>
       </div>
     </div>
   </section>
@@ -101,6 +102,28 @@ const schema = [
       </div>
       <p class="cmp-note">Comparison based on publicly available information, checked {formatDate(checked)}, and subject to change. See the sources below.</p>
     </div>
+  </section>
+
+  {/* Comparison visitors are already pricing tools: let them scan their own site here, with the one-time Domain Audit next to the form. */}
+  <section class="section-tight" id="check-your-site" aria-labelledby="cmp-scan-title" data-cta-location="comparison_inline_scan">
+    <div class="container">
+      <div class="cc-prose">
+        <h2 id="cmp-scan-title">Check Your Own Site Before You Choose</h2>
+        <p>Paste a public page from your website. The free scan lists the automated accessibility issues on it, mapped to WCAG, right here on this page, with no account. {c.category === 'overlay' ? `If you use ${c.name} today, scan with the widget turned off to see what your code still fails.` : 'It is the same test AccessBell runs on every monitored page.'} For the whole site at once, the Domain Audit is ${ONE_TIME.domainAudit.price}, one time.</p>
+      </div>
+      <div class="hero-checker">
+        <ScanForm id="cmp-scan" buttonLabel="Scan my page">
+          <span slot="proof">Free scan of one public page, no account. A <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> is ${ONE_TIME.domainAudit.price} one time for up to {PLAN.urlsPerDomain} pages, with a prioritized fix list. To keep it fixed, <a href="/app/signup">start a 3-day free trial</a> of Pro, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year. A card is added at checkout, and you are not charged until the trial ends.</span>
+        </ScanForm>
+        <div class="cta-actions article-scan-actions">
+          <a class="btn btn-accent" href={ONE_TIME.domainAudit.href}>Get the Domain Audit — ${ONE_TIME.domainAudit.price} <Icon name="arrow" /></a>
+          <a class="btn btn-outline" href="/app/signup">Start 3-day free trial</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="results" id="scan-results" aria-live="polite" aria-busy="false" hidden>
+    <div class="container" data-results></div>
   </section>
 
   <section class="section-tight section-surface" aria-labelledby="cmp-why">
@@ -196,3 +219,6 @@ const schema = [
   </section>
   <StickyAuditBar location="comparison_sticky_bar" />
 </BaseLayout>
+<script>
+  import '../../scripts/free-scan.js';
+</script>

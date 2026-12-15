@@ -1,0 +1,274 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StickyAuditBar from '../../components/StickyAuditBar.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ScanForm from '../../components/ScanForm.astro';
+import SourceList from '../../components/SourceList.astro';
+import { SITE } from '../../config/site';
+import { PLAN, ONE_TIME } from '../../data/pricing';
+import { criterionPath, understandingUrl } from '../../lib/wcag-pages';
+import { faqSchema, type FaqItem } from '../../lib/schema';
+
+const PATH = '/resources/drupal-accessibility-checklist';
+const UPDATED = '2026-12-15';
+const title = 'Drupal Accessibility Checklist | AccessBell';
+const description = 'Drupal accessibility checklist: Olivero and custom themes, alt text, CKEditor 5, Inline Form Errors, contributed modules, and a WCAG 2.2 AA audit plan.';
+
+// Where each Drupal setting or layer lands in WCAG 2.2. The setting column is from
+// Drupal.org's "Drupal Accessibility Features" page (Drupal 11.x); the WCAG column is
+// AccessBell's own mapping to the closest WCAG 2.2 success criteria.
+const layerRows: { layer: string; check: string; sc: string[] }[] = [
+  { layer: 'Image fields and CKEditor 5 images', check: 'Alt text is required on the field and describes the image, or the image is marked decorative.', sc: ['1.1.1'] },
+  { layer: 'CKEditor 5 headings (Basic HTML offers H2 to H6)', check: 'Authors pick heading levels in order, not for their size.', sc: ['1.3.1', '2.4.6'] },
+  { layer: 'CKEditor 5 Language toolbar item', check: 'Passages in another language are marked, so screen readers switch pronunciation.', sc: ['3.1.2'] },
+  { layer: 'Form API labels, descriptions, fieldset and legend', check: 'Every field has a visible label and related controls are grouped.', sc: ['1.3.1', '3.3.2'] },
+  { layer: 'Inline Form Errors module (in core, off by default)', check: 'Errors appear next to the field and in a summary, in text.', sc: ['3.3.1', '3.3.3'] },
+  { layer: 'Drupal.announce() live regions', check: 'Content added by AJAX (filters, “load more”, cart updates) is announced.', sc: ['4.1.3'] },
+  { layer: 'TabbingManager and dialogs', check: 'Focus moves into a dialog, stays there, and returns to the button that opened it.', sc: ['2.1.2', '2.4.3'] },
+  { layer: 'Olivero or a custom theme', check: 'Focus is visible, colors you changed still meet contrast, and the layout reflows at 400% zoom.', sc: ['2.4.7', '1.4.3', '1.4.10'] },
+  { layer: 'Contributed modules and custom JavaScript', check: 'Each widget is tested where it runs; it did not pass the core accessibility gate.', sc: ['2.1.1', '4.1.2'] },
+];
+
+const groups: { legend: string; items: { id: string; label: string }[] }[] = [
+  {
+    legend: 'Theme',
+    items: [
+      { id: 'dr-theme', label: 'The public theme is Olivero, a sub-theme of it, or a contributed or custom theme I have tested myself. I know Drupal.org does not certify contributed themes for accessibility.' },
+      { id: 'dr-skip', label: 'Pressing Tab on a fresh page load shows a “Skip to main content” link first, and it moves focus to the main content.' },
+      { id: 'dr-focus', label: 'Every link, button, and form control shows a visible focus indicator. Custom CSS has not removed the outline.' },
+      { id: 'dr-menu', label: 'The main menu and any dropdowns open, close, and can be used with the keyboard. The mobile menu button has a name and says whether it is expanded.' },
+      { id: 'dr-contrast', label: 'Body text is at least 4.5:1 against its background, and buttons and input borders are at least 3:1, including any colors changed in the theme settings.' },
+      { id: 'dr-reflow', label: 'At 400% zoom (or a 320 CSS pixel wide window) pages read in one column without sideways scrolling.' },
+    ],
+  },
+  {
+    legend: 'Content and CKEditor 5',
+    items: [
+      { id: 'dr-alt-field', label: 'Alt text is required on every image field that carries information (the standard Article image field requires it; I checked my own content types too).' },
+      { id: 'dr-alt-quality', label: 'Editors write alt text that describes the image’s purpose. A required field cannot judge whether the text is useful.' },
+      { id: 'dr-headings', label: 'Each page has one H1 from the title, and body headings start at H2 and follow the outline.' },
+      { id: 'dr-language', label: 'The CKEditor 5 Language toolbar item is enabled where authors publish passages in another language.' },
+      { id: 'dr-links', label: 'Link text says where it goes. Teaser “Read more” links include the title in visually hidden text.' },
+      { id: 'dr-media', label: 'Videos with speech have captions, and nothing auto-plays for more than five seconds without a pause control.' },
+    ],
+  },
+  {
+    legend: 'Forms, modules, and testing',
+    items: [
+      { id: 'dr-ife', label: 'The Inline Form Errors module is enabled, so errors appear next to the field and in a summary.' },
+      { id: 'dr-webform', label: 'Contact, Webform, and search forms have visible labels. Placeholder text is not the only label.' },
+      { id: 'dr-ajax', label: 'Views exposed filters, “load more” buttons, and other AJAX updates announce the change to screen readers.' },
+      { id: 'dr-contrib', label: 'I reviewed each contributed module’s interface and issue queue before relying on it, and retested after updates.' },
+      { id: 'dr-overlay', label: 'I am not treating an overlay or toolbar module as the fix. It does not change my templates, alt text, or form labels.' },
+      { id: 'dr-scan', label: 'I scanned the live site and tested key pages with the keyboard. A clean automated report is not proof the site is accessible.' },
+    ],
+  },
+];
+const total = groups.reduce((n, group) => n + group.items.length, 0);
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Is Drupal accessible out of the box?',
+    a: 'Drupal core aims to be. Drupal.org says core targets WCAG 2.2 Level AA for both public-facing and administrative interfaces, and that significant core changes must pass an accessibility quality gate. It also says a finished Drupal site is not automatically accessible: accessibility depends on configuration, content, contributed modules and themes, custom code, and ongoing testing.',
+  },
+  {
+    q: 'Does the Olivero theme make my Drupal site WCAG compliant?',
+    a: 'No. Olivero is Drupal core’s default public theme and is developed with accessibility as a priority, but Drupal.org says changing templates, styles, components, or JavaScript can alter its accessibility, and that a core theme is a tested starting point, not a site-wide conformance guarantee. Your content and modules still need checking.',
+  },
+  {
+    q: 'Which Drupal modules help with accessibility?',
+    a: 'Start with what is in core. The Inline Form Errors module ships with Drupal core but is not enabled by default; turning it on puts error messages next to the fields. CKEditor 5 can add a Language toolbar item. For contributed modules, Drupal.org says they do not pass the core accessibility gate and that its list of helpful modules is not a certification, so test each one where it runs.',
+  },
+  {
+    q: 'How do I run a Drupal accessibility audit?',
+    a: `Combine an automated crawl with manual checks. Drupal.org says automated results are evidence, not proof of WCAG conformance, and that reviews should include keyboard, zoom and reflow, and assistive technology testing. A <a href="${ONE_TIME.domainAudit.href}">Domain Audit</a> crawls up to ${PLAN.urlsPerDomain} pages once for $${ONE_TIME.domainAudit.price} and lists every automated issue with the fix, which gives the manual review a starting list.`,
+  },
+  {
+    q: 'What does the Pro trial cost?',
+    a: `Pro is a 3-day free trial, then $${PLAN.price} per domain per month or $${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends. Cancel before then and you will not be charged. A <a href="${ONE_TIME.pageReport.href}">Page Report</a> is $${ONE_TIME.pageReport.price} for one page. A <a href="${ONE_TIME.domainAudit.href}">Domain Audit</a> is $${ONE_TIME.domainAudit.price} for up to ${PLAN.urlsPerDomain} pages. Neither renews.`,
+  },
+];
+
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${SITE.url}${PATH}#article`,
+    headline: 'Drupal Accessibility Checklist',
+    description,
+    datePublished: UPDATED,
+    dateModified: UPDATED,
+    mainEntityOfPage: { '@id': `${SITE.url}${PATH}#webpage` },
+    url: `${SITE.url}${PATH}`,
+    inLanguage: 'en-US',
+    author: { '@id': `${SITE.url}/#organization` },
+    publisher: { '@id': `${SITE.url}/#organization` },
+  },
+  faqSchema(faqs),
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{ published: `${UPDATED}T00:00:00.000Z`, modified: `${UPDATED}T00:00:00.000Z`, section: 'Resources' }}
+  breadcrumbs={[{ label: 'Resources', href: '/resources' }, { label: 'Drupal accessibility checklist', href: PATH }]}
+  schema={schema}
+>
+  <article>
+    <header class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Checklist</span>
+        <h1 id="dr-title">Drupal Accessibility Checklist</h1>
+        <p class="lead">This Drupal accessibility checklist turns Drupal.org’s own accessibility documentation into checks a site owner can tick: the theme, alt text on image fields and in CKEditor 5, headings, forms and the Inline Form Errors module, AJAX updates, and the contributed modules you added. Drupal core targets WCAG 2.2 AA; your theme, modules, and content are your part. The ticks stay in this browser. A scan is a list of findings, not a legal opinion and not a conformance claim.</p>
+        <p>Last updated <time datetime={UPDATED}>December 15, 2026</time>. The quotes are from Drupal.org, the W3C, and ADA.gov.</p>
+        <div class="solution-cta">
+          <a class="btn btn-accent" href="#check-a-page">Run a free scan <Icon name="arrow" /></a>
+          <a class="btn btn-outline" href={ONE_TIME.domainAudit.href}>Audit the whole site, ${ONE_TIME.domainAudit.price}</a>
+        </div>
+        <p class="monitor-offer">A <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> is ${ONE_TIME.domainAudit.price} one time for up to {PLAN.urlsPerDomain} pages. A <a href={ONE_TIME.pageReport.href}>Page Report</a> is ${ONE_TIME.pageReport.price}. Pro is a <a href="/app/signup">3-day free trial</a>, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends.</p>
+      </div>
+    </header>
+
+    <div class="container cc-prose monitor-guide">
+      <section class="monitor-facts" aria-labelledby="key-facts">
+        <h2 id="key-facts">Key Facts for a Drupal Accessibility Checklist</h2>
+        <p>Use these when you need a short, sourced summary. The site-by-site checks are below.</p>
+        <ul>
+          <li>Drupal.org says Drupal core targets WCAG 2.2 at Level AA for both public-facing and administrative interfaces, and uses ATAG 2.0 to guide the authoring experience.</li>
+          <li>Drupal.org says a finished Drupal site is not automatically accessible. Accessibility also depends on configuration, content, contributed modules and themes, custom code, and ongoing testing.</li>
+          <li>Significant changes to Drupal core must pass an accessibility quality gate. Contributed modules are maintained independently and do not pass through that gate.</li>
+          <li>Drupal.org does not currently certify contributed themes for accessibility. Olivero is the default public theme and Claro the default administration theme.</li>
+          <li>The Inline Form Errors module is included in Drupal core but is not enabled by default. The standard Article configuration requires alt text for its image field (Drupal Accessibility Features, Drupal 11.x).</li>
+        </ul>
+        <figure class="monitor-quote">
+          <blockquote cite="https://www.drupal.org/about/features/accessibility">
+            <p>A finished Drupal site is not automatically accessible. Accessibility also depends on configuration, content, contributed modules and themes, custom code, and ongoing testing.</p>
+          </blockquote>
+          <figcaption>
+            Drupal.org, <a href="https://www.drupal.org/about/features/accessibility">Accessibility</a>.
+          </figcaption>
+        </figure>
+        <figure class="monitor-quote">
+          <blockquote cite="https://www.drupal.org/about/features/accessibility">
+            <p>Automated test results are evidence, not proof of WCAG conformance. Tools can identify only a subset of accessibility barriers.</p>
+          </blockquote>
+          <figcaption>
+            Drupal.org, <a href="https://www.drupal.org/about/features/accessibility">Accessibility</a>, “Testing”.
+          </figcaption>
+        </figure>
+      </section>
+
+      <h2 id="who-is-responsible">Who a Drupal Accessibility Checklist Is For</h2>
+      <p>Drupal is the software. The Drupal community maintains core, the Olivero and Claro themes, and the <a href="https://www.drupal.org/docs/getting-started/accessibility/accessibility-coding-standards">Accessibility Coding Standards</a>, which say public-facing code should strive to meet WCAG 2.2 AA. Your agency or team chooses the theme, builds the content types and Views, installs contributed modules, and writes the content. That split is why this Drupal accessibility checklist starts with the parts you control. The <a href="/platforms/drupal">Drupal checkers</a> run a free scan on one page.</p>
+      <p>Title III of the ADA covers places of public accommodation, and <a href="https://www.law.cornell.edu/uscode/text/42/12181">42 U.S.C. § 12181(7)</a> lists the kinds of businesses that count. The Department of Justice’s <a href="https://www.ada.gov/resources/web-guidance/">web guidance</a> (March 18, 2022) says the Department’s position is that the ADA applies to the goods and services businesses offer on the web, and points to WCAG as guidance. If your Drupal site belongs to a state or local government, Title II applies instead, explained in <a href="/blog/ada-title-ii-website-compliance">ADA Title II website compliance</a>. This page is not legal advice.</p>
+
+      <h2 id="theme">Theme Checks on a Drupal Accessibility Checklist</h2>
+      <p>Start with the theme, because it renders every page. Drupal.org says Olivero and Claro include accessible patterns for navigation, forms, focus indicators, responsive layouts, and forced-colors modes, and that changing their templates, styles, components, or JavaScript can alter that. A contributed or agency-built theme has had no review from Drupal.org. Test it before launch and after each redesign.</p>
+      <p>Three theme failures show up most often in scans. Custom CSS that sets <code>outline: none</code> breaks <a href={criterionPath('2.4.7')}>WCAG 2.4.7 Focus Visible</a>. Brand colors changed in the theme settings can drop below the 4.5:1 ratio in <a href={criterionPath('1.4.3')}>WCAG 1.4.3 Contrast (Minimum)</a>, explained in the <a href={understandingUrl('1.4.3')}>W3C’s Understanding document</a>; the <a href="/tools/contrast-checker">contrast checker</a> measures any pair. A sticky header that covers the focused link fails <a href={criterionPath('2.4.11')}>WCAG 2.4.11 Focus Not Obscured (Minimum)</a>.</p>
+
+      <h2 id="layers">Where Drupal Settings Land in WCAG 2.2</h2>
+      <p>The settings in the first column come from Drupal.org’s <a href="https://www.drupal.org/docs/getting-started/accessibility/drupal-accessibility-features">Drupal Accessibility Features</a> page, which describes Drupal 11.x. The WCAG column is our mapping to the closest WCAG 2.2 success criteria. It is not part of Drupal’s documentation.</p>
+      <table>
+        <caption>Drupal core features and layers with the check to run and AccessBell’s mapping to WCAG 2.2.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Drupal feature or layer</th>
+            <th scope="col">What to check</th>
+            <th scope="col">Closest WCAG 2.2 criteria (our mapping)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {layerRows.map((row) => (
+            <tr>
+              <th scope="row">{row.layer}</th>
+              <td>{row.check}</td>
+              <td>{row.sc.map((sc, i) => (<>{i > 0 && ', '}<a href={criterionPath(sc)}>{sc}</a></>))}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h2 id="content">Content Checks on a Drupal Accessibility Checklist</h2>
+      <p>Drupal image fields and CKEditor 5 have alt text controls, and the standard Article image field requires an entry. Administrators can change that, and new content types you build do not inherit it, so check each image field’s settings. Drupal.org also notes that requiring an entry cannot tell whether the alternative is useful. Alt text is <a href={criterionPath('1.1.1')}>WCAG 1.1.1 Non-text Content</a>; a file name or “image” is not a description.</p>
+      <p>The Basic HTML text format offers headings from H2 to H6, because the page title is the H1. Pick levels in order so a screen reader user can jump through the outline (<a href={criterionPath('1.3.1')}>WCAG 1.3.1</a> and <a href={criterionPath('2.4.6')}>2.4.6</a>). If editors publish passages in another language, add the CKEditor 5 Language toolbar item so they can mark them (<a href={criterionPath('3.1.2')}>WCAG 3.1.2 Language of Parts</a>). Teaser lists full of “Read more” links fail <a href={criterionPath('2.4.4')}>WCAG 2.4.4 Link Purpose (In Context)</a> unless the title is in the link text or in visually hidden text.</p>
+
+      <h2 id="forms-modules">Forms, AJAX, and Contributed Modules</h2>
+      <p>Drupal’s Form API supports labels, descriptions, required states, and fieldset and legend elements. The Inline Form Errors module puts each error next to its field and adds a summary, but it is off by default, so enable it in Extend. That supports <a href={criterionPath('3.3.1')}>WCAG 3.3.1 Error Identification</a> and <a href={criterionPath('3.3.2')}>3.3.2 Labels or Instructions</a> (the W3C write-ups are <a href={understandingUrl('3.3.1')}>here for 3.3.1</a> and <a href={understandingUrl('3.3.2')}>here for 3.3.2</a>). When Views filters or a “load more” button change the page with AJAX, the Drupal.announce() API can tell screen reader users what changed (<a href={criterionPath('4.1.3')}>WCAG 4.1.3 Status Messages</a>).</p>
+      <p>Drupal.org says contributed modules do not pass through the core accessibility gate and that their accessibility varies by project, version, configuration, and use. It names Webform as one project that has invested extensively in accessibility, and says inclusion in its list of helpful modules is not a certification. A toolbar or overlay module is not a fix: it runs in the browser and does not change your templates or labels. On April 21, 2025 the FTC issued a final order (Docket No. C-4817) requiring accessiBe to pay $1,000,000 and barring it from claiming its widget can make any website WCAG-compliant unless the claim is substantiated; see the <a href="https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf">FTC Decision and Order</a> and <a href="/blog/accessibility-overlay-lawsuits">accessibility overlay lawsuits</a>.</p>
+
+      <h2 id="audit">A Drupal Accessibility Audit, Step by Step</h2>
+      <p>A checklist finds the settings; an audit finds what the live pages do. Drupal.org’s testing guidance says automated tools catch only a subset of barriers and that reviews should add keyboard testing, zoom and reflow testing, inspection of names and semantics, and assistive technology. A practical order for a Drupal site:</p>
+      <ol>
+        <li>Crawl the whole site with an automated scan, including content types, Views pages, and forms, and sort the results by severity.</li>
+        <li>Fix template and theme issues first, because one fix there repairs every page that uses it.</li>
+        <li>Fix content issues (alt text, headings, link text) in the editor, then retrain editors on the fields that caused them.</li>
+        <li>Test the main tasks with the keyboard and a screen reader: search, the main menu, a contact or Webform form, and any login.</li>
+        <li>Rescan after module and core updates, since Drupal.org says defaults and available features can change between releases.</li>
+      </ol>
+      <p>The <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> does step 1 for ${ONE_TIME.domainAudit.price}, one time: it crawls up to {PLAN.urlsPerDomain} pages, lists every automated issue with the failing code and the fix, and includes a PDF evidence pack, a dated good-faith summary, and an accessibility statement. A <a href={ONE_TIME.pageReport.href}>Page Report</a> is ${ONE_TIME.pageReport.price} for a single page. For the cost of outside audits, see <a href="/blog/website-accessibility-audit-cost">website accessibility audit cost</a>.</p>
+
+      <h2 id="checklist">A Drupal Accessibility Checklist You Can Tick</h2>
+      <p>Tick these in the theme, the admin, and on the live site. The ticks stay in this browser. Nothing is sent to AccessBell. This is a planning aid. It is not a conformance claim. See the <a href="/disclaimer">disclaimer</a> and the <a href="/resources">resources</a> hub this page belongs to.</p>
+      <div data-monitor-checklist data-storage-key="accessbell-drupal-checklist-v1">
+        {groups.map((group) => (
+          <fieldset class="monitor-checklist">
+            <legend>{group.legend}</legend>
+            {group.items.map((item) => (
+              <label>
+                <input type="checkbox" id={item.id} />
+                <span>{item.label}</span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+        <p data-checklist-status role="status">0 of {total} checked on this browser. Nothing is sent to AccessBell.</p>
+        <div class="monitor-actions">
+          <button class="btn btn-outline" type="button" data-checklist-reset>Clear checks on this browser</button>
+        </div>
+      </div>
+      <noscript><p>JavaScript is off, so these ticks are not saved. You can still check them while you read, or print the page. Nothing is sent to AccessBell either way.</p></noscript>
+
+      <h2 id="cannot-prove">What a Drupal Accessibility Checklist Cannot Prove</h2>
+      <p>Drupal.org says checklists and technical tests cannot replace feedback from people with disabilities, and that an assessment of Drupal core cannot establish conformance for a finished site with contributed projects, custom code, and content. The Department of Justice’s web guidance says a “clean” report from an automated checker does not necessarily mean everything is accessible, and the W3C’s <a href="https://www.w3.org/WAI/test-evaluate/">evaluating web accessibility</a> overview says no single tool can determine whether a site meets accessibility standards. <a href="/methodology">How AccessBell tests</a> separates automated results from items that need a person.</p>
+      <p>Pro monitors up to {PLAN.urlsPerDomain} URLs per domain and offers guided fix suggestions, such as alt text, a button name, or the page language. Nothing is applied until you approve it. This is not an overlay. Pro is a 3-day free trial, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends. Prices are on the <a href="/pricing">pricing page</a>.</p>
+    </div>
+
+    <section class="section-tight" id="check-a-page" aria-labelledby="check-title">
+      <div class="container">
+        <div class="cc-prose">
+          <h2 id="check-title">Check a Drupal Page, Then Audit the Site</h2>
+          <p>Paste a public home, contact, or Views listing page URL. The free scan lists automated issues on that page. If it finds critical or serious issues, the $79 Domain Audit checks the rest of the site in one pass. The same scan is on the <a href="/platforms/drupal/accessibility-checker">Drupal accessibility checker</a>.</p>
+        </div>
+        <div class="hero-checker">
+          <ScanForm id="dr-check" buttonLabel="Scan this page">
+            <span slot="proof">Free scan of one public page, no account. <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> ${ONE_TIME.domainAudit.price} one time for up to {PLAN.urlsPerDomain} pages, or <a href="/app/signup">start a 3-day free trial</a> of Pro, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year.</span>
+          </ScanForm>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" id="scan-results" aria-live="polite" aria-busy="false" hidden>
+      <div class="container" data-results></div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="faq-title">
+      <div class="container cc-prose">
+        <h2 id="faq-title">Drupal Accessibility Checklist Questions</h2>
+        <Faq items={faqs} />
+      </div>
+    </section>
+
+    <div class="container cc-prose">
+      <SourceList ids={['drupal-a11y', 'drupal-a11y-features', 'drupal-coding-standards', 'wcag22', 'understanding', 'contrast-min', 'focus-not-obscured', 'error-id', 'labels-instructions', 'ada-web', 'ada-12181', 'wai-evaluate', 'ftc-accessibe-order']} />
+      <p>Related pages: <a href="/resources">all resources</a>, the <a href="/platforms/drupal">Drupal checkers</a>, the <a href="/platforms/drupal/accessibility-checker">Drupal accessibility checker</a>, the <a href="/platforms/drupal/ada-compliance-checker">Drupal ADA compliance checker</a>, the <a href="/resources/wordpress-accessibility-checklist">WordPress accessibility checklist</a>, the <a href="/resources/website-accessibility-monitoring-tool">website accessibility monitoring tool guide</a>, and the <a href="/wcag">WCAG library</a>.</p>
+    </div>
+  </article>
+  <CtaBand title="Scan a Drupal Page, Then Audit the Site" text="A $79 Domain Audit covers up to 500 pages once, with a prioritized fix list and a PDF evidence pack. Pro keeps the site monitored after a 3-day free trial, and applies fixes you approve. Or run a free one-page scan with no account." />
+  <StickyAuditBar location="resource_sticky_bar" />
+</BaseLayout>
+<script>
+  import '../../scripts/free-scan.js';
+  import '../../scripts/monitoring-checklist.js';
+</script>

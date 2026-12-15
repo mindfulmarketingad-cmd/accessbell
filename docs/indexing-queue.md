@@ -20,6 +20,8 @@ Previous run (2026-11-20): sitemap resubmitted, 467 discovered; all 19 earlier b
 
 | URL | added | status | requested on | notes |
 | --- | --- | --- | --- | --- |
+| https://www.accessbell.co/resources/drupal-accessibility-checklist | 2026-12-15 | queued | | New page (Dec 15 growth run). |
+| https://www.accessbell.co/comparisons/accessibe-vs-accessbell | 2026-12-15 | queued | | Updated (Dec 15 growth run): retitled for "accessibe pricing" / "accessibe alternatives", pricing and alternatives sections, 2 FAQs. Page: 392 impr, 0 clicks, pos 55.7 (Nov 15–Dec 12). Request a recrawl manually. |
 | https://www.accessbell.co/resources/wordpress-accessibility-checklist | 2026-12-14 | queued | | New page (Dec 14 growth run). |
 | https://www.accessbell.co/blog/best-website-accessibility-testing-software | 2026-12-14 | queued | | Updated (Dec 14 growth run): retitled for "web accessibility software" (40 impr, pos 52.0), types and cost sections, 2 FAQs. Page: 314 impr, 0 clicks, pos 40.2 (Nov 14–Dec 11). Request a recrawl manually. |
 | https://www.accessbell.co/blog/accessibility-overlay-lawsuits | 2026-12-13 | queued | | New page (Dec 13 growth run). |

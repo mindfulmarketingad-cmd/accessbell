@@ -89,6 +89,9 @@ export const SOURCES = {
   'wp-theme-a11y-required': { label: 'Accessibility-Ready Theme Requirements', publisher: 'Make WordPress Themes', url: 'https://make.wordpress.org/themes/handbook/review/accessibility/required/' },
   'wp-theme-a11y-review': { label: 'Accessibility (theme review handbook)', publisher: 'Make WordPress Themes', url: 'https://make.wordpress.org/themes/handbook/review/accessibility/' },
   'wp-image-block': { label: 'Image block', publisher: 'WordPress.org Documentation', url: 'https://wordpress.org/documentation/article/image-block/' },
+  'drupal-a11y': { label: 'Accessibility', publisher: 'Drupal.org', url: 'https://www.drupal.org/about/features/accessibility' },
+  'drupal-a11y-features': { label: 'Drupal Accessibility Features (Drupal 11.x)', publisher: 'Drupal.org Documentation', url: 'https://www.drupal.org/docs/getting-started/accessibility/drupal-accessibility-features' },
+  'drupal-coding-standards': { label: 'Accessibility Coding Standards', publisher: 'Drupal.org Documentation', url: 'https://www.drupal.org/docs/getting-started/accessibility/accessibility-coding-standards' },
   'ftc-accessibe-order': { label: 'Decision and Order, In the Matter of accessiBe Inc. and accessiBe Ltd., Docket No. C-4817 (issued April 21, 2025)', publisher: 'Federal Trade Commission', url: 'https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf' },
 } as const;
 

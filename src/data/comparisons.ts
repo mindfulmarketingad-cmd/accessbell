@@ -21,6 +21,8 @@ export type Comparison = {
   /** One-line summary for cards */
   summary: string;
   description: string;
+  /** Optional full title tag (65 characters or fewer). Defaults to "<name> vs. AccessBell …". */
+  seoTitle?: string;
   /** "The short version" box */
   short: string;
   intro: string[];
@@ -175,13 +177,14 @@ export const COMPARISONS: Comparison[] = [
     name: 'accessiBe',
     kind: 'Overlay widget',
     summary: 'accessiBe’s accessWidget changes your page in the visitor’s browser and is priced by traffic. AccessBell finds issues in your code and documents every fix for a flat price.',
-    description: 'accessiBe vs AccessBell: an AI overlay priced by traffic, and fined $1 million by the FTC, vs code-level fixes, daily monitoring and evidence for $29 per domain.',
+    description: 'accessiBe vs AccessBell: accessiBe pricing from $59/month by traffic, the $1 million FTC order, and alternatives that fix code, for $29 per domain or a $79 audit.',
+    seoTitle: 'accessiBe vs AccessBell: Pricing, FTC Order and Alternatives',
     intro: [
-      'accessiBe is best known for accessWidget, an AI-powered overlay that adjusts your page in the visitor’s browser and adds a toolbar. AccessBell takes the opposite approach: it tests your pages, shows the failing code with a corrected example so it can be fixed at the source, and keeps dated evidence of your work.',
+      'accessiBe is best known for accessWidget, an AI-powered overlay that adjusts your page in the visitor’s browser and adds a toolbar, with accessiBe pricing set by your monthly traffic. AccessBell takes the opposite approach: it tests your pages, shows the failing code with a corrected example so it can be fixed at the source, and keeps dated evidence of your work. If you are weighing accessiBe alternatives, this page compares the price, the FTC order and what each one changes on your site.',
     ],
     short: 'accessiBe sells an AI overlay priced by traffic, and was ordered by the FTC to pay $1 million over its compliance claims. AccessBell is not an overlay: it shows the code to fix, monitors 500 URLs per domain daily and documents every fix, for $29 per domain.',
     cells: {
-      price: 'From $490/year for up to 5,000 monthly visits',
+      price: 'From $59/month or $490/year (Micro plan, up to 5,000 monthly visits)',
       free: 'Free scan',
       flatPrice: false,
       approvedFix: 'AI changes applied in the browser',
@@ -194,6 +197,20 @@ export const COMPARISONS: Comparison[] = [
       { h: 'Price that does not grow with traffic', text: 'accessiBe’s widget price rises with monthly visits. AccessBell is $29 per domain per month whatever your traffic.' },
     ],
     background: [
+      {
+        h: 'accessiBe Pricing in 2026',
+        paras: [
+          'The [accessWidget pricing page](https://accessibe.com/pricing/accesswidget) (checked December 15, 2026) lists four plans priced by traffic. accessiBe says it uses Similarweb to estimate your average monthly visits over the past six months. Micro is $59 a month or $490 a year for up to 5,000 visits a month. Growth is $179 a month or $1,490 a year for up to 30,000 visits. Scale is $479 a month or $3,990 a year for up to 100,000 visits and adds yearly manual testing. Enterprise, above 100,000 visits, is a custom quote. Subdomains need their own plans.',
+          'AccessBell Pro is $29 per domain per month or $199 per year whatever your traffic, after a 3-day free trial, and monitors up to 500 URLs per domain. If you want a one-time answer before any subscription, the [$79 Domain Audit](/solutions/domain-audit) crawls up to 500 pages once and lists every automated issue with the fix. A [Page Report](/solutions/page-report) is $19 for one page.',
+        ],
+      },
+      {
+        h: 'accessiBe Alternatives: Overlay, Testing Tool or Audit',
+        paras: [
+          'accessiBe alternatives fall into three groups. Other overlays, such as [UserWay](/comparisons/userway-vs-accessbell) and [AudioEye](/comparisons/audioeye-vs-accessbell), also add a script to your pages. Testing and monitoring tools, including AccessBell, find issues in your code and leave the fixing to you or your developer. A manual audit by an accessibility specialist covers what automated tools cannot judge. Our [accessiBe alternatives guide](/blog/5-accessibe-alternatives) compares five options, and [accessibility overlay lawsuits](/blog/accessibility-overlay-lawsuits) covers what happens to sites that rely on a widget.',
+          'If you are removing accessWidget, scan the site with the widget turned off first. That shows what your code still fails without it, which is what a demand letter or lawsuit is based on.',
+        ],
+      },
       {
         h: 'What the FTC Found',
         paras: [
@@ -212,7 +229,9 @@ export const COMPARISONS: Comparison[] = [
     chooseUs: ['You want issues fixed in your code, with the fix shown.', 'You want a price that does not rise with traffic.', 'You want dated evidence of testing and fixes.'],
     faqs: [
       { q: 'Does accessiBe make a website ADA compliant?', a: 'No tool can on its own. The FTC ordered accessiBe to pay $1 million in 2025 over claims that its widget could make any website WCAG compliant, and sites using overlays have continued to be sued.' },
-      { q: 'How much does accessiBe cost compared with AccessBell?', a: 'accessiBe’s accessWidget starts at $490 a year for up to 5,000 monthly visits and rises with traffic. AccessBell is $29 per domain per month or $199 per year.' },
+      { q: 'How much does accessiBe cost compared with AccessBell?', a: 'accessiBe’s accessWidget starts at $59 a month or $490 a year for up to 5,000 monthly visits and rises with traffic: $179 a month for up to 30,000 visits and $479 a month for up to 100,000 (pricing page checked December 15, 2026). AccessBell is $29 per domain per month or $199 per year, or a one-time $79 Domain Audit.' },
+      { q: 'What are the best accessiBe alternatives?', a: 'It depends on what you want changed. Another overlay, such as UserWay or AudioEye, works the same way as accessWidget. A testing and monitoring tool such as AccessBell finds the issues in your code so they can be fixed at the source. A manual audit covers what automated tools cannot judge. Our accessiBe alternatives guide compares five options.' },
+      { q: 'Is accessiBe the same as UserWay?', a: 'No. They are different companies, but both sell a widget that runs in the visitor’s browser on top of your page. See UserWay vs. AccessBell for how UserWay’s pricing and features compare.' },
       { q: 'How do I switch from accessiBe to AccessBell?', a: 'Run a free AccessBell scan with the widget removed to see what your code still fails, fix the critical issues first, then monitor the whole domain with a 3-day free trial.' },
     ],
     sources: [
@@ -220,8 +239,8 @@ export const COMPARISONS: Comparison[] = [
       { label: 'FTC: final order requiring accessiBe to pay $1 million', href: 'https://www.ftc.gov/news-events/news/press-releases/2025/04/ftc-approves-final-order-requiring-accessibe-pay-1-million' },
       OVERLAY_FACT_SHEET,
     ],
-    related: ['5-accessibe-alternatives', 'ada-website-accessibility'],
-    checked: '2026-10-01',
+    related: ['5-accessibe-alternatives', 'accessibility-overlay-lawsuits', 'ada-website-accessibility'],
+    checked: '2026-12-15',
   },
   {
     slug: 'userway-vs-accessbell',
