@@ -4,7 +4,9 @@ Pages waiting for a manual Google Search Console request. Each growth run: resub
 
 Statuses: `queued` → `requested` → `indexed` (or `error` with a note).
 
-Last run (2026-12-14): sitemap resubmitted (API 204). URL Inspection only; Request Indexing is not available through the API connector. `/resources/wordpress-accessibility-checklist` = "URL is unknown to Google". `/blog/best-website-accessibility-testing-software` = "Submitted and indexed", last crawl 2026-11-17 (needs a manual recrawl request for the new title). Request these by hand in Search Console, newest first, then the backlog below.
+Last run (2026-12-15): sitemap resubmitted (API 204). URL Inspection only; Request Indexing is not available through the API connector. `/resources/drupal-accessibility-checklist` = "URL is unknown to Google". `/comparisons/accessibe-vs-accessbell` = "Submitted and indexed", last crawl 2026-11-22 (needs a manual recrawl request for the new title). `/resources/wordpress-accessibility-checklist` (Dec 14) = "Discovered – currently not indexed". Request these by hand in Search Console, newest first, then the backlog below.
+
+Previous run (2026-12-14): sitemap resubmitted (API 204). URL Inspection only; Request Indexing is not available through the API connector. `/resources/wordpress-accessibility-checklist` = "URL is unknown to Google". `/blog/best-website-accessibility-testing-software` = "Submitted and indexed", last crawl 2026-11-17 (needs a manual recrawl request for the new title). Request these by hand in Search Console, newest first, then the backlog below.
 
 Previous run (2026-12-13): sitemap resubmitted (API 204). URL Inspection only; Request Indexing is not available through the API connector. `/blog/accessibility-overlay-lawsuits` = "URL is unknown to Google". `/blog/we-tested-10-accessibility-checker-tools` = "Submitted and indexed", last crawl 2026-09-29 (needs a manual recrawl request for the new title). Request these by hand in Search Console, newest first, then the backlog below.
 
