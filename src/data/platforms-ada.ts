@@ -350,7 +350,7 @@ export const ADA_CONTENT: Record<string, AdaContent> = {
     ],
     statement: 'Publish an accessibility statement as a basic page linked in the footer menu, with the standard you follow, known gaps and a contact for feedback.',
     faqs: [
-      { q: 'Is a Drupal site ADA compliant?', a: 'Drupal core aims for WCAG 2.1 AA, but your theme, modules and content decide the result. Scan the live site.' },
+      { q: 'Is a Drupal site ADA compliant?', a: 'Drupal.org says core targets WCAG 2.2 Level AA, and that a finished site is not automatically accessible. Your theme, modules, and content decide the result. Scan the live site.' },
       { q: 'Does the ADA Title II rule apply to my Drupal site?', a: 'If you are a state or local government entity, the rule requires WCAG 2.1 AA, with compliance dates in April 2027 and April 2028 after the 2026 extension.' },
       { q: 'Can I use AccessBell for Section 508 on Drupal?', a: 'Yes. Choose the Section 508 preset for WCAG 2.0 AA checks, or the ADA preset for WCAG 2.1 AA.' },
     ],

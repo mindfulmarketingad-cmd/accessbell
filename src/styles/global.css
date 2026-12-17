@@ -1775,7 +1775,10 @@ a:hover {
   background: var(--sage-50);
   border-width: 2px;
 }
-/* Mobile and tablet: the aside is not sticky, so ADA posts get a bottom bar instead. */
+/* Mobile and tablet: the aside is not sticky, so ADA posts get a bottom bar instead.
+   Padding applies only while the bar is actually shown. The bar stays in the DOM
+   with the hidden attribute until its script runs, and again after it is dismissed,
+   and :has() would otherwise leave a blank strip under the footer. */
 .sticky-cta {
   position: fixed;
   inset: auto 0 0 0;
@@ -1807,14 +1810,14 @@ a:hover {
   padding: 10px 14px;
   font-size: 0.875rem;
 }
-body:has(.sticky-cta) {
+body:has(.sticky-cta:not([hidden])) {
   padding-bottom: 7.5rem;
 }
 @media (min-width: 1040px) {
   .sticky-cta {
     display: none;
   }
-  body:has(.sticky-cta) {
+  body:has(.sticky-cta:not([hidden])) {
     padding-bottom: 0;
   }
 }

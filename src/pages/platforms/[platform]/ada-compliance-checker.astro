@@ -129,6 +129,9 @@ const schema = [
       {p.slug === 'drupal-accessibility-checker' && (
         <p>Drupal.org says automated test results are evidence, not proof of WCAG conformance, and that Drupal.org does not certify contributed themes. The <a href="/resources/drupal-accessibility-checklist">Drupal accessibility checklist</a> turns that into WCAG 2.2 checks and a step-by-step Drupal accessibility audit.</p>
       )}
+      {p.slug === 'webflow-accessibility-checker' && (
+        <p>Webflow’s Audit panel does not check components, CMS images, or contrast, and its accessible-elements table still asks you to add focus styles on tabs, dropdowns, sliders, and the navbar. The <a href="/resources/webflow-accessibility-checklist">Webflow accessibility checklist</a> turns that into WCAG 2.2 checks.</p>
+      )}
       {p.slug === 'wordpress-accessibility-checker' && (
         <p>WordPress.org says it cannot guarantee that every theme is accessible, and the theme handbook says the accessibility-ready tag does not mean WCAG AA. The <a href="/resources/wordpress-accessibility-checklist">WordPress accessibility checklist</a> turns that into WCAG 2.2 checks for the theme, content, forms, and plugins.</p>
       )}

@@ -154,8 +154,8 @@ export const MORE_PLATFORMS: Platform[] = [
     description: 'Free Drupal accessibility checker. Scan your Drupal site for theme, Views, Layout Builder, form and contributed module issues that break WCAG compliance.',
     lead: 'Scan any Drupal site for real WCAG failures in custom themes, Layout Builder pages, webforms and contributed modules, with a fix for each one.',
     stat: {
-      text: 'The Drupal project says Drupal core aims to meet WCAG 2.1 AA and that accessibility is part of its release process. That makes custom themes, contributed modules and editor-entered content the most likely sources of issues on a Drupal site.',
-      href: 'https://www.drupal.org/about/accessibility',
+      text: 'Drupal.org says Drupal core targets WCAG 2.2 Level AA for public and administrative interfaces, and that a finished Drupal site is not automatically accessible. Custom themes, contributed modules, and editor-entered content are where most issues on a Drupal site come from.',
+      href: 'https://www.drupal.org/about/features/accessibility',
       label: 'Drupal.org: Accessibility',
     },
     whatIs: [

@@ -9,6 +9,7 @@ import CtaBand from '../../../components/CtaBand.astro';
 import PlatformLogo from '../../../components/PlatformLogo.astro';
 import { SITE } from '../../../config/site';
 import { faqSchema } from '../../../lib/schema';
+import { PLAN, ONE_TIME } from '../../../data/pricing';
 import { PLATFORMS, platformHome, platformId, platformPath, platformAdaPath, platformCheckers, type Platform } from '../../../data/platforms';
 import { ADA_CONTENT } from '../../../data/platforms-ada';
 
@@ -21,8 +22,11 @@ const checkers = platformCheckers(p);
 const ada = ADA_CONTENT[platformId(p)];
 const url = `${SITE.url}${platformHome(p)}`;
 const related = (await Promise.all(p.related.map((id) => getEntry('blog', id)))).filter(Boolean);
-const title = `${p.name} Accessibility Checkers`;
-const description = `Free ${p.name} accessibility checkers for WCAG 2.2, WCAG 2.1, ADA, Section 508 and EN 301 549. Scan your ${p.name} site and see what to fix.`;
+const isDrupal = platformId(p) === 'drupal';
+const title = isDrupal ? 'Drupal Accessibility Audit and WCAG Checker' : `${p.name} Accessibility Checkers`;
+const description = isDrupal
+  ? 'Drupal accessibility audit: free WCAG 2.2 and ADA checkers for your site, what Drupal core covers, and what your theme, modules, and content still decide.'
+  : `Free ${p.name} accessibility checkers for WCAG 2.2, WCAG 2.1, ADA, Section 508 and EN 301 549. Scan your ${p.name} site and see what to fix.`;
 
 const GROUP_ORDER = ['ecommerce', 'cms', 'builder', 'framework', 'host'] as const;
 const GROUP_HEADING = { ecommerce: 'E-commerce platforms', cms: 'Content management systems', builder: 'Website and page builders', framework: 'Frameworks and developer platforms', host: 'Web hosts' } as const;
@@ -35,6 +39,13 @@ const faqs = [
   { q: `Which ${p.name} checker should I use first?`, a: `Start with the ${p.name} Accessibility Checker for a full WCAG 2.2 view of a page. Use the ${p.name} ADA Compliance Checker if your main concern is an ADA website claim, the Section 508 Checker if you work with US federal agencies, and the EN 301 549 Checker if you sell to consumers in the EU.` },
   { q: `Do the ${p.name} checkers need an account?`, a: 'No. The scan is free and needs no sign-up. A 3-day free trial adds the failing code, fixes, monitoring of up to 500 pages per domain and a dated record of your work.' },
 ];
+if (isDrupal) {
+  faqs.push(
+    { q: 'What is a Drupal accessibility audit?', a: `It checks the live site: the theme, the contributed modules, and the content editors publish. <a href="https://www.drupal.org/about/features/accessibility">Drupal.org</a> says core targets WCAG 2.2 Level AA, and that a finished Drupal site is not automatically accessible. Automated results are evidence, not proof of conformance. A free scan covers one public page. A <a href="${ONE_TIME.domainAudit.href}">Domain Audit</a> crawls up to ${PLAN.urlsPerDomain} pages once for $${ONE_TIME.domainAudit.price}.` },
+    { q: 'Which Drupal WCAG standards does core target?', a: 'Drupal.org says Drupal core targets WCAG 2.2 at Level AA for public and administrative interfaces. Contributed modules do not pass that core accessibility gate, and Drupal.org does not certify contributed themes. The theme and modules on your site still need a check against the same criteria. The <a href="/resources/drupal-accessibility-checklist">Drupal accessibility checklist</a> lists the settings.' },
+    { q: 'Does Drupal ADA compliance come with the CMS?', a: 'No. If the site belongs to a business open to the public, <a href="https://www.ada.gov/resources/web-guidance/">ADA.gov’s web guidance</a> says the ADA applies to the goods and services offered on the web. If it belongs to a state or local government, <a href="/blog/ada-title-ii-website-compliance">Title II</a> applies. Core’s target is not a finding that your pages comply.' },
+  );
+}
 
 const schema = [
   {
@@ -59,7 +70,14 @@ const schema = [
     <div class="container">
       <div class="checker-logo"><PlatformLogo slug={p.slug} name={p.name} size="lg" /></div>
       <h1 id="platform-home-title">{title}</h1>
-      <p class="lead">Free {p.name} accessibility checkers from AccessBell. {p.lead}</p>
+      {isDrupal ? (
+        <>
+          <p class="lead">A Drupal accessibility audit starts with the published site. Drupal.org says core targets WCAG 2.2 Level AA for public and administrative interfaces, and that a finished Drupal site is not automatically accessible. These free checkers scan one public page of your Drupal site for WCAG, ADA, Section 508, or EN 301 549 issues, so you can see what the theme, modules, and content still break.</p>
+          <p>Checked <time datetime="2026-12-17">December 17, 2026</time> against Drupal.org’s accessibility pages. The step-by-step settings are on the <a href="/resources/drupal-accessibility-checklist">Drupal accessibility checklist</a>.</p>
+        </>
+      ) : (
+        <p class="lead">Free {p.name} accessibility checkers from AccessBell. {p.lead}</p>
+      )}
     </div>
   </section>
 
@@ -104,6 +122,9 @@ const schema = [
       {p.slug === 'drupal-accessibility-checker' && (
         <p>Drupal.org says core targets WCAG 2.2 AA but that a finished Drupal site is not automatically accessible, and that contributed modules do not pass the core accessibility gate. The <a href="/resources/drupal-accessibility-checklist">Drupal accessibility checklist</a> turns that into checks for the theme, image fields, CKEditor 5, forms, and modules, with a site audit plan.</p>
       )}
+      {p.slug === 'webflow-accessibility-checker' && (
+        <p>Webflow’s Audit panel checks missing alt text, empty links, skipped headings, and duplicate IDs, and it says it does not check components, Lightbox images, or CMS-bound images. The <a href="/resources/webflow-accessibility-checklist">Webflow accessibility checklist</a> maps those checks to WCAG 2.2 and lists what you still test by hand.</p>
+      )}
       {p.slug === 'wordpress-accessibility-checker' && (
         <p>WordPress.org says core aims for WCAG 2.2 AA where possible and that it cannot guarantee every theme, and its theme handbook says “Accessibility Ready” is a minimum, not a WCAG AA claim. The <a href="/resources/wordpress-accessibility-checklist">WordPress accessibility checklist</a> turns that into checks for the theme, alt text, headings, forms, and plugins.</p>
       )}
@@ -127,6 +148,25 @@ const schema = [
       )}
     </div>
   </section>
+
+  {isDrupal && (
+    <section class="section-tight" aria-labelledby="drupal-audit-title">
+      <div class="container cc-prose">
+        <h2 id="drupal-audit-title">What a Drupal Accessibility Audit Checks</h2>
+        <p>People searching for a Drupal accessibility audit usually want the whole site, not a description of core. Drupal.org’s <a href="https://www.drupal.org/about/features/accessibility">accessibility page</a> draws the line: core targets WCAG 2.2 Level AA, significant core changes pass an accessibility gate, and “a finished Drupal site is not automatically accessible.” Configuration, content, contributed modules and themes, custom code, and ongoing testing are the rest of the job. The same page says automated test results are evidence, not proof of WCAG conformance, because tools catch only a subset of barriers.</p>
+        <p>On a real site that split shows up in a few places. A custom theme can drop the skip link and landmarks Olivero ships with. An image field you added does not inherit the standard Article field’s required alt text. The Inline Form Errors module is in core and off by default, so form errors stay easy to miss until you enable it. A contributed module never passed the core gate. The <a href="/resources/drupal-accessibility-checklist">Drupal accessibility checklist</a> turns those Drupal.org pages into ticks. This page is where you run the checkers.</p>
+        <h2 id="drupal-wcag-standards">Drupal WCAG Standards Core Targets</h2>
+        <p>Drupal WCAG standards, as Drupal.org states them, are WCAG 2.2 Level AA for both the public site and the administrative interface, with ATAG 2.0 guiding the authoring screens. That is a target for core. It is not a certificate for your theme, and Drupal.org says it does not currently certify contributed themes. The <a href="https://www.w3.org/TR/WCAG22/">W3C’s WCAG 2.2</a> is the current recommendation.</p>
+        <h2 id="drupal-ada">Drupal ADA Compliance on the Live Site</h2>
+        <p>Drupal ADA compliance is a property of the pages you publish, not of the CMS you installed. For a business open to the public, the Department of Justice’s <a href="https://www.ada.gov/resources/web-guidance/">web guidance</a> says the ADA applies to goods and services offered on the web and points to WCAG as guidance. A state or local government that runs its site on Drupal follows <a href="/blog/ada-title-ii-website-compliance">ADA Title II</a> instead. A private business or nonprofit does not become a government entity by choosing Drupal. This page is not legal advice. A scan shows automated barriers. It does not decide a case.</p>
+        <p>Start with one public page on the <a href="/platforms/drupal/accessibility-checker">Drupal accessibility checker</a>, or the <a href="/platforms/drupal/ada-compliance-checker">Drupal ADA compliance checker</a> if a claim is the reason you are here. When that page has critical or serious issues, a <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> covers up to {PLAN.urlsPerDomain} pages for ${ONE_TIME.domainAudit.price}, one time, with the failing code, a fix for each automated issue, and a PDF evidence pack. Pro keeps the site monitored after a <a href="/app/signup">3-day free trial</a>, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends.</p>
+        <div class="solution-cta" data-cta-location="drupal_hub_audit">
+          <a class="btn btn-accent" href="/platforms/drupal/accessibility-checker">Scan one Drupal page</a>
+          <a class="btn btn-outline" href={ONE_TIME.domainAudit.href}>Domain Audit — ${ONE_TIME.domainAudit.price}</a>
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="section-tight" aria-labelledby="solutions-title">
     <div class="container cc-prose">
@@ -171,6 +211,9 @@ const schema = [
     </div>
   </section>
 
-  <CtaBand />
+  <CtaBand
+    title={isDrupal ? 'Run a Drupal Accessibility Audit' : undefined}
+    text={isDrupal ? `The free scan checks one public Drupal page. A Domain Audit is $${ONE_TIME.domainAudit.price} once: up to ${PLAN.urlsPerDomain} pages, with a prioritized fix list and a PDF evidence pack. Pro keeps the site monitored after a 3-day free trial, then $${PLAN.price} per domain per month or $${PLAN.annualPrice} per year. Nothing is applied until you approve it. This is not an overlay.` : undefined}
+  />
   <StickyAuditBar />
 </BaseLayout>

@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content';
 import { isWcagGuide, guideSc } from './posts';
 import { helpByCategory, articlePath, categoryPath } from './help';
 import { CHECKERS, checkerPath } from '../data/checkers';
-import { PLATFORMS, platformHome, platformCheckers } from '../data/platforms';
+import { PLATFORMS, platformHome, platformCheckers, platformId } from '../data/platforms';
 import { SOLUTIONS, solutionPath } from '../data/solutions';
 import { COMPARISONS, comparisonPath } from '../data/comparisons';
 import { USE_CASES, useCasePath } from '../data/use-cases';
@@ -33,6 +33,7 @@ const STATIC: Omit<RouteEntry, 'lastmod'>[] = [
   { path: '/resources/shopify-accessibility-checklist', label: 'Shopify Accessibility Checklist', note: 'Shopify theme, product page, cart drawer, app, and checkout checks from Shopify’s own docs and checkout VPAT.', group: 'main' },
   { path: '/resources/bigcommerce-accessibility-checklist', label: 'BigCommerce Accessibility Checklist', note: 'BigCommerce Stencil theme, Page Builder alt text, Script Manager, and Optimized One-Page Checkout checks from BigCommerce’s own docs.', group: 'main' },
   { path: '/resources/woocommerce-accessibility-checklist', label: 'WooCommerce Accessibility Checklist', note: 'WooCommerce theme, product image, variation, cart, and checkout checks from WooCommerce’s own docs and June 2025 conformance report.', group: 'main' },
+  { path: '/resources/webflow-accessibility-checklist', label: 'Webflow Accessibility Checklist', note: 'Alt text, the Audit panel, headings, focus styles, forms, and CMS images from Webflow Help, mapped to WCAG 2.2, including what the Audit panel does not check.', group: 'main' },
   { path: '/resources/drupal-accessibility-checklist', label: 'Drupal Accessibility Checklist', note: 'Olivero and custom theme, image field alt text, CKEditor 5, Inline Form Errors, and contributed module checks from Drupal.org, mapped to WCAG 2.2.', group: 'main' },
   { path: '/resources/wordpress-accessibility-checklist', label: 'WordPress Accessibility Checklist', note: 'The accessibility-ready theme requirements, alt text, headings, forms, and plugin checks from WordPress.org, mapped to WCAG 2.2.', group: 'main' },
   { path: '/blog', label: 'Blog', note: 'Accessibility guides and compliance insights', group: 'main' },
@@ -103,6 +104,8 @@ export async function getRoutes(): Promise<RouteEntry[]> {
                   ? new Date('2026-12-14T00:00:00Z')
                 : r.path === '/resources/drupal-accessibility-checklist'
                   ? new Date('2026-12-15T00:00:00Z')
+                : r.path === '/resources/webflow-accessibility-checklist'
+                  ? new Date('2026-12-17T00:00:00Z')
                   : r.path === '/tools/ada-ramp-slope-calculator'
                     ? new Date('2026-11-26T00:00:00Z')
                     : undefined,
@@ -111,7 +114,13 @@ export async function getRoutes(): Promise<RouteEntry[]> {
     ...COMPARISONS.map((c) => ({ path: comparisonPath(c), label: `${c.name} vs. AccessBell`, note: c.kind, lastmod: new Date(`${c.checked}T00:00:00Z`), group: 'main' as const })),
     ...USE_CASES.map((x) => ({ path: useCasePath(x), label: x.h1, note: x.summary, lastmod: x.pubDate, group: 'main' as const })),
     ...SOLUTIONS.map((x) => ({ path: solutionPath(x), label: x.h1, note: x.summary, group: 'main' as const })),
-    ...PLATFORMS.map((p) => ({ path: platformHome(p), label: `${p.name} Accessibility Checkers`, note: 'All free checkers for this platform', group: 'main' as const })),
+    ...PLATFORMS.map((p) => ({
+      path: platformHome(p),
+      label: platformId(p) === 'drupal' ? 'Drupal Accessibility Audit and WCAG Checker' : `${p.name} Accessibility Checkers`,
+      note: platformId(p) === 'drupal' ? 'Free Drupal accessibility checkers, what a Drupal accessibility audit covers, and the WCAG standard Drupal core targets.' : 'All free checkers for this platform',
+      lastmod: platformId(p) === 'drupal' ? new Date('2026-12-17T00:00:00Z') : undefined,
+      group: 'main' as const,
+    })),
     ...PLATFORMS.flatMap((p) => platformCheckers(p).map((c) => ({ path: c.href, label: c.label, note: `Free ${p.name} scan`, group: 'main' as const }))),
     ...INDUSTRIES.map((ind) => ({ path: industryPath(ind), label: `${ind.name} Accessibility Checker`, note: 'Free scan for this industry', group: 'main' as const })),
     ...STATE_LAWS.map((st) => ({ path: stateLawPath(st), label: `${st.name} Website Accessibility Checker`, note: 'State accessibility law and a free scan', group: 'main' as const })),

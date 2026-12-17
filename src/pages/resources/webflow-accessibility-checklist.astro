@@ -1,0 +1,277 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StickyAuditBar from '../../components/StickyAuditBar.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ScanForm from '../../components/ScanForm.astro';
+import SourceList from '../../components/SourceList.astro';
+import { SITE } from '../../config/site';
+import { PLAN, ONE_TIME } from '../../data/pricing';
+import { criterionPath, understandingUrl } from '../../lib/wcag-pages';
+import { faqSchema, type FaqItem } from '../../lib/schema';
+
+const PATH = '/resources/webflow-accessibility-checklist';
+const UPDATED = '2026-12-17';
+const title = 'Webflow Accessibility Checklist | AccessBell';
+const description = 'Webflow accessibility checklist for alt text, headings, the Audit panel, focus styles, forms, and CMS images, mapped to WCAG 2.2 from Webflow Help.';
+
+// The first column is from Webflow Help. The WCAG column is AccessBell's mapping
+// to the closest WCAG 2.2 success criteria, not a claim Webflow makes.
+const layerRows: { layer: string; check: string; sc: string[] }[] = [
+  { layer: 'Audit panel: missing alt text', check: 'Informative images have a description. Decorative images are marked decorative.', sc: ['1.1.1'] },
+  { layer: 'Audit panel: skipped heading level', check: 'Headings follow H1, H2, H3 in order, and one H1 names the page.', sc: ['1.3.1', '2.4.6'] },
+  { layer: 'Audit panel: non-descriptive link content', check: 'Links have text or image alt text. Empty links are flagged; “Read more” is not.', sc: ['2.4.4'] },
+  { layer: 'CMS and Lightbox images', check: 'Alt text is set by hand. The Audit panel does not check these images.', sc: ['1.1.1'] },
+  { layer: 'Color picker contrast check', check: 'Text you style in the color picker meets 4.5:1 or 3:1. The Audit panel does not check contrast.', sc: ['1.4.3'] },
+  { layer: 'Focus style on tabs, dropdown, slider, navbar', check: 'Keyboard users can see which control is focused, including slider dots.', sc: ['2.4.7'] },
+  { layer: 'HTML tag on the element', check: 'A heading, button, or nav is that element, not a div styled to look like one.', sc: ['1.3.1', '4.1.2'] },
+  { layer: 'Form labels', check: 'Each field has a visible label. Placeholder text is not the only name.', sc: ['3.3.2'] },
+];
+
+const groups: { legend: string; items: { id: string; label: string }[] }[] = [
+  {
+    legend: 'Audit panel',
+    items: [
+      { id: 'wf-audit', label: 'I opened the Audit panel on each page and fixed missing alt text, links with no text, skipped heading levels, and duplicate element IDs.' },
+      { id: 'wf-components', label: 'I checked components by hand. Webflow says the Audit panel does not check accessibility issues inside components.' },
+      { id: 'wf-lightbox-cms', label: 'Lightbox images and CMS-bound images have alt text. The Audit panel does not check either one.' },
+      { id: 'wf-ignore', label: 'I did not publish with Audit panel issues silenced unless I wrote down why the skip is intentional.' },
+    ],
+  },
+  {
+    legend: 'Images and CMS',
+    items: [
+      { id: 'wf-alt', label: 'Images that convey meaning have specific alt text. Decorative images, such as an arrow icon beside a link, are marked decorative.' },
+      { id: 'wf-ai', label: 'Any alt text Webflow AI generated was reviewed before I accepted it. SVG images were written by hand, because AI generation does not support SVG.' },
+      { id: 'wf-override', label: 'Where one use of an image needs different alt text, I set Custom description on that instance. The Assets panel text is only the default.' },
+      { id: 'wf-cms-field', label: 'Each CMS image that adds meaning is bound to its own plain-text alt field, including images inside a rich text field.' },
+    ],
+  },
+  {
+    legend: 'Structure, focus, and forms',
+    items: [
+      { id: 'wf-headings', label: 'Each page has one H1, and the next headings do not skip a level. Headings are heading elements, not large text.' },
+      { id: 'wf-links', label: 'Link text says where it goes. I replaced “Read more,” “Click here,” and icon-only links that have no alt text. The Audit panel does not flag those generic words.' },
+      { id: 'wf-focus', label: 'Tabs, the dropdown, the slider, and the navbar have a visible focus style. Slider dots include a .w-slider-dot:focus style in custom CSS.' },
+      { id: 'wf-contrast', label: 'Body text is at least 4.5:1 and large text at least 3:1. I used the color picker for text, then checked buttons and input borders the Audit panel does not measure.' },
+      { id: 'wf-forms', label: 'Every form field has a visible label and help text where the field needs an instruction. Placeholder text is not the label.' },
+      { id: 'wf-ids', label: 'Each element ID is unique on the page. Webflow says a repeated ID can make custom code and screen readers hit only the first match.' },
+    ],
+  },
+  {
+    legend: 'Published site',
+    items: [
+      { id: 'wf-publish', label: 'I scanned the published site, not only the Designer canvas, so custom code embeds and third-party widgets are included.' },
+      { id: 'wf-keyboard', label: 'I reached the navbar, a form, and the main button with Tab, and I could see which control was focused.' },
+      { id: 'wf-overlay', label: 'I am not treating an overlay or accessibility widget as the fix. It does not change my tags, alt text, or labels.' },
+    ],
+  },
+];
+const total = groups.reduce((n, group) => n + group.items.length, 0);
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Is a Webflow site accessible out of the box?',
+    a: 'Webflow gives you the controls and a short Audit panel. Its help center says the elements it marks “Accessible” support screen readers and the keyboard without custom code, and that tabs, dropdowns, sliders, and the navbar still need a focus style before they are fully keyboard accessible. The pages you design, the CMS content, and any custom code decide the result.',
+  },
+  {
+    q: 'Does the Webflow Audit panel replace an accessibility audit?',
+    a: 'No. Webflow says the panel currently runs four accessibility checks: missing alt text, non-descriptive link content, skipped heading levels, and duplicate element IDs. It also says the panel does not check components, Lightbox images, CMS-bound images, or text contrast. A clean panel is not a WCAG conformance claim.',
+  },
+  {
+    q: 'How do I add alt text to CMS images in Webflow?',
+    a: 'Webflow’s alt-text article says the Audit panel does not check CMS-bound images. Add a plain-text field on the collection, write the description on each item, then bind that field to the image’s alt text with the purple dot in the element settings. Rich text images are updated inside the rich text field for that item.',
+  },
+  {
+    q: 'Do Webflow’s accessible elements include a focus outline?',
+    a: 'Not all of them. Webflow’s accessible-elements article says you must set a focused-state style on tab links, the dropdown toggle and links, the navbar, and the slider arrows. Slider dots need custom CSS for .w-slider-dot:focus. Without that style, a keyboard user cannot see where they are.',
+  },
+  {
+    q: 'What does the Pro trial cost?',
+    a: `Pro is a 3-day free trial, then $${PLAN.price} per domain per month or $${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends. Cancel before then and you will not be charged. A <a href="${ONE_TIME.pageReport.href}">Page Report</a> is $${ONE_TIME.pageReport.price} for one page. A <a href="${ONE_TIME.domainAudit.href}">Domain Audit</a> is $${ONE_TIME.domainAudit.price} for up to ${PLAN.urlsPerDomain} pages. Neither renews.`,
+  },
+];
+
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${SITE.url}${PATH}#article`,
+    headline: 'Webflow Accessibility Checklist',
+    description,
+    datePublished: UPDATED,
+    dateModified: UPDATED,
+    mainEntityOfPage: { '@id': `${SITE.url}${PATH}#webpage` },
+    url: `${SITE.url}${PATH}`,
+    inLanguage: 'en-US',
+    author: { '@id': `${SITE.url}/#organization` },
+    publisher: { '@id': `${SITE.url}/#organization` },
+  },
+  faqSchema(faqs),
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{ published: `${UPDATED}T00:00:00.000Z`, modified: `${UPDATED}T00:00:00.000Z`, section: 'Resources' }}
+  breadcrumbs={[{ label: 'Resources', href: '/resources' }, { label: 'Webflow accessibility checklist', href: PATH }]}
+  schema={schema}
+>
+  <article>
+    <header class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Checklist</span>
+        <h1 id="wf-title">Webflow Accessibility Checklist</h1>
+        <p class="lead">This Webflow accessibility checklist turns Webflow’s own help articles into checks you can tick: alt text, the Audit panel, heading order, focus styles, form labels, and CMS images. Webflow documents what the Designer checks and, just as clearly, what it skips. The ticks stay in this browser. A scan is a list of findings, not a legal opinion and not a conformance claim.</p>
+        <p>Last updated <time datetime={UPDATED}>December 17, 2026</time>. The quotes are from Webflow Help (Audit panel updated March 26, 2026; alt text updated January 30, 2026; accessible elements updated March 26, 2026), the W3C, and ADA.gov.</p>
+        <div class="solution-cta">
+          <a class="btn btn-accent" href="#check-a-page">Run a free scan <Icon name="arrow" /></a>
+          <a class="btn btn-outline" href={ONE_TIME.domainAudit.href}>Audit the whole site, ${ONE_TIME.domainAudit.price}</a>
+        </div>
+        <p class="monitor-offer">A <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> is ${ONE_TIME.domainAudit.price} one time for up to {PLAN.urlsPerDomain} pages. A <a href={ONE_TIME.pageReport.href}>Page Report</a> is ${ONE_TIME.pageReport.price}. Pro is a <a href="/app/signup">3-day free trial</a>, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends.</p>
+      </div>
+    </header>
+
+    <div class="container cc-prose monitor-guide">
+      <section class="monitor-facts" aria-labelledby="key-facts">
+        <h2 id="key-facts">Key Facts for a Webflow Accessibility Checklist</h2>
+        <p>Use these when you need a short, sourced summary. The page-by-page checks are below.</p>
+        <ul>
+          <li>Webflow’s Audit panel, updated March 26, 2026, lists four accessibility checks: missing alt text, non-descriptive link content, skipped heading level, and duplicate element IDs.</li>
+          <li>The same article says the Audit panel does not check issues inside components, alt text on Lightbox images, or alt text on CMS-bound images, and that it does not check text color contrast.</li>
+          <li>Text contrast is a separate control: a color-contrast checker in the color picker for text elements. It is not one of the four Audit panel checks.</li>
+          <li>Webflow’s accessible-elements article says tabs, dropdowns, sliders, and the navbar need a focus style before they are fully keyboard accessible. Slider dots need custom CSS for <code>.w-slider-dot:focus</code>.</li>
+          <li>Webflow AI can generate alt text for JPG, PNG, GIF, WEBP, and AVIF. The alt-text article says other formats, such as SVG, are not supported, and that you review the text before you accept it.</li>
+        </ul>
+        <figure class="monitor-quote">
+          <blockquote cite="https://help.webflow.com/hc/en-us/articles/33961313088531-Intro-to-the-Audit-panel">
+            <p>The Audit panel doesn't check for accessibility or SEO issues within components. Make sure to manually identify and correct any issues.</p>
+          </blockquote>
+          <figcaption>
+            Webflow Help Center, <a href="https://help.webflow.com/hc/en-us/articles/33961313088531-Intro-to-the-Audit-panel">Intro to the Audit panel</a>, updated March 26, 2026.
+          </figcaption>
+        </figure>
+        <figure class="monitor-quote">
+          <blockquote cite="https://help.webflow.com/hc/en-us/articles/33961313088531-Intro-to-the-Audit-panel">
+            <p>The Audit panel does not check alt text for images inside Lightbox media elements. Additionally, the Audit panel does not check alt text for CMS-bound images.</p>
+          </blockquote>
+          <figcaption>
+            Webflow Help Center, <a href="https://help.webflow.com/hc/en-us/articles/33961313088531-Intro-to-the-Audit-panel">Intro to the Audit panel</a>.
+          </figcaption>
+        </figure>
+      </section>
+
+      <h2 id="who-is-responsible">Who a Webflow Accessibility Checklist Is For</h2>
+      <p>Webflow is the designer. You choose the tags, the colors, the images, the CMS fields, and the custom code. Webflow’s <a href="https://webflow.com/accessibility">accessibility page</a> describes the controls it ships: semantic HTML tags, alt text, a contrast tool, an audit for missing alt text, empty links, and out-of-sequence headings, and elements it builds to be keyboard and screen reader accessible. Those controls do not run themselves. This Webflow accessibility checklist starts with the parts you still set. The <a href="/platforms/webflow">Webflow checkers</a> run a free scan on one published page.</p>
+      <p>Title III of the ADA covers places of public accommodation, and <a href="https://www.law.cornell.edu/uscode/text/42/12181">42 U.S.C. § 12181(7)</a> lists the kinds of businesses that count. The Department of Justice’s <a href="https://www.ada.gov/resources/web-guidance/">web guidance</a> (March 18, 2022) says the Department’s position is that the ADA applies to the goods and services businesses offer on the web, and points to WCAG as guidance. This page is not legal advice.</p>
+
+      <h2 id="audit-panel">What the Webflow Audit Panel Checks</h2>
+      <p>Open the Audit panel from the left toolbar, or press Alt or Option + U to expand every row. Webflow says it currently includes four high-impact accessibility checks. Missing alt text means an image has neither a description nor the decorative setting. Non-descriptive link content, in Webflow’s words, means empty links: no meaningful text and no image alt text. A skipped heading is a jump such as H1 then H3 with no H2. A duplicate element ID can make custom code and screen readers act on only the first element that carries that ID.</p>
+      <p>Two limits matter more than the four checks. Webflow says the panel does not check components, so a nav, card, or footer you built as a component can ship a bad heading or an empty link that the panel never lists. And it says the panel does not include text contrast checks. Contrast for text is the color picker’s checker, used while you style that text. Buttons, icons, and input borders are still <a href={criterionPath('1.4.3')}>WCAG 1.4.3 Contrast (Minimum)</a> (the W3C explanation is the <a href={understandingUrl('1.4.3')}>Understanding document</a>), which you measure with the <a href="/tools/contrast-checker">contrast checker</a> when the picker does not cover them. You can silence a row with the bell icon. Silencing it does not fix it.</p>
+
+      <h2 id="layers">Where Webflow Settings Land in WCAG 2.2</h2>
+      <p>The first column is the control Webflow documents. The WCAG column is our mapping to the closest WCAG 2.2 success criteria. It is not part of Webflow’s help center. Webflow’s own alt-text article cites WCAG 1.1.1; the other rows are AccessBell’s.</p>
+      <table>
+        <caption>Webflow Designer controls, the check to run, and AccessBell’s mapping to WCAG 2.2.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Webflow control</th>
+            <th scope="col">What to check</th>
+            <th scope="col">Closest WCAG 2.2 criteria (our mapping)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {layerRows.map((row) => (
+            <tr>
+              <th scope="row">{row.layer}</th>
+              <td>{row.check}</td>
+              <td>{row.sc.map((sc, i) => (<>{i > 0 && ', '}<a href={criterionPath(sc)}>{sc}</a></>))}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h2 id="images">Alt Text on a Webflow Accessibility Checklist</h2>
+      <p>Webflow’s <a href="https://help.webflow.com/hc/en-us/articles/33961330170643-Include-alt-text-on-images">alt-text article</a> (updated January 30, 2026) says you write alt text for images that convey meaning, and you mark an image decorative when a visitor would not miss information if it were gone. An arrow icon next to a link is the example they give. Alt text should be specific, should not start with “image of” or “picture of,” and should still make sense if you imagine the image deleted. That is <a href={criterionPath('1.1.1')}>WCAG 1.1.1 Non-text Content</a>.</p>
+      <p>Set the description on the asset and every instance inherits it. A single instance can override that with Custom description, and Webflow notes that the override applies only to that instance. The next copy you drag out uses the asset default again. Images inside rich text get their alt text from the wrench icon, or from the rich text field when the content comes from the CMS.</p>
+      <p>The Audit panel will not save you on the images agencies miss most often. Webflow says it does not check Lightbox media or CMS-bound images. For a collection, add a plain-text field, write the description on each item, and bind it to the image’s alt text. Webflow AI can draft alt text for JPG, PNG, GIF, WEBP, and AVIF from the Assets panel or in bulk from the Audit panel. The article says other formats, such as SVG, are not supported, and the steps tell you to review and edit the generated text before you accept it. A generated sentence is a draft, not a finished description.</p>
+
+      <h2 id="structure">Headings, Links, Focus, and Forms</h2>
+      <p>Webflow’s <a href="https://help.webflow.com/hc/en-us/articles/33961407521939-Make-your-site-more-accessible">“Make your site more accessible”</a> article (updated June 25, 2025) asks for descriptive, sequential headings, visible form labels and help text, meaningful button and link names, and alt text on important images. The Audit panel catches a skipped heading and an empty link. It does not, Webflow says, give guidance on generic words such as “read more,” “link,” or “click here.” Those still fail <a href={criterionPath('2.4.4')}>WCAG 2.4.4 Link Purpose (In Context)</a> when the link text is the only thing a screen reader user hears. Use the link text you would want read aloud, such as “Download the brief,” not “Click here.”</p>
+      <p>Keyboard access is a separate step from the Audit panel. Webflow’s <a href="https://help.webflow.com/hc/en-us/articles/33961346219923-Accessible-elements-in-Webflow">accessible-elements article</a> (updated March 26, 2026) says the elements it marks accessible support screen readers and the keyboard without custom code, “though you will need to add focused state styles for some elements to make them fully keyboard accessible.” Tabs, the dropdown, the slider, and the navbar are the four it names. Slider dots are the awkward one: the focus style is custom CSS on <code>.w-slider-dot:focus</code>, not a style you pick in the Designer. That visible indicator is <a href={criterionPath('2.4.7')}>WCAG 2.4.7 Focus Visible</a>. The same table lists forms, and Cart, Add to Cart, Web Payments, PayPal, and Checkout, as accessible without that asterisk. Test the published checkout anyway: custom code and a payment step you embed are outside the element Webflow styled.</p>
+
+      <h2 id="audit">From the Checklist to a Webflow Accessibility Audit</h2>
+      <p>The checklist is the Designer. An audit is the published site, including every page the panel did not fully see. A practical order:</p>
+      <ol>
+        <li>Clear the Audit panel on the main templates, then open each component and check it yourself.</li>
+        <li>Write or bind alt text for CMS items, Lightbox media, and rich text images.</li>
+        <li>Add the focus styles the accessible-elements article lists, including the slider-dot CSS.</li>
+        <li>Publish, then scan the live URLs. Custom code and embeds do not run the same way on the canvas.</li>
+        <li>Tab through the navbar, a form, and the main button. Fix anything you cannot see or cannot reach.</li>
+      </ol>
+      <p>The <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> does the crawl in step 4 for ${ONE_TIME.domainAudit.price}, one time: up to {PLAN.urlsPerDomain} pages, every automated issue with the failing code and the fix, and a PDF evidence pack. A <a href={ONE_TIME.pageReport.href}>Page Report</a> is ${ONE_TIME.pageReport.price} for a single template. For what an outside audit usually costs, see <a href="/blog/website-accessibility-audit-cost">website accessibility audit cost</a>.</p>
+
+      <h2 id="checklist">A Webflow Accessibility Checklist You Can Tick</h2>
+      <p>Tick these in the Designer and on the published site. The ticks stay in this browser. Nothing is sent to AccessBell. This is a planning aid. It is not a conformance claim. See the <a href="/disclaimer">disclaimer</a> and the <a href="/resources">resources</a> hub this page belongs to.</p>
+      <div data-monitor-checklist data-storage-key="accessbell-webflow-checklist-v1">
+        {groups.map((group) => (
+          <fieldset class="monitor-checklist">
+            <legend>{group.legend}</legend>
+            {group.items.map((item) => (
+              <label>
+                <input type="checkbox" id={item.id} />
+                <span>{item.label}</span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+        <p data-checklist-status role="status">0 of {total} checked on this browser. Nothing is sent to AccessBell.</p>
+        <div class="monitor-actions">
+          <button class="btn btn-outline" type="button" data-checklist-reset>Clear checks on this browser</button>
+        </div>
+      </div>
+      <noscript><p>JavaScript is off, so these ticks are not saved. You can still check them while you read, or print the page. Nothing is sent to AccessBell either way.</p></noscript>
+
+      <h2 id="cannot-prove">What a Webflow Accessibility Checklist Cannot Prove</h2>
+      <p>Webflow’s Audit panel is four checks plus the gaps it names. The W3C’s <a href="https://www.w3.org/WAI/test-evaluate/">evaluating web accessibility</a> overview says no single tool can determine whether a site meets accessibility standards, and ADA.gov’s web guidance says a “clean” automated report does not necessarily mean everything is accessible. <a href="/methodology">How AccessBell tests</a> separates automated results from items that need a person. An overlay does not close the gap: on April 21, 2025 the FTC issued a final order (Docket No. C-4817) requiring accessiBe to pay $1,000,000 and barring it from claiming its widget can make any website WCAG-compliant unless the claim is substantiated. See the <a href="https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf">FTC Decision and Order</a> and <a href="/blog/accessibility-overlay-lawsuits">accessibility overlay lawsuits</a>.</p>
+      <p>Pro monitors up to {PLAN.urlsPerDomain} URLs per domain and offers guided fix suggestions, such as alt text, a button name, or the page language. Nothing is applied until you approve it. This is not an overlay. Pro is a 3-day free trial, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year. You add a card at checkout and are not charged until the trial ends. Prices are on the <a href="/pricing">pricing page</a>.</p>
+    </div>
+
+    <section class="section-tight" id="check-a-page" aria-labelledby="check-title">
+      <div class="container">
+        <div class="cc-prose">
+          <h2 id="check-title">Check a Webflow Page, Then Audit the Site</h2>
+          <p>Paste a published home, landing, or CMS template URL. The free scan lists automated issues on that page. If it finds critical or serious issues, the $79 Domain Audit checks the rest of the site in one pass. The same scan is on the <a href="/platforms/webflow/accessibility-checker">Webflow accessibility checker</a>.</p>
+        </div>
+        <div class="hero-checker">
+          <ScanForm id="wf-check" buttonLabel="Scan this page">
+            <span slot="proof">Free scan of one public page, no account. <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> ${ONE_TIME.domainAudit.price} one time for up to {PLAN.urlsPerDomain} pages, or <a href="/app/signup">start a 3-day free trial</a> of Pro, then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year.</span>
+          </ScanForm>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" id="scan-results" aria-live="polite" aria-busy="false" hidden>
+      <div class="container" data-results></div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="faq-title">
+      <div class="container cc-prose">
+        <h2 id="faq-title">Webflow Accessibility Checklist Questions</h2>
+        <Faq items={faqs} />
+      </div>
+    </section>
+
+    <div class="container cc-prose">
+      <SourceList ids={['webflow-a11y', 'webflow-audit', 'webflow-alt', 'webflow-elements', 'webflow-make', 'wcag22', 'understanding', 'contrast-min', 'ada-web', 'ada-12181', 'wai-evaluate', 'ftc-accessibe-order']} />
+      <p>Related pages: <a href="/resources">all resources</a>, the <a href="/platforms/webflow">Webflow checkers</a>, the <a href="/platforms/webflow/accessibility-checker">Webflow accessibility checker</a>, the <a href="/platforms/webflow/ada-compliance-checker">Webflow ADA compliance checker</a>, the <a href="/resources/squarespace-accessibility-checklist">Squarespace accessibility checklist</a>, the <a href="/resources/wix-accessibility-checklist">Wix accessibility checklist</a>, and the <a href="/wcag">WCAG library</a>.</p>
+    </div>
+  </article>
+  <CtaBand title="Scan a Webflow Page, Then Audit the Site" text="A $79 Domain Audit covers up to 500 pages once, with a prioritized fix list and a PDF evidence pack. Pro keeps the site monitored after a 3-day free trial, and applies fixes you approve. Or run a free one-page scan with no account." />
+  <StickyAuditBar location="resource_sticky_bar" />
+</BaseLayout>
+<script>
+  import '../../scripts/free-scan.js';
+  import '../../scripts/monitoring-checklist.js';
+</script>
