@@ -4,7 +4,9 @@ Pages waiting for a manual Google Search Console request. Each growth run: resub
 
 Statuses: `queued` → `requested` → `indexed` (or `error` with a note).
 
-Last run (2026-12-15): sitemap resubmitted (API 204). URL Inspection only; Request Indexing is not available through the API connector. `/resources/drupal-accessibility-checklist` = "URL is unknown to Google". `/comparisons/accessibe-vs-accessbell` = "Submitted and indexed", last crawl 2026-11-22 (needs a manual recrawl request for the new title). `/resources/wordpress-accessibility-checklist` (Dec 14) = "Discovered – currently not indexed". Request these by hand in Search Console, newest first, then the backlog below.
+Last run (2026-12-17): no Search Console pull this run. The figures below are the ones already recorded in `docs/growth-log.md`. Sitemap and URL Inspection were not run. Request these by hand in Search Console, newest first, then the backlog below.
+
+Previous run (2026-12-15): sitemap resubmitted (API 204). URL Inspection only; Request Indexing is not available through the API connector. `/resources/drupal-accessibility-checklist` = "URL is unknown to Google". `/comparisons/accessibe-vs-accessbell` = "Submitted and indexed", last crawl 2026-11-22 (needs a manual recrawl request for the new title). `/resources/wordpress-accessibility-checklist` (Dec 14) = "Discovered – currently not indexed". Request these by hand in Search Console, newest first, then the backlog below.
 
 Previous run (2026-12-14): sitemap resubmitted (API 204). URL Inspection only; Request Indexing is not available through the API connector. `/resources/wordpress-accessibility-checklist` = "URL is unknown to Google". `/blog/best-website-accessibility-testing-software` = "Submitted and indexed", last crawl 2026-11-17 (needs a manual recrawl request for the new title). Request these by hand in Search Console, newest first, then the backlog below.
 
@@ -22,6 +24,8 @@ Previous run (2026-11-20): sitemap resubmitted, 467 discovered; all 19 earlier b
 
 | URL | added | status | requested on | notes |
 | --- | --- | --- | --- | --- |
+| https://www.accessbell.co/resources/webflow-accessibility-checklist | 2026-12-17 | queued | | New page (Dec 17 growth run). |
+| https://www.accessbell.co/platforms/drupal | 2026-12-17 | queued | | Updated (Dec 17 growth run): retitled for "drupal accessibility" (76 impr, pos 53.0) and "drupal accessibility audit" (15 impr, pos 70–78). Page: 368 impr, 0 clicks, pos 64.2 (Nov 15–Dec 12, recorded in the Dec 15 log, not a fresh pull). Request a recrawl manually. |
 | https://www.accessbell.co/resources/drupal-accessibility-checklist | 2026-12-15 | queued | | New page (Dec 15 growth run). |
 | https://www.accessbell.co/comparisons/accessibe-vs-accessbell | 2026-12-15 | queued | | Updated (Dec 15 growth run): retitled for "accessibe pricing" / "accessibe alternatives", pricing and alternatives sections, 2 FAQs. Page: 392 impr, 0 clicks, pos 55.7 (Nov 15–Dec 12). Request a recrawl manually. |
 | https://www.accessbell.co/resources/wordpress-accessibility-checklist | 2026-12-14 | queued | | New page (Dec 14 growth run). |
