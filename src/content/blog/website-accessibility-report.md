@@ -135,4 +135,4 @@ Most automated tools, including AccessBell, label each issue as critical, seriou
 - **Listing issues without locations.** "Some images lack alt text" does not help a developer. Give the page and the element.
 - **Never updating it.** A report describes the site on the day it was tested. Retest after major changes and keep the history.
 
-Not sure what a full test should cost? See [website accessibility audit cost](/blog/website-accessibility-audit-cost) for what drives the price and what to ask for in a quote.
+Not sure what a full test should cost? See [website accessibility audit cost](/blog/website-accessibility-audit-cost) for what drives the price and what to ask for in a quote. If a buyer or agency asked you for a VPAT, see [how to prepare a VPAT accessibility conformance report](/blog/vpat-accessibility-conformance-report).

@@ -4,6 +4,8 @@ Pages waiting for a manual Google Search Console request. Each growth run: resub
 
 Statuses: `queued` → `requested` → `indexed` (or `error` with a note).
 
+Last run (2026-12-21): pending deploy verification.
+
 Last run (2026-12-17): no Search Console pull this run. The figures below are the ones already recorded in `docs/growth-log.md`. Sitemap and URL Inspection were not run. Request these by hand in Search Console, newest first, then the backlog below.
 
 Previous run (2026-12-15): sitemap resubmitted (API 204). URL Inspection only; Request Indexing is not available through the API connector. `/resources/drupal-accessibility-checklist` = "URL is unknown to Google". `/comparisons/accessibe-vs-accessbell` = "Submitted and indexed", last crawl 2026-11-22 (needs a manual recrawl request for the new title). `/resources/wordpress-accessibility-checklist` (Dec 14) = "Discovered – currently not indexed". Request these by hand in Search Console, newest first, then the backlog below.
@@ -24,6 +26,8 @@ Previous run (2026-11-20): sitemap resubmitted, 467 discovered; all 19 earlier b
 
 | URL | added | status | requested on | notes |
 | --- | --- | --- | --- | --- |
+| https://www.accessbell.co/blog/vpat-accessibility-conformance-report | 2026-12-21 | queued | | New page (Dec 21 growth run). |
+| https://www.accessbell.co/tools/pdf-accessibility-checker | 2026-12-21 | queued | | Updated (Dec 21 growth run): retitled for pdf accessibility checker (95 impr, pos 85.2), how-to-check section, 1 FAQ. Page: 290 impr, 0 clicks, pos 66.1 (Nov 22 to Dec 20). Request a recrawl manually. |
 | https://www.accessbell.co/resources/webflow-accessibility-checklist | 2026-12-17 | queued | | New page (Dec 17 growth run). |
 | https://www.accessbell.co/platforms/drupal | 2026-12-17 | queued | | Updated (Dec 17 growth run): retitled for "drupal accessibility" (76 impr, pos 53.0) and "drupal accessibility audit" (15 impr, pos 70–78). Page: 368 impr, 0 clicks, pos 64.2 (Nov 15–Dec 12, recorded in the Dec 15 log, not a fresh pull). Request a recrawl manually. |
 | https://www.accessbell.co/resources/drupal-accessibility-checklist | 2026-12-15 | queued | | New page (Dec 15 growth run). |

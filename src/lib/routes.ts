@@ -65,6 +65,9 @@ const STATIC: Omit<RouteEntry, 'lastmod'>[] = [
   { path: '/sitemap', label: 'Sitemap', group: 'company' },
 ];
 
+/** Platform checker variants kept for users but marked noindex, follow. */
+const NOINDEX_PLATFORM_CHECKERS = new Set(['wcag-2-2-checker', 'wcag-2-1-checker', 'section-508-checker', 'en-301-549-checker']);
+
 /** Every indexable URL on the site. Feeds /sitemap and /sitemap.xml. */
 export async function getRoutes(): Promise<RouteEntry[]> {
   const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
@@ -121,7 +124,13 @@ export async function getRoutes(): Promise<RouteEntry[]> {
       lastmod: platformId(p) === 'drupal' ? new Date('2026-12-17T00:00:00Z') : undefined,
       group: 'main' as const,
     })),
-    ...PLATFORMS.flatMap((p) => platformCheckers(p).map((c) => ({ path: c.href, label: c.label, note: `Free ${p.name} scan`, group: 'main' as const }))),
+    // The WCAG 2.2, WCAG 2.1, Section 508 and EN 301 549 checker variants of each
+    // platform are noindex (Dec 21, 2026), so they are left out of the sitemaps.
+    ...PLATFORMS.flatMap((p) =>
+      platformCheckers(p)
+        .filter((c) => !NOINDEX_PLATFORM_CHECKERS.has(c.id))
+        .map((c) => ({ path: c.href, label: c.label, note: `Free ${p.name} scan`, group: 'main' as const })),
+    ),
     ...INDUSTRIES.map((ind) => ({ path: industryPath(ind), label: `${ind.name} Accessibility Checker`, note: 'Free scan for this industry', group: 'main' as const })),
     ...STATE_LAWS.map((st) => ({ path: stateLawPath(st), label: `${st.name} Website Accessibility Checker`, note: 'State accessibility law and a free scan', group: 'main' as const })),
     ...Object.values(CRITERIA).map((c) => {

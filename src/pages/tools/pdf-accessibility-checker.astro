@@ -52,6 +52,10 @@ const faqs: FaqItem[] = [
     a: 'WCAG is the W3C standard for accessible web content, and laws such as the ADA Title II rule and Section 508 point to it. PDF/UA (ISO 14289) is the ISO standard for how an accessible PDF file must be built, covering the technical structure that lets assistive technology read it. A PDF that meets PDF/UA is a strong foundation for meeting WCAG, but you still need to check things like contrast and meaningful alt text.',
   },
   {
+    q: 'How do I check PDF accessibility online?',
+    a: 'Choose a PDF in the checker at the top of this page, or drag it onto the box. The check runs in your browser, so the file is not uploaded. It reports whether the PDF is tagged, whether it has a title and language, whether pages are scanned images, and whether form fields have labels, among other checks. Then review reading order, alt text and contrast by hand, because software cannot judge those fully.',
+  },
+  {
     q: 'Can I check a scanned PDF?',
     a: 'Yes. The checker flags pages that contain images but no text, which usually means the page is a scan. Screen readers cannot read a scan, so run text recognition (OCR) and then tag the document, or publish the content as a web page instead.',
   },
@@ -75,8 +79,8 @@ const schema = [
 ];
 ---
 <BaseLayout
-  title="Free PDF Accessibility Checker, WCAG & PDF/UA Compliance"
-  description="Free PDF accessibility checker for WCAG and PDF/UA compliance. Check tags, title, language, alt text, scanned pages and form labels in your browser. No upload."
+  title="PDF Accessibility Checker: Free Online Test for WCAG and PDF/UA"
+  description="Free PDF accessibility checker to test PDF accessibility online. Check tags, title, language, alt text, scanned pages and form labels in your browser. No upload."
   breadcrumbs={[{ label: 'Tools', href: '/tools' }, { label: 'PDF Accessibility Checker', href: PATH }]}
   schema={schema}
 >
@@ -117,6 +121,17 @@ const schema = [
 
   <section class="cc-explain-section" aria-labelledby="pdfc-checklist-title">
     <div class="container prose pdfc-prose">
+      <h2 id="pdfc-how-title">How to Check PDF Accessibility Online</h2>
+      <p>To check PDF accessibility with this checker, choose the file or drag it onto the box above. The PDF accessibility checker reads the file in your browser and reports each check as passed, failed or needing a manual look. You do not need to install software or upload the document.</p>
+      <ol>
+        <li><strong>Check one PDF at a time.</strong> Start with the files visitors use most, such as menus, forms, price lists, policies and reports.</li>
+        <li><strong>Read the failed checks first.</strong> Missing tags, a missing title or language, image-only scanned pages and unlabeled form fields are the failures the checker can detect in the file.</li>
+        <li><strong>Review the manual items.</strong> Reading order, whether alt text is accurate, heading and table tagging, and contrast inside the PDF still need a person. Use the checklist below.</li>
+        <li><strong>Confirm with a full validator</strong> such as PAC or Acrobat's Accessibility Check, and listen to the file with a screen reader before you publish it.</li>
+        <li><strong>Check the PDFs linked across your site.</strong> A single file is quick to test here. To find the PDFs linked from up to 500 pages, use a <a href="/solutions/domain-audit">Domain Audit</a> ($79, one time).</li>
+      </ol>
+      <p>If you need to test PDF accessibility for Section 508, the same checks apply: Section 508 applies WCAG 2.0 Level A and AA to electronic documents, as the standards table further down explains.</p>
+
       <h2 id="pdfc-checklist-title">PDF Accessibility Checklist</h2>
       <p>No PDF accessibility checker can test everything. Use this checklist to review the rest by hand. The paths are for Adobe Acrobat Pro; other editors have similar settings.</p>
       <ul class="pdfc-checklist">

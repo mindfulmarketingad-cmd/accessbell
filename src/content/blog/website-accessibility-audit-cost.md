@@ -10,7 +10,7 @@ contributors:
 history:
   - date: 2026-12-10
     note: 'First published. Audit steps checked against the W3C WCAG-EM methodology and the W3C Easy Checks page; automated-tool caution checked against ADA.gov web guidance. AccessBell prices checked against the live pricing page. No outside vendor prices are quoted.'
-related: ['website-accessibility-report', 'automated-vs-manual-accessibility-testing', 'how-to-check-if-website-is-ada-compliant']
+related: ['website-accessibility-report', 'vpat-accessibility-conformance-report', 'automated-vs-manual-accessibility-testing', 'how-to-check-if-website-is-ada-compliant']
 faqs:
   - q: 'How much does a website accessibility audit cost?'
     a: 'There is no single price. Quotes depend on how many pages are tested, how many templates and user flows the site has, whether a person tests with assistive technology, and how detailed the report must be. Ask each provider for a written scope and a price for that scope. An automated audit of a whole domain, such as the AccessBell Domain Audit, is $79 one time for up to 500 pages.'
