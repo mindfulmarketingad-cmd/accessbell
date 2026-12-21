@@ -4,7 +4,7 @@ Pages waiting for a manual Google Search Console request. Each growth run: resub
 
 Statuses: `queued` → `requested` → `indexed` (or `error` with a note).
 
-Last run (2026-12-21): pending deploy verification.
+Last run (2026-12-21): sitemap resubmitted (API 204); Google re-downloaded it with 351 submitted URLs (was 478, after 128 noindexed platform standard-variant pages were removed). URL Inspection only; Request Indexing is not available through the API connector. `/blog/vpat-accessibility-conformance-report` = "URL is unknown to Google". `/tools/pdf-accessibility-checker` = "Submitted and indexed", last crawl 2026-11-25 (needs a manual recrawl request for the new title). Request these by hand in Search Console, newest first, then the backlog below.
 
 Last run (2026-12-17): no Search Console pull this run. The figures below are the ones already recorded in `docs/growth-log.md`. Sitemap and URL Inspection were not run. Request these by hand in Search Console, newest first, then the backlog below.
 
