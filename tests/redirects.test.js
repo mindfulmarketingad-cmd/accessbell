@@ -30,11 +30,12 @@ test('the removed /reviews page redirects to the homepage', () => {
 });
 
 test('old comparison blog posts and /comparison URLs redirect to /comparisons', () => {
-  for (const [old, slug] of [['accessibe-alternative', 'accessibe'], ['userway-alternative', 'userway'], ['siteimprove-alternative', 'siteimprove']]) {
+  for (const [old, slug] of [['accessibe-alternative', 'accessibe'], ['siteimprove-alternative', 'siteimprove']]) {
     const r = bySource.get(`/blog/${old}`);
     assert.equal(r?.destination, `/comparisons/${slug}-vs-accessbell`);
     assert.equal(r.permanent, true);
   }
+  assert.equal(bySource.has('/blog/userway-alternative'), false, 'the UserWay alternative guide is a live page, not a redirect');
   assert.equal(bySource.get('/comparison')?.destination, '/comparisons');
   assert.equal(bySource.get('/comparison/:slug')?.destination, '/comparisons/:slug');
 });

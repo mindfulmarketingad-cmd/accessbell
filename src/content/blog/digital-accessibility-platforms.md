@@ -1,27 +1,34 @@
 ---
 title: '3 Digital Accessibility Platforms With Ongoing Monitoring and Audits'
-seoTitle: '3 Digital Accessibility Platforms (2026)'
-description: 'Compare 3 digital accessibility platforms with ongoing monitoring and audits: AccessBell, Level Access and Deque, by features, audit options, pricing and fit.'
+seoTitle: 'Digital Accessibility Platforms: Monitoring & Pricing (2026)'
+description: 'Compare digital accessibility platforms for continuous monitoring, WCAG 2.2 audits and pricing: published AccessBell plans vs Level Access and Deque quotes.'
 pubDate: 2026-09-30
+updatedDate: 2026-12-22
 category: 'Comparisons'
 contributors:
   - author: joseph-edwards
     role: Author
 history:
+  - date: 2026-12-22
+    note: 'Retitled for continuous monitoring and pricing comparison. Added a monitoring, audit-depth and pricing table, sections on monitoring between manual audits and Deque vs Level Access vs AccessBell pricing fit, two FAQs, and CTAs to the free scan, Domain Audit and Pro trial. Level Access platform overview and Deque axe Monitor pages rechecked on December 22, 2026; neither publishes list prices. AccessBell prices unchanged: $29/month or $199/year per domain, 3-day free trial, $79 Domain Audit.'
   - date: 2026-09-30
     note: 'First published. Level Access and Deque features checked against each vendor''s own product and services pages as of September 2026. Neither publishes list prices. Lawsuit figures from Seyfarth Shaw and UsableNet''s 2025 reports.'
-related: ['automated-vs-manual-accessibility-testing', '5-accessibe-alternatives']
+related: ['automated-vs-manual-accessibility-testing', '5-accessibe-alternatives', 'userway-alternative']
 faqs:
   - q: 'What is a digital accessibility platform?'
     a: 'Software that tests your websites, apps or documents against accessibility standards such as WCAG, tracks the issues it finds and helps your team fix them over time. The better digital accessibility platforms combine ongoing monitoring (scheduled automated scans) with audits (deeper reviews that include manual testing) and keep a record of what was fixed.'
   - q: 'What is the difference between accessibility monitoring and an accessibility audit?'
     a: 'Monitoring is automated and repeats on a schedule, so it catches new issues as your site changes. An audit is a deeper review at one point in time, usually by accessibility specialists who test with a keyboard and screen readers. Automated tools cannot check every WCAG requirement, so audits find issues monitoring misses, while monitoring catches regressions that appear after an audit.'
   - q: 'How much do digital accessibility platforms cost?'
-    a: 'AccessBell costs $29 per domain per month, or $199 per domain per year, with a 3-day free trial. Level Access and Deque do not publish list prices; both quote each customer based on the number of sites, pages and services needed. Expert audits are usually priced separately by scope.'
+    a: 'AccessBell costs $29 per domain per month, or $199 per domain per year, with a 3-day free trial. A one-time Domain Audit is $79 for up to 500 pages. Level Access and Deque do not publish list prices; both quote each customer based on the number of sites, pages and services needed. Expert audits are usually priced separately by scope.'
   - q: 'Does AccessBell do manual audits by accessibility experts?'
     a: 'No. AccessBell runs automated audits and scheduled monitoring, gives you step-by-step manual testing procedures to run yourself and records every scan and fix in the Compliance Vault. If you need a third-party audit carried out by specialists, Level Access and Deque both offer one, and many teams pair that audit with AccessBell monitoring.'
   - q: 'Can a digital accessibility platform make my site ADA compliant?'
     a: 'No platform can guarantee compliance on its own. Platforms find issues and help you fix and document them; your team still has to make the fixes and test the things automated tools cannot check. A documented, ongoing process is what shows good faith if you ever receive a demand letter.'
+  - q: 'Which digital accessibility platforms offer continuous monitoring between manual audits?'
+    a: 'AccessBell Pro rescans up to 500 URLs per domain on a schedule after a 3-day free trial. Level Access describes ongoing monitoring and scanning on its platform. Deque sells axe Monitor for scheduled website and PDF scans and progress over time. A manual audit is still a snapshot; monitoring is what catches new failures after that snapshot, including between expert reviews.'
+  - q: 'How does Deque vs Level Access vs AccessBell pricing fit a single site?'
+    a: 'AccessBell publishes its prices: $29 per domain per month or $199 per year, with a 3-day free trial, plus a $79 one-time Domain Audit. Level Access and Deque do not publish list prices for their enterprise platforms or for axe Monitor and audits; both quote by scope. A single site that wants a known monthly or yearly cost usually starts with the published AccessBell plans. Organizations that need expert audits and managed services should request quotes from Level Access or Deque and compare the written scope, not a guessed dollar figure.'
 ---
 
 **Digital accessibility platforms** test your website against the Web Content Accessibility Guidelines (WCAG), track what fails and help your team fix it. The ones worth paying for do two jobs: **ongoing monitoring**, which rescans your site on a schedule so new problems are caught as pages change, and **audits**, which go deeper than an automated scan. This guide compares 3 digital accessibility platforms with ongoing monitoring and audits: [AccessBell](/), Level Access and Deque. We make AccessBell, so we have told you exactly where the other two are the better choice.
@@ -124,6 +131,29 @@ Before comparing vendors, decide what your team actually needs. These are the fe
 
 <p class="compare-next" data-cta-location="comparison_table"><strong>Start with your own site, not a quote.</strong> The free scan tests one public page. A <a href="/solutions/domain-audit">Domain Audit is $79</a>, one time, for up to 500 pages, with every issue and its fix. To keep it monitored, <a href="/app/signup">start a 3-day Pro trial</a>, then $29 per domain per month or $199 per year.</p>
 
+## Continuous Monitoring Between Manual Audits
+
+A manual audit, including an expert review from Level Access or Deque, is a snapshot of the pages and flows tested on those dates. Sites keep changing after that snapshot: a new template, a plugin update, a product feed or a redesigned checkout can introduce failures the audit never saw.
+
+Continuous monitoring is the scheduled rescan that sits between those audits. AccessBell Pro checks up to 500 URLs per domain on a schedule and emails you when something new fails. Level Access describes ongoing monitoring and scanning on [its platform overview](https://www.levelaccess.com/platform-services-overview/). Deque's [axe Monitor](https://www.deque.com/axe/monitor/) scans sites and PDFs and tracks scores and progress over time. None of those automated passes replace the human judgment an audit is for. They keep the automated WCAG checks running after the auditors leave.
+
+If you only need one dated baseline before you turn monitoring on, a [$79 Domain Audit](/solutions/domain-audit) tests up to 500 pages once. [Start with a free scan](/#scan) if you first want to see one page.
+
+## Deque vs. Level Access vs. AccessBell Pricing Fit
+
+Buyers searching for Deque vs Level Access pricing will not find a public rate card. As of December 22, 2026, Level Access still sells the platform and expert services by quote, and Deque still quotes axe Monitor and audits by scope. Neither vendor publishes a list price on the product pages checked for this update.
+
+AccessBell publishes three prices a single site can compare without a sales call:
+
+| | AccessBell | Level Access | Deque |
+| --- | --- | --- | --- |
+| Monitoring cadence | Pro: scheduled scans of up to 500 URLs per domain; Domain Audit is one-time | Ongoing monitoring and scanning; cadence set in the contract | axe Monitor: scheduled or on-demand scans; cadence set in the contract |
+| Audit depth | Automated WCAG 2.2 audits with the failing code and a fix; guided manual procedures; no expert audit team | Automated and manual evaluations, including expert audits | Automated axe Monitor scans plus expert audits by specialists |
+| Pricing model | Published: $29/month or $199/year per domain, 3-day free trial; $79 Domain Audit, one time | Custom enterprise pricing; not published | Custom enterprise pricing for axe Monitor and audits; not published |
+| Best fit | One site or a small portfolio that wants a known price and self-serve monitoring | Large organizations that want a managed program and expert services | Product teams already on axe tools that need enterprise scanning and an audit team |
+
+Do not treat a rumored enterprise figure as a quote. Ask Level Access or Deque for a written scope. If you want to try continuous monitoring on your own domain first, [start a 3-day Pro trial](/app/signup).
+
 ## How to Choose Between These Digital Accessibility Platforms
 
 <figure>
@@ -158,4 +188,6 @@ If you are replacing an existing tool, see our [Siteimprove alternative](/compar
 
 Want the detail on each part of AccessBell? See our [continuous website accessibility monitoring](/solutions/continuous-monitoring), [automated fixes](/solutions/automated-fixes) and [Compliance Vault](/solutions/compliance-vault) solutions.
 
-For a closer look, read [Level Access vs. AccessBell](/comparisons/level-access-vs-accessbell), [Siteimprove vs. AccessBell](/comparisons/siteimprove-vs-accessbell) and [Acquia vs. AccessBell](/comparisons/acquia-vs-accessbell).
+For a closer look, read [Level Access vs. AccessBell](/comparisons/level-access-vs-accessbell), [Siteimprove vs. AccessBell](/comparisons/siteimprove-vs-accessbell) and [Acquia vs. AccessBell](/comparisons/acquia-vs-accessbell). If you are leaving an overlay rather than an enterprise suite, see the [UserWay alternative](/blog/userway-alternative) guide.
+
+Ready to test your own site? [Run a free scan](/#scan), [get the $79 Domain Audit](/solutions/domain-audit) for a one-time WCAG 2.2 pass of up to 500 pages, or [start a 3-day Pro trial](/app/signup) for ongoing monitoring, then $29 per domain per month or $199 per year.

@@ -4,7 +4,9 @@ Pages waiting for a manual Google Search Console request. Each growth run: resub
 
 Statuses: `queued` → `requested` → `indexed` (or `error` with a note).
 
-Last run (2026-12-21): sitemap resubmitted (API 204); Google re-downloaded it with 351 submitted URLs (was 478, after 128 noindexed platform standard-variant pages were removed). URL Inspection only; Request Indexing is not available through the API connector. `/blog/vpat-accessibility-conformance-report` = "URL is unknown to Google". `/tools/pdf-accessibility-checker` = "Submitted and indexed", last crawl 2026-11-25 (needs a manual recrawl request for the new title). Request these by hand in Search Console, newest first, then the backlog below.
+Last run (2026-12-22): no Search Console pull of sitemap or URL Inspection this run. Search Console performance for `/blog/digital-accessibility-platforms` was queried for Nov 24–Dec 22. Request these by hand in Search Console, newest first, then the backlog below.
+
+Previous run (2026-12-21): sitemap resubmitted (API 204); Google re-downloaded it with 351 submitted URLs (was 478, after 128 noindexed platform standard-variant pages were removed). URL Inspection only; Request Indexing is not available through the API connector. `/blog/vpat-accessibility-conformance-report` = "URL is unknown to Google". `/tools/pdf-accessibility-checker` = "Submitted and indexed", last crawl 2026-11-25 (needs a manual recrawl request for the new title). Request these by hand in Search Console, newest first, then the backlog below.
 
 Last run (2026-12-17): no Search Console pull this run. The figures below are the ones already recorded in `docs/growth-log.md`. Sitemap and URL Inspection were not run. Request these by hand in Search Console, newest first, then the backlog below.
 
@@ -26,6 +28,11 @@ Previous run (2026-11-20): sitemap resubmitted, 467 discovered; all 19 earlier b
 
 | URL | added | status | requested on | notes |
 | --- | --- | --- | --- | --- |
+| https://www.accessbell.co/blog/userway-alternative | 2026-12-22 | queued | | New page (Dec 22 growth run). Old URL had redirected to /comparisons/userway-vs-accessbell. |
+| https://www.accessbell.co/blog/digital-accessibility-platforms | 2026-12-22 | queued | | Updated (Dec 22 growth run): retitled for monitoring and pricing, comparison table, 2 FAQs. Page: 193 impr, 0 clicks, pos 19.8 (Nov 24 to Dec 22). Request a recrawl manually. |
+| https://www.accessbell.co/comparisons/userway-vs-accessbell | 2026-12-22 | queued | | Updated (Dec 22 growth run): inbound link to /blog/userway-alternative. |
+| https://www.accessbell.co/blog/5-accessibe-alternatives | 2026-12-22 | queued | | Updated (Dec 22 growth run): inbound link to /blog/userway-alternative. |
+| https://www.accessbell.co/blog/accessibility-overlay-lawsuits | 2026-12-22 | queued | | Updated (Dec 22 growth run): inbound link to /blog/userway-alternative. |
 | https://www.accessbell.co/blog/vpat-accessibility-conformance-report | 2026-12-21 | queued | | New page (Dec 21 growth run). |
 | https://www.accessbell.co/tools/pdf-accessibility-checker | 2026-12-21 | queued | | Updated (Dec 21 growth run): retitled for pdf accessibility checker (95 impr, pos 85.2), how-to-check section, 1 FAQ. Page: 290 impr, 0 clicks, pos 66.1 (Nov 22 to Dec 20). Request a recrawl manually. |
 | https://www.accessbell.co/resources/webflow-accessibility-checklist | 2026-12-17 | queued | | New page (Dec 17 growth run). |

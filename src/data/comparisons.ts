@@ -268,6 +268,8 @@ export const COMPARISONS: Comparison[] = [
       { h: 'Widget vs code', text: 'A widget changes what the visitor’s browser shows but leaves your code as it was. AccessBell shows the failing code and a corrected example, so the fix holds for every visitor and every tool.' },
       { h: 'Evidence', text: 'AccessBell’s Compliance Vault records every scan and confirmed fix and exports an evidence package you can share with a lawyer or auditor.' },
     ],
+    chooseThem: ['You only want a free visitor toolbar.'],
+    chooseUs: ['You want 500 URLs per domain monitored daily.', 'You want issues fixed in your code.', 'You want a dated evidence trail.'],
     background: [
       {
         h: 'UserWay’s Pricing and Legal Support Program',
@@ -281,9 +283,13 @@ export const COMPARISONS: Comparison[] = [
           'In July 2024, [Bloomsybox.com LLC filed a class action against UserWay](https://www.courtlistener.com/opinion/10594298/bloomsyboxcom-llc-v-userway-inc/). According to reporting on the case, Bloomsybox bought UserWay’s widget as a solution for ADA and WCAG 2.1 compliance with up to $1 million in legal support, was sued for accessibility about six months later, and alleges the support it received did not match what was promised. A magistrate judge recommended that the central claims proceed, rejecting UserWay’s motion to dismiss ([Law Office of Lainey Feingold](https://www.lflegal.com/2025/02/userway-overlay-lawsuit/)). The case is a claim, not a finding.',
         ],
       },
+      {
+        h: 'Looking for a UserWay alternative?',
+        paras: [
+          'If you are leaving the widget, the [UserWay alternative](/blog/userway-alternative) guide compares source-code scanners, audits and monitoring, and walks through how to switch without treating a toolbar as a WCAG fix.',
+        ],
+      },
     ],
-    chooseThem: ['You only want a free visitor toolbar.'],
-    chooseUs: ['You want 500 URLs per domain monitored daily.', 'You want issues fixed in your code.', 'You want a dated evidence trail.'],
     faqs: [
       { q: 'Is UserWay an overlay?', a: 'Yes. Its main product is an AI widget that changes pages in the visitor’s browser, and accessibility professionals list it on the Overlay Fact Sheet.' },
       { q: 'Who owns UserWay?', a: 'Level Access completed its acquisition of UserWay in March 2024. UserWay continues to operate as its own brand.' },
@@ -294,7 +300,7 @@ export const COMPARISONS: Comparison[] = [
       { label: 'Level Access: acquisition of UserWay completed', href: 'https://www.levelaccess.com/blog/level-access-completes-acquisition-of-userway/' },
       OVERLAY_FACT_SHEET,
     ],
-    related: ['5-accessibe-alternatives', 'best-ada-compliance-software-for-small-businesses'],
+    related: ['userway-alternative', '5-accessibe-alternatives', 'best-ada-compliance-software-for-small-businesses'],
     checked: '2026-10-01',
   },
   {

@@ -244,6 +244,45 @@ function scoreBlock(score) {
 /** The homepage hides dollar amounts. Prices stay on /pricing and the checkout pages. */
 const showPrices = () => true;
 
+/** Four next steps, side by side, right after the issue summary. */
+function nextStepsStrip(trial, url, host, page) {
+  const card = (mod, label, title, detail, action) =>
+    el('li', { class: `scan-next-step${mod ? ` ${mod}` : ''}` }, [
+      el('span', { class: 'scan-scope-label', text: label }),
+      el('strong', { text: title }),
+      el('span', { class: 'scan-next-step-detail', text: detail }),
+      action,
+    ]);
+  return el('section', { class: 'scan-next-steps', 'aria-labelledby': 'scan-next-steps-title', 'data-cta-location': 'scan_next_steps' }, [
+    el('h3', { id: 'scan-next-steps-title', text: 'Next steps' }),
+    el('p', { class: 'scan-next-steps-lead', text: `This free scan is a 1-page preview of ${page}. Compare what each next step covers.` }),
+    el('ul', { class: 'scan-next-steps-grid' }, [
+      card('scan-next-step-current', 'Current', 'Free 1-Page Preview', `The results on this page for ${page}. No account.`, null),
+      card(
+        '',
+        'One page',
+        showPrices() ? '$19 Page Report' : 'Page Report',
+        'Single-page PDF with every issue and the fix code. Does not renew.',
+        el('a', { class: 'btn btn-outline btn-sm', href: pageReportHref(url), text: showPrices() ? 'Get the Page Report — $19' : 'Get the Page Report' }),
+      ),
+      card(
+        'scan-next-step-primary',
+        'Whole site, once',
+        showPrices() ? '$79 Domain Audit' : 'Domain Audit',
+        `Up to 500 pages on ${host}, one time, with a prioritized fix list. The scanned domain is filled in at checkout.`,
+        el('a', { class: 'btn btn-accent btn-sm', href: auditHref(url), text: showPrices() ? `Audit ${host} — $79` : `Audit ${host}` }),
+      ),
+      card(
+        '',
+        'Keep checking',
+        'Pro 3-Day Free Trial',
+        showPrices() ? 'Continuous monitoring of up to 500 URLs, then $29/mo or $199/yr. Cancel before the trial ends and you will not be charged.' : 'Continuous monitoring after a 3-day free trial. Cancel before the trial ends and you will not be charged.',
+        el('a', { class: 'btn btn-outline btn-sm', href: trial, text: 'Start 3-day free trial' }),
+      ),
+    ]),
+  ]);
+}
+
 /** Domain Audit first, Pro second, Page Report as a smaller third option. */
 function pathSplit(trial, url, { compact = false, help = false } = {}) {
   const offers = el('div', { class: 'scan-offers' }, [
@@ -452,7 +491,6 @@ function showResults(r, url, form, emailLead = null) {
     el('p', { class: 'scan-score-secondary', text: secondary.join(' · ') }),
     el('p', { class: 'scan-verdict-text' }, [el('strong', { text: v.text })]),
     tiles,
-    pathSplit(trial, url),
     el('p', { class: 'scan-proof' }, [proofCount, `A Domain Audit covers up to 500 pages on ${host} once, with a prioritized fix list. Pro then keeps it fixed with scheduled scans and fixes you approve, such as alt text and button names. Nothing is applied until you approve it. This is not an overlay.`]),
     biggest > 1
       ? el('p', { class: 'scan-pattern', text: `The same pattern shows up ${biggest.toLocaleString()} times on this page. A Domain Audit groups that pattern across the site, so one template fix can clear every page that uses it.` })
@@ -634,6 +672,7 @@ function showResults(r, url, form, emailLead = null) {
     el('div', { class: 'results-card scan-result', role: 'region', 'aria-labelledby': 'scan-result-title' }, [
       el('div', { class: 'scan-result-head' }, [el('span', { class: 'scan-result-kicker', text: 'Free scan results' }), heading, el('p', { text: lead })]),
       verdict,
+      nextStepsStrip(trial, url, host, page),
       scope,
       riskPanel((r.summary?.critical || 0) + (r.summary?.serious || 0), url, trial),
       leadForm,

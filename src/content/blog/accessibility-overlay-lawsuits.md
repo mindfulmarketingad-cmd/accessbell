@@ -10,7 +10,7 @@ contributors:
 history:
   - date: 2026-12-13
     note: 'First published. Monthly widget-lawsuit counts read from the charts in the UsableNet 2025 Year-End and 2026 Midyear Digital Accessibility Lawsuit Reports (PDFs); the 2025 months add up to the 1,416 total used elsewhere on this site. FTC order terms checked against the Decision and Order (Docket No. C-4817). ADA.gov and Overlay Fact Sheet wording quoted from the live pages. This article is general information, not legal advice.'
-related: ['ada-demand-letter', '5-accessibe-alternatives', 'ada-lawsuit-what-to-do']
+related: ['userway-alternative', 'ada-demand-letter', '5-accessibe-alternatives', 'ada-lawsuit-what-to-do']
 faqs:
   - q: 'Do accessibility overlays prevent ADA lawsuits?'
     a: 'No. UsableNet counted 1,416 ADA digital accessibility lawsuits in 2025 against companies that already had an accessibility widget on their website, and its 2026 midyear report says "the presence of a widget does not, by itself, prevent a lawsuit or demonstrate that a website is accessible."'
@@ -78,7 +78,7 @@ The reasons are practical:
 
 The best-known overlay case is not an ADA lawsuit but a Federal Trade Commission action. In its [Decision and Order](https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf) (Docket No. C-4817), approved in April 2025, the FTC required accessiBe to pay $1 million. The order bars accessiBe from claiming, without competent and reliable evidence, that its products, "including accessWidget's artificial intelligence and other automated technology, can make any website compliant with WCAG" or "can ensure continued automatic compliance with WCAG over time as website content changes." accessiBe neither admitted nor denied the allegations.
 
-The order is about advertising claims, not about any one customer's legal exposure. But it is the clearest public signal that "install this widget and you are compliant" is a claim a regulator found worth acting on. For a side-by-side look at the product, see [accessiBe vs. AccessBell](/comparisons/accessibe-vs-accessbell) or our list of [accessiBe alternatives](/blog/5-accessibe-alternatives).
+The order is about advertising claims, not about any one customer's legal exposure. But it is the clearest public signal that "install this widget and you are compliant" is a claim a regulator found worth acting on. For a side-by-side look at the product, see [accessiBe vs. AccessBell](/comparisons/accessibe-vs-accessbell) or our list of [accessiBe alternatives](/blog/5-accessibe-alternatives). If the widget on your site is UserWay, the [UserWay alternative](/blog/userway-alternative) guide covers how to switch to source-code fixes.
 
 ## Overlay vs. Code Fixes: What Each One Changes
 

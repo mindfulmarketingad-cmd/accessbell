@@ -91,6 +91,7 @@ export const COVER_TOPICS = {
   'best-website-accessibility-testing-software': { ui: 'scan', label: 'Top 5', caption: 'Accessibility testing software' },
   'digital-accessibility-platforms': { ui: 'bell', label: 'Top 3', caption: 'Monitoring and audit platforms' },
   '5-accessibe-alternatives': { ui: 'layers', label: 'Top 5', caption: 'accessiBe alternatives' },
+  'userway-alternative': { ui: 'code', label: 'Widget', caption: 'UserWay alternative' },
   'website-accessibility-checkers': { ui: 'scan', label: 'Compare', caption: 'Website accessibility checkers' },
   'we-tested-10-accessibility-checker-tools': { ui: 'chart', label: '10 tools', caption: 'One test page, 35 barriers' },
   'ada-demand-letter': { ui: 'mail', label: 'ADA', caption: 'Demand letters' },

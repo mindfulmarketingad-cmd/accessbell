@@ -21,6 +21,7 @@ gtag('config', 'G-9D58JPR6ZV'); // Google Analytics 4
     [/^\/pricing\/?$/, 'pricing_click'],
   ];
   function where(a) {
+    if (a.closest('[data-cta-location="scan_next_steps"]')) return 'scan_next_steps';
     if (a.closest('#scan-results, .scan-result')) return 'scan_results';
     var area = a.closest('[data-cta-location], header, footer, nav, aside, section[id], section, article');
     if (!area) return 'page';
