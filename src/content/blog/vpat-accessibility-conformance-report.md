@@ -3,11 +3,14 @@ title: 'VPAT Accessibility Conformance Report: How to Prepare One'
 seoTitle: 'VPAT Accessibility Conformance Report: How to Prepare One'
 description: 'Asked for a VPAT? Learn what a VPAT accessibility conformance report is, which edition to use, and how to test your website before you fill one out.'
 pubDate: 2026-12-21
+updatedDate: 2026-12-23
 category: 'Compliance'
 contributors:
   - author: joseph-edwards
     role: Author
 history:
+  - date: 2026-12-23
+    note: 'Added a link from the 508 edition guidance to the Section 508 compliance checker.'
   - date: 2026-12-21
     note: 'First published. VPAT facts checked against the ITI VPAT page (editions, version 2.5Rev of April 2025, and the FAQ on ACRs, certification and updates). Automated-testing limits checked against ADA.gov web guidance.'
 related: ['website-accessibility-report', 'website-accessibility-audit-cost', 'automated-vs-manual-accessibility-testing']
@@ -48,7 +51,7 @@ ITI offers four editions of VPAT 2.5Rev. Choose the one that matches the standar
 | EN 301 549 | The European accessibility standard for ICT | Buyers in the European Union |
 | INT | All three of the above | Products sold across several markets |
 
-If a buyer names an edition, use that one. If not, ask which standard they need before you start testing, because the criteria you have to report on depend on it.
+If a buyer names an edition, use that one. If not, ask which standard they need before you start testing, because the criteria you have to report on depend on it. For a federal buyer asking for the 508 edition, start with the [Section 508 compliance checker](/tools/section-508-checker), which scans a page against WCAG 2.0 AA, the web baseline in the Revised 508 Standards.
 
 ## There Is No VPAT Certification
 

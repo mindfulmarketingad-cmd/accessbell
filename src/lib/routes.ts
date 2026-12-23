@@ -114,7 +114,13 @@ export async function getRoutes(): Promise<RouteEntry[]> {
                     ? new Date('2026-11-26T00:00:00Z')
                     : undefined,
     })),
-    ...CHECKERS.map((c) => ({ path: checkerPath(c), label: c.name, note: `Free WCAG ${c.version} Level ${c.level} scan`, group: 'main' as const })),
+    ...CHECKERS.map((c) => ({
+      path: checkerPath(c),
+      label: c.name,
+      note: `Free WCAG ${c.version} Level ${c.level} scan`,
+      lastmod: c.slug === 'section-508-checker' ? new Date('2026-12-23T00:00:00Z') : undefined,
+      group: 'main' as const,
+    })),
     ...COMPARISONS.map((c) => ({ path: comparisonPath(c), label: `${c.name} vs. AccessBell`, note: c.kind, lastmod: new Date(`${c.checked}T00:00:00Z`), group: 'main' as const })),
     ...USE_CASES.map((x) => ({ path: useCasePath(x), label: x.h1, note: x.summary, lastmod: x.pubDate, group: 'main' as const })),
     ...SOLUTIONS.map((x) => ({ path: solutionPath(x), label: x.h1, note: x.summary, group: 'main' as const })),

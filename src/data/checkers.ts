@@ -226,14 +226,14 @@ export const CHECKERS: Checker[] = [
   },
   {
     slug: 'section-508-checker',
-    related: ['wcag-2-aa-checklist', 'automated-vs-manual-accessibility-testing', 'free-tools-to-check-website-accessibility'],
+    related: ['vpat-accessibility-conformance-report', 'wcag-2-aa-checklist', 'automated-vs-manual-accessibility-testing'],
     standardId: 'section508',
-    name: 'Section 508 Checker',
-    seoTitle: 'Free Section 508 Checker for Websites',
-    description: 'Free Section 508 checker. Test any web page against WCAG 2.0 AA, the standard in the Revised 508 Standards for federal agencies, contractors and vendors.',
+    name: 'Section 508 Compliance Checker',
+    seoTitle: 'Section 508 Compliance Checker: Free Scan',
+    description: 'Free Section 508 compliance checker. Test any page against WCAG 2.0 AA, the Revised 508 baseline, and see which issues still need a manual review.',
     version: '2.0',
     level: 'AA',
-    lead: 'Test any public web page against WCAG 2.0 Level AA, the web standard incorporated into the Revised Section 508 Standards. Free, with no account needed.',
+    lead: 'Use this free Section 508 compliance checker to test any public web page against WCAG 2.0 Level AA, the baseline in the Revised Section 508 Standards. Free, with no account needed.',
     whatIs: {
       heading: 'What Is Section 508?',
       paragraphs: [
@@ -288,6 +288,7 @@ export const CHECKERS: Checker[] = [
       { label: 'Section508.gov: Official Section 508 program site', href: 'https://www.section508.gov/' },
       { label: 'US Access Board: Information and Communication Technology standards', href: 'https://www.access-board.gov/ict/' },
       { label: 'ITI: Voluntary Product Accessibility Template (VPAT)', href: 'https://www.itic.org/policy/accessibility/vpat' },
+      { label: 'W3C: Web Content Accessibility Guidelines (WCAG) 2.0', href: 'https://www.w3.org/TR/WCAG20/' },
     ],
   },
   {
