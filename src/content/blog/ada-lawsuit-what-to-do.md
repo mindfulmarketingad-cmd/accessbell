@@ -15,7 +15,7 @@ history:
     note: 'Added a link to the step-by-step guide on looking up the plaintiff''s other ADA lawsuits.'
   - date: 2026-10-14
     note: 'First published. Deadlines checked against the Federal Rules of Civil Procedure. Case examples checked against the court orders and the Seyfarth Shaw ADA Title III blog.'
-related: ['ada-lawsuit-process', 'how-to-look-up-ada-lawsuits', 'ada-demand-letter']
+related: ['ada-lawsuit-process', 'how-to-look-up-ada-lawsuits', 'ada-demand-letter', 'new-york-ada-website-lawsuits']
 faqs:
   - q: 'How long do I have to respond to an ADA lawsuit?'
     a: 'In federal court, 21 days after you are served with the summons and complaint, or 60 days if you agreed to waive formal service. State courts set their own deadlines, so check the summons and ask your lawyer on day one.'
@@ -113,7 +113,7 @@ Where you were sued changes the rules:
 
 - **Missouri** passed a law in May 2026, effective August 28, 2026, that lets a Missouri defendant sue over an abusive website accessibility lawsuit and recover fees ([Seyfarth Shaw](https://www.adatitleiii.com/2026/05/missouri-passes-law-to-deter-abusive-website-litigation/)).
 - **California** lets plaintiffs seek statutory damages under the Unruh Act on top of the federal claim. See [California website accessibility law](/state-accessibility-laws/california).
-- **New York** federal courts have tightened standing for repeat plaintiffs, which has pushed some cases into state court. See [New York website accessibility law](/state-accessibility-laws/new-york).
+- **New York** federal courts have tightened standing for repeat plaintiffs, which has pushed some cases into state court. See [New York website accessibility law](/state-accessibility-laws/new-york) and [New York ADA website lawsuits](/blog/new-york-ada-website-lawsuits).
 
 ## How To Avoid the Next ADA Lawsuit
 

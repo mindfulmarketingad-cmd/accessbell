@@ -10,6 +10,7 @@ contributors:
 history:
   - date: 2026-09-29
     note: 'First published. Checked against Google Search Central documentation.'
+noindex: true
 related: ['wcag-1-1-1-non-text-content', 'free-tools-to-check-website-accessibility', 'automated-vs-manual-accessibility-testing']
 faqs:
   - q: 'How often should I do an SEO audit?'

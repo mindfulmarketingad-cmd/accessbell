@@ -50,6 +50,8 @@ const blog = defineCollection({
     /** Slugs of related posts for the "Keep reading" block */
     related: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    /** Keep the URL live, but ask crawlers not to index it and leave it out of sitemaps. */
+    noindex: z.boolean().optional(),
   }).refine((d) => d.title.length <= 70 || d.seoTitle, { message: 'Titles over 70 characters need a seoTitle', path: ['seoTitle'] }),
 });
 

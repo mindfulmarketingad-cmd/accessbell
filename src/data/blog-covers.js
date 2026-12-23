@@ -101,6 +101,7 @@ export const COVER_TOPICS = {
   'ada-lawsuit-mootness': { ui: 'shield', label: 'ADA', caption: 'Can a fix end the case?' },
   'how-to-look-up-ada-lawsuits': { ui: 'search', label: 'ADA', caption: 'Look up ADA lawsuits' },
   'ada-website-lawsuits-by-industry': { ui: 'chart', label: 'ADA', caption: 'Lawsuits by industry' },
+  'new-york-ada-website-lawsuits': { ui: 'scale', label: 'NY', caption: 'ADA website lawsuits' },
   'how-long-does-an-ada-lawsuit-take': { ui: 'clock', label: 'ADA', caption: 'How long a lawsuit takes' },
   'ada-lawsuit-payouts': { ui: 'scale', label: 'ADA', caption: 'Lawsuit payouts' },
   'fix-website-after-ada-lawsuit': { ui: 'wrench', label: 'ADA', caption: 'Fix your website' },

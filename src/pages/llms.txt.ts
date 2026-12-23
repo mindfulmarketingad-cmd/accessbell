@@ -1,7 +1,7 @@
 // /llms.txt: a Markdown map of the site for AI assistants and LLM crawlers (https://llmstxt.org).
 // Generated at build time, so new posts, help articles and tools are listed automatically.
 import type { APIRoute } from 'astro';
-import { postPath } from '../lib/posts';
+import { isNoindexPost, postPath } from '../lib/posts';
 import { getCollection } from 'astro:content';
 import { SITE, absoluteUrl } from '../config/site';
 import { PLAN } from '../data/pricing';
@@ -18,7 +18,7 @@ import { helpByCategory, articlePath, categoryPath } from '../lib/help';
 const link = (title: string, path: string, note?: string) => `- [${title}](${absoluteUrl(path)})${note ? `: ${note}` : ''}`;
 
 export const GET: APIRoute = async () => {
-  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).filter((p) => !isNoindexPost(p)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
   const help = await helpByCategory();
 
   const sections: [string, string[]][] = [

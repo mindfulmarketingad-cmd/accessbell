@@ -7,7 +7,7 @@ import { coverFor } from '../../lib/covers';
 import { SITE } from '../../config/site';
 import { formatDate, readingTime } from '../../lib/format';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft && data.category !== WCAG_GUIDES_CATEGORY)).sort(
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.category !== WCAG_GUIDES_CATEGORY && !data.noindex)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 const authorNames = new Map(

@@ -4,7 +4,9 @@ Pages waiting for a manual Google Search Console request. Each growth run: resub
 
 Statuses: `queued` → `requested` → `indexed` (or `error` with a note).
 
-Last run (2026-12-22): no Search Console pull of sitemap or URL Inspection this run. Search Console performance for `/blog/digital-accessibility-platforms` was queried for Nov 24–Dec 22. Request these by hand in Search Console, newest first, then the backlog below.
+Last run (2026-12-23): no Search Console pull of sitemap or URL Inspection this run. Search Console performance for `/blog/ada-website-lawsuits-by-industry` was queried for Nov 25–Dec 22. Request these by hand in Search Console, newest first, then the backlog below.
+
+Previous run (2026-12-22): no Search Console pull of sitemap or URL Inspection this run. Search Console performance for `/blog/digital-accessibility-platforms` was queried for Nov 24–Dec 22. Request these by hand in Search Console, newest first, then the backlog below.
 
 Previous run (2026-12-21): sitemap resubmitted (API 204); Google re-downloaded it with 351 submitted URLs (was 478, after 128 noindexed platform standard-variant pages were removed). URL Inspection only; Request Indexing is not available through the API connector. `/blog/vpat-accessibility-conformance-report` = "URL is unknown to Google". `/tools/pdf-accessibility-checker` = "Submitted and indexed", last crawl 2026-11-25 (needs a manual recrawl request for the new title). Request these by hand in Search Console, newest first, then the backlog below.
 
@@ -28,6 +30,8 @@ Previous run (2026-11-20): sitemap resubmitted, 467 discovered; all 19 earlier b
 
 | URL | added | status | requested on | notes |
 | --- | --- | --- | --- | --- |
+| https://www.accessbell.co/blog/new-york-ada-website-lawsuits | 2026-12-23 | queued | | New page (Dec 23 growth run). Complements /state-accessibility-laws/new-york. |
+| https://www.accessbell.co/blog/ada-website-lawsuits-by-industry | 2026-12-23 | queued | | Updated (Dec 23 growth run): retitled for ecommerce and fintech queries, Title III WCAG table, 3 FAQs. Page: 333 impr, 4 clicks, pos 18.0, 1.2% CTR (Nov 25 to Dec 22). Request a recrawl manually. |
 | https://www.accessbell.co/blog/userway-alternative | 2026-12-22 | queued | | New page (Dec 22 growth run). Old URL had redirected to /comparisons/userway-vs-accessbell. |
 | https://www.accessbell.co/blog/digital-accessibility-platforms | 2026-12-22 | queued | | Updated (Dec 22 growth run): retitled for monitoring and pricing, comparison table, 2 FAQs. Page: 193 impr, 0 clicks, pos 19.8 (Nov 24 to Dec 22). Request a recrawl manually. |
 | https://www.accessbell.co/comparisons/userway-vs-accessbell | 2026-12-22 | queued | | Updated (Dec 22 growth run): inbound link to /blog/userway-alternative. |

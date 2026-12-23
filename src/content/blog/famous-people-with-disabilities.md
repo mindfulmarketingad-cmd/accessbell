@@ -10,6 +10,7 @@ contributors:
 history:
   - date: 2026-09-28
     note: 'First published. Biographical details and figures checked against Paralympic, foundation and news sources.'
+noindex: true
 related: ['grants-for-people-with-disabilities', 'ada-website-compliance-guide', 'what-is-a-website-accessibility-checker']
 faqs:
   - q: 'How many people in the world live with a disability?'

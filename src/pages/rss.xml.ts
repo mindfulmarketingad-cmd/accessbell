@@ -7,7 +7,7 @@ const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export const GET: APIRoute = async () => {
-  const posts = (await getCollection('blog', ({ data }) => !data.draft && data.category !== WCAG_GUIDES_CATEGORY)).sort(
+  const posts = (await getCollection('blog', ({ data }) => !data.draft && data.category !== WCAG_GUIDES_CATEGORY && !data.noindex)).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
   );
   const items = posts

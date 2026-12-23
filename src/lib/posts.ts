@@ -2,7 +2,7 @@ import { WCAG_GUIDES_CATEGORY } from './wcag-guides';
 import { CRITERIA } from '../../server/wcag-criteria.js';
 import { wcagCoverSlug } from '../data/blog-covers.js';
 
-type PostLike = { id: string; data: { category: string } };
+type PostLike = { id: string; data: { category: string; noindex?: boolean } };
 
 /**
  * "WCAG Codes Explained" guides live in the blog collection but are published
@@ -21,3 +21,6 @@ export const guideSlug = (id: string) => {
 
 /** The public URL of any post. */
 export const postPath = (p: PostLike) => (isWcagGuide(p) ? `/wcag/${guideSlug(p.id)}` : `/blog/${p.id}`);
+
+/** Off-topic or otherwise excluded posts stay live, but are not indexed. */
+export const isNoindexPost = (p: { data: { noindex?: boolean } }) => Boolean(p.data.noindex);

@@ -10,6 +10,7 @@ contributors:
 history:
   - date: 2026-09-28
     note: 'First published. Every measurement checked against the 2010 ADA Standards for Accessible Design, with section numbers.'
+noindex: true
 related: ['ada-requirements-for-ramps', 'ada-website-compliance-guide']
 faqs:
   - q: 'Is an ADA bathroom the same as a handicapped bathroom?'

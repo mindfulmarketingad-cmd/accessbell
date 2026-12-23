@@ -82,7 +82,7 @@ export const STATE_LAWS: StateLaw[] = [
       { q: 'Is there a New York-specific accessibility law like California’s Unruh Act?', a: 'New York does not have an identical statutory-damages law, but New York City businesses may also face claims under the NYC Human Rights Law in addition to the federal ADA. Talk to an attorney about which laws apply to your specific business.' },
       { q: 'Does this apply to my business if I am not based in New York?', a: 'It can. If your website serves New York customers, you can face a claim filed in New York regardless of where your business is headquartered.' },
     ],
-    related: ['ada-lawsuit-process', 'ada-demand-letter', 'ada-website-compliance-guide'],
+    related: ['new-york-ada-website-lawsuits', 'ada-lawsuit-process', 'ada-demand-letter', 'ada-website-compliance-guide'],
   },
   {
     slug: 'florida',

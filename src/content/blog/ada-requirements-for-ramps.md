@@ -13,6 +13,7 @@ history:
     note: 'Linked the ramp-length section to the ADA ramp slope calculator for the 1:12 run, 30-inch runs, landings and handrails.'
   - date: 2026-09-28
     note: 'First published. Every measurement checked against sections 405 and 505 of the 2010 ADA Standards for Accessible Design.'
+noindex: true
 related: ['ada-requirements-for-bathrooms', 'ada-website-compliance-guide']
 faqs:
   - q: 'What is the maximum slope for an ADA ramp?'

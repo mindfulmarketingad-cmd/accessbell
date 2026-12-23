@@ -73,7 +73,8 @@ export async function getRoutes(): Promise<RouteEntry[]> {
   const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
   );
-  const newestPost = posts[0]?.data.updatedDate ?? posts[0]?.data.pubDate ?? STATIC_LASTMOD;
+  const indexablePosts = posts.filter((p) => !p.data.noindex);
+  const newestPost = indexablePosts[0]?.data.updatedDate ?? indexablePosts[0]?.data.pubDate ?? STATIC_LASTMOD;
   const authors = await getCollection('authors');
   const help = await helpByCategory();
   const helpUpdated = (list: { data: { updatedDate: Date } }[]) => new Date(Math.max(...list.map((a) => +a.data.updatedDate)));
@@ -144,7 +145,7 @@ export async function getRoutes(): Promise<RouteEntry[]> {
       { path: categoryPath(g.id), label: g.title, note: `${g.articles.length} articles`, lastmod: helpUpdated(g.articles), group: 'help' as const },
       ...g.articles.map((a) => ({ path: articlePath(a), label: a.data.title, lastmod: a.data.updatedDate, group: 'help' as const })),
     ]),
-    ...posts.filter((p) => !isWcagGuide(p)).map((p) => ({
+    ...posts.filter((p) => !isWcagGuide(p) && !p.data.noindex).map((p) => ({
       path: `/blog/${p.id}`,
       label: p.data.title,
       lastmod: p.data.updatedDate ?? p.data.pubDate,

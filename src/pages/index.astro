@@ -26,7 +26,7 @@ import { STATE_LAWS } from '../data/state-laws';
 import { USE_CASES } from '../data/use-cases';
 import { helpByCategory } from '../lib/help';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
+const posts = (await getCollection('blog', ({ data }) => !data.draft && !data.noindex))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 
@@ -320,7 +320,7 @@ const challenges = [
 
 // Every hub, linked from the homepage body so each section is one click away.
 const helpArticles = (await helpByCategory()).reduce((n, g) => n + g.articles.length, 0);
-const hubPosts = (await getCollection('blog', ({ data }) => !data.draft && data.category !== 'WCAG Codes Explained')).length;
+const hubPosts = (await getCollection('blog', ({ data }) => !data.draft && !data.noindex && data.category !== 'WCAG Codes Explained')).length;
 const HUBS = [
   { href: '/tools', icon: 'wrench', title: 'Free Accessibility Tools', text: `${TOOLS.length} free checkers, generators and downloads, from WCAG and ADA scans to color contrast and PDFs.` },
   { href: '/wcag', icon: 'list', title: 'WCAG 2.2 Success Criteria', text: 'All 86 WCAG 2.2 rules in plain English, grouped by principle, with full guides for the criteria people look up most.' },

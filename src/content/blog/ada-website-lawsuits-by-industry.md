@@ -1,20 +1,28 @@
 ---
-title: 'Which Industries Get Sued for ADA Website Lawsuits? 2025–2026 Data'
-seoTitle: 'ADA Website Lawsuits by Industry: 2025–2026 Data'
-description: 'ADA website lawsuits by industry: e-commerce drew 70% of 2025 digital accessibility suits and 79% in early 2026, food service 21%. Sourced numbers and what to check.'
+title: 'ADA Website Lawsuits by Industry: Ecommerce, Food and Fintech'
+seoTitle: 'ADA Website Lawsuits by Industry: Ecommerce & Fintech'
+description: 'ADA website lawsuits by industry: ecommerce stores, restaurants, clinics and fintech sites, the WCAG 2.2 AA failures complaints name, and what to check first.'
 pubDate: 2026-11-20
-updatedDate: 2026-11-20
+updatedDate: 2026-12-23
 category: 'Compliance'
 contributors:
   - author: anton-stewart
     role: Author
 history:
+  - date: 2026-12-23
+    note: 'Retitled for ADA website lawsuits by industry, with ecommerce and financial-technology queries in the title and new sections. Added a Title III category table of user flows and WCAG 2.2 AA failure patterns, with no new lawsuit counts. Added 3 FAQs. Linked the New York ADA website lawsuits guide and the ecommerce, restaurant, healthcare, dental, hotel and law-firm industry pages. UsableNet 2025 and 2026 figures already on the page were left as published.'
   - date: 2026-11-20
     note: 'First published. Industry, company-size, repeat-defendant and widget figures checked against the UsableNet 2025 Year-End and 2026 Midyear Digital Accessibility Lawsuit Reports (PDFs). Public-accommodation categories checked against 42 U.S.C. § 12181(7) on the Cornell Legal Information Institute.'
-related: ['ada-lawsuits-2026', 'ada-lawsuit-what-to-do', 'ada-demand-letter']
+related: ['new-york-ada-website-lawsuits', 'ada-lawsuits-2026', 'ada-lawsuit-what-to-do', 'ada-demand-letter']
 faqs:
   - q: 'Which industry gets the most ADA website lawsuits?'
     a: 'E-commerce. UsableNet counted e-commerce in 70% of the digital accessibility lawsuits it tracked in 2025 and 79% of those filed in the first half of 2026. Food service was second both times, at 21% and 14%.'
+  - q: 'Which industries get sued the most for website accessibility violations?'
+    a: 'In the UsableNet reports cited on this page, e-commerce and food service account for most of the tracked cases. Healthcare, travel, banking and professional services appear less often, but they are still public accommodations under 42 U.S.C. § 12181(7). A lower share is not a safe harbor.'
+  - q: 'Which ecommerce industries are getting sued the most for accessibility?'
+    a: 'UsableNet reports e-commerce as one category. It does not publish a ranked list of apparel, electronics or grocery stores on the figures used here. Inside any online store, the flows complaints describe are search, product pages, the cart and checkout. Test those first, whatever you sell.'
+  - q: 'Can a financial technology company face an ADA website lawsuit?'
+    a: 'Yes, if it is a public accommodation. Title III names a bank and an insurance office among service establishments (42 U.S.C. § 12181(7)(F)). A fintech site that opens accounts, moves money or takes card payments can be asked to make those flows usable with a keyboard and a screen reader. Whether a particular online-only company is covered is a question for counsel.'
   - q: 'Do restaurants get sued over their websites?'
     a: 'Yes. Food service was 21% of the digital accessibility lawsuits UsableNet tracked in 2025 and 14% in the first half of 2026, second only to e-commerce. Online menus, ordering and reservations are the usual pages named.'
   - q: 'Are small businesses sued for ADA website violations?'
@@ -25,11 +33,11 @@ faqs:
     a: 'UsableNet counted 1,416 lawsuits in 2025 against companies that were already using an accessibility widget, and says widgets did not slow litigation. Fixing the underlying code is what removes the barriers a complaint names.'
 ---
 
-**ADA website lawsuits** do not land evenly. A small number of industries draw almost all of them, and the split has barely moved in years. This page pulls the industry numbers from the two most recent UsableNet lawsuit reports, explains why those sectors are targeted, and lists what to check first in each one. For the overall 2026 filing numbers, the states with the most suits and four recent cases, read our guide to [2026 ADA lawsuits and recent website cases](/blog/ada-lawsuits-2026).
+**ADA website lawsuits by industry** do not land evenly. A small number of sectors draw most of the cases that trackers publish, and ecommerce stores sit at the top of those reports. This page keeps the industry numbers from the two most recent UsableNet lawsuit reports, maps each Title III category to the user flows and WCAG 2.2 AA failures complaints describe, and lists what to check first. For the overall 2026 filing numbers, the states with the most suits and four recent cases, read our guide to [2026 ADA lawsuits and recent website cases](/blog/ada-lawsuits-2026). If the claim is in New York, see [New York ADA website lawsuits](/blog/new-york-ada-website-lawsuits).
 
 <aside class="key-facts" aria-labelledby="industry-key-facts">
 <h2 id="industry-key-facts">Key facts: ADA website lawsuits by industry</h2>
-<p><small>Last updated November 20, 2026.</small></p>
+<p><small>Last updated December 23, 2026.</small></p>
 <ul>
 <li>E-commerce was the target in <strong>70%</strong> of 2025 digital accessibility lawsuits, food service in <strong>21%</strong>, and healthcare and fitness and wellness <strong>2%</strong> each (<a href="https://info.usablenet.com/hubfs/Remediated%20-%202025_Year-End_Digital_Accessibility_Lawsuit_Report_FINAL.pdf">UsableNet 2025 Year-End Report</a>).</li>
 <li>In the first half of 2026, e-commerce rose to <strong>79%</strong> and food service was <strong>14%</strong>. UsableNet projects about <strong>6,176</strong> digital accessibility lawsuits for 2026 (<a href="https://info.usablenet.com/hubfs/REMEDIATED%202026-Midyear-Digital-Accessibility-Lawsuit-Report.pdf">UsableNet 2026 Midyear Report</a>).</li>
@@ -62,7 +70,7 @@ Sources: [UsableNet 2025 Year-End Digital Accessibility Lawsuit Report](https://
 
 These are shares of lawsuits UsableNet tracked, not of every demand letter or every state court. Seyfarth Shaw, which counts only federal filings, found 3,117 federal website lawsuits in 2025 ([Seyfarth Shaw](https://www.adatitleiii.com/2026/03/federal-court-website-accessibility-lawsuit-filings-bounce-back-in-2025/)). The two series are built differently and should not be added together.
 
-## Why These Industries Get Sued for Website Accessibility
+## Why ADA Website Lawsuits by Industry Cluster in a Few Sectors
 
 The ADA's Title III covers "public accommodations," and the statute lists 12 kinds in [42 U.S.C. § 12181(7)](https://www.law.cornell.edu/uscode/text/42/12181). They include a "clothing store, hardware store, shopping center, or other sales or rental establishment," a "restaurant, bar, or other establishment serving food or drink," and the "professional office of a health care provider." UsableNet's reports point to the same reasons the top sectors keep coming back:
 
@@ -70,6 +78,49 @@ The ADA's Title III covers "public accommodations," and the statute lists 12 kin
 - **Every step can be tested.** A store has search, product pages, a cart and checkout. A restaurant has a menu, ordering and reservations. Each step is a place where an unlabeled button or a keyboard trap can stop a purchase.
 - **A link to a physical place.** In some courts a plaintiff has to show a connection between the website and a physical location. "Find a store," "order for pickup" and "book a table" make that connection easy.
 - **Popular brands are easy to name.** UsableNet says plaintiffs find it easier to allege they meant to shop at, and return to, a well-known site.
+
+## Industry Risk and Common WCAG Failures
+
+The table below maps Title III public-accommodation categories to the flows a customer uses and the [WCAG 2.2](https://www.w3.org/TR/WCAG22/) Level AA failure patterns those flows produce. It is a testing map, not a ranking of lawsuit risk. No share or count is implied.
+
+| Title III category | User flows complaints describe | Common WCAG 2.2 AA failure patterns |
+| --- | --- | --- |
+| Ecommerce and retail ([§ 12181(7)(E)](https://www.law.cornell.edu/uscode/text/42/12181)) | Search, product pages, variant pickers, cart, checkout | Missing product alt text (1.1.1); unlabeled filters and quantity fields (3.3.2, 4.1.2); keyboard traps in cart drawers (2.1.1, 2.1.2); low-contrast prices (1.4.3) |
+| Food and hospitality ([§ 12181(7)(B)](https://www.law.cornell.edu/uscode/text/42/12181)) | Menus, online ordering, reservations | Menus as images or untagged PDFs (1.1.1); unlabeled order forms (3.3.2); reservation widgets that ignore the keyboard (2.1.1) |
+| Healthcare and dental ([§ 12181(7)(F)](https://www.law.cornell.edu/uscode/text/42/12181)) | Appointment booking, new-patient forms, portal login | Missing form labels (1.3.1, 3.3.2); inaccessible date pickers (2.1.1); login that fails accessible authentication checks (3.3.8) |
+| Financial services and fintech ([§ 12181(7)(F)](https://www.law.cornell.edu/uscode/text/42/12181)) | Account opening, transfers, card payments, statements | Unlabeled account fields (3.3.2); timeout with no warning (2.2.1); PDFs of statements with no tags (1.1.1, 1.3.1); contrast on balances and errors (1.4.3) |
+| Travel and lodging ([§ 12181(7)(A)](https://www.law.cornell.edu/uscode/text/42/12181)) | Room search, booking, accessible-room details | Date pickers and filters that need a mouse (2.1.1); booking forms without labels (3.3.2); room photos with no alt text (1.1.1) |
+| Professional services, including law offices ([§ 12181(7)(F)](https://www.law.cornell.edu/uscode/text/42/12181)) | Contact forms, intake, document upload, client login | Unlabeled intake fields (3.3.2); upload controls with no name (4.1.2); PDFs of brochures or retainers that a screen reader cannot read (1.1.1) |
+
+## Ecommerce ADA Website Lawsuits: What Stores Should Test First
+
+Ecommerce is the category UsableNet reports most often, and it is also the query people type as "ecommerce ada lawsuit." The harm is concrete: a shopper could not find a product, could not choose a size, or could not pay. Those steps sit on templates that repeat across the catalog, so one missing label pattern becomes a failure on every product page.
+
+UsableNet does not split ecommerce into apparel, electronics, grocery or marketplace stores in the industry tables used here. Treat "which ecommerce industries" as a question about your own store, not as a published ranking. A clothing shop and a hardware shop are both "sales or rental establishments" under § 12181(7)(E). What changes is the flow: fashion stores lean on variant pickers and size charts; grocery stores lean on search, substitutions and delivery slots; marketplaces add third-party seller widgets.
+
+Check these first on an online store:
+
+- Product images and zoom views have useful alt text ([1.1.1](/wcag/1-1-1-non-text-content)).
+- Size, color and quantity controls have names a screen reader can announce ([4.1.2](/wcag/4-1-2-name-role-value), [3.3.2](/wcag/3-3-2-labels-or-instructions)).
+- The cart drawer and checkout can be finished with a keyboard, and focus is not trapped ([2.1.1](/wcag/2-1-1-keyboard), [2.1.2](/wcag/2-1-2-no-keyboard-trap)).
+- Price, sale and error text meet contrast minimums ([1.4.3](/wcag/1-4-3-contrast-minimum)).
+- Checkout errors say what is wrong and how to fix it ([3.3.1](/wcag/3-3-1-error-identification)).
+
+Start with the [e-commerce accessibility checker](/industries/ecommerce) and the [WCAG 2.2 checklist for online stores](/resources/wcag-2-2-checklist-for-online-stores). If the homepage scan finds serious issues, a [$79 Domain Audit](/solutions/domain-audit) tests up to 500 pages once.
+
+## Financial Technology ADA Website Lawsuits and Account Flows
+
+UsableNet lists banking and financial as under 1% of the lawsuits it tracked. That is a small share, not a free pass. Title III names a "bank" and an "insurance office" among service establishments ([42 U.S.C. § 12181(7)(F)](https://www.law.cornell.edu/uscode/text/42/12181)). A financial technology company that lets the public open an account, move money, pay a bill or download a statement is offering a service on the web. Whether an online-only fintech is a public accommodation in a given court is a legal question. The technical work is the same either way: the flows have to work without a mouse and with a screen reader.
+
+The failures that matter on these sites are usually in the account journey, not on the marketing homepage:
+
+- Sign-up and KYC forms with placeholder text and no labels.
+- One-time codes and login steps that fail [accessible authentication](/wcag/3-3-8-accessible-authentication-minimum).
+- Session timeouts that log a person out with no warning and no way to extend the time ([2.2.1](/wcag/2-2-1-timing-adjustable)).
+- Transfer and payment screens whose buttons are icons with no accessible name.
+- Monthly statements published as untagged PDFs.
+
+There is no AccessBell industry checker dedicated to banks. Use the [free scan](/#scan) on the account-opening and payment URLs, then a Domain Audit if those templates repeat across the product.
 
 ## What to Check First in Each Industry
 
@@ -80,8 +131,10 @@ Automated scans catch only part of WCAG, so a keyboard and screen reader check b
 | E-commerce | Product images (alt text), variant pickers, cart, checkout form labels and errors | [E-commerce accessibility](/industries/ecommerce) and the [WCAG 2.2 checklist for online stores](/resources/wcag-2-2-checklist-for-online-stores) |
 | Food service | Menus posted as images or PDFs, online ordering, reservation widgets | [Restaurant accessibility checker](/industries/restaurants) |
 | Healthcare and dental | Appointment booking, new-patient forms, patient portal login | [Healthcare](/industries/healthcare) and [dental practices](/industries/dental-practices) |
+| Financial services | Account opening, transfers, payments, statement PDFs | Scan the live account and payment URLs; there is no separate industry checker |
 | Fitness and wellness | Class schedules, membership sign-up, booking | [Gyms and fitness](/industries/gyms) |
 | Travel and hospitality | Room search, booking, accessible-room details | [Hotel accessibility checker](/industries/hotels) |
+| Professional services | Contact, intake, document upload | [Law firm accessibility](/industries/law-firms) |
 
 ## Small Businesses and Big Brands Are Both Targets
 
@@ -97,17 +150,17 @@ Widgets did not change this. UsableNet counted 1,416 lawsuits in 2025 against co
 
 ## Demand Letters Do Not Show Up in These Numbers
 
-Many businesses hear from a plaintiff's lawyer by letter before, or instead of, a lawsuit. Those letters are not court filings, so no industry count includes them. If you got one, read [what an ADA demand letter means and how to respond](/blog/ada-demand-letter). If you were already served, start with [what to do after an ADA lawsuit](/blog/ada-lawsuit-what-to-do).
+Many businesses hear from a plaintiff's lawyer by letter before, or instead of, a lawsuit. Those letters are not court filings, so no industry count includes them. If you got one, read [what an ADA demand letter means and how to respond](/blog/ada-demand-letter). If you were already served, start with [what to do after an ADA lawsuit](/blog/ada-lawsuit-what-to-do). New York claims can also name state or city law; that path is covered in [New York ADA website lawsuits](/blog/new-york-ada-website-lawsuits).
 
 ## Check Your Site Before It Is Named in a Complaint
 
-If your business is in one of the sectors above, the useful question is not whether your industry gets sued. It is whether your product, menu or booking pages have the barriers that complaints list.
+If your business is in one of the sectors above, the useful question is not whether your industry gets sued. It is whether your product, menu, booking or account pages have the barriers that complaints list.
 
 AccessBell is a website accessibility monitoring tool, not just a checker. It rescans your site on a schedule, emails you when new issues appear, gives guided fix suggestions for each one, and keeps a dated history of what was found and fixed. It is not a guarantee of compliance or of any court result.
 
 - **Start with a free scan.** [Scan your website](/#scan) to see automated issues on any public page. No account needed.
-- **Keep it monitored.** [Start the 3-day Pro trial](/app/signup): then $29 per domain per month or $199 per year. A card is added at checkout, and there is no charge until the trial ends.
-- **Want one dated report instead?** Get a [$19 Page Report](/solutions/page-report) for one page or a [$79 Domain Audit](/solutions/domain-audit) for up to 500 pages. Neither renews.
+- **Want one dated report for the whole site?** Get a [$79 Domain Audit](/solutions/domain-audit) for up to 500 pages. It does not renew. A single page can also get a [$19 Page Report](/solutions/page-report).
+- **Keep it monitored.** [Start the 3-day Pro trial](/pricing): then $29 per domain per month or $199 per year. A card is added at checkout, and there is no charge until the trial ends.
 
 ## Not Legal Advice
 

@@ -10,6 +10,7 @@ contributors:
 history:
   - date: 2026-09-28
     note: 'First published. 2026 SSI, SSDI and ABLE figures checked against Social Security Administration and ABLE program sources; VA grant limits are for fiscal year 2026.'
+noindex: true
 related: ['famous-people-with-disabilities', 'ada-requirements-for-ramps', 'ada-requirements-for-bathrooms']
 faqs:
   - q: 'Are SSDI and SSI grants?'

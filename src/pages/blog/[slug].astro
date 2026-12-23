@@ -17,7 +17,7 @@ import { faqSchema } from '../../lib/schema';
 import { inlineMarkdown, stripMarkdown } from '../../lib/inline-markdown';
 import { getWcagGuides, WCAG_GUIDES_CATEGORY } from '../../lib/wcag-guides';
 import { coverFor } from '../../lib/covers';
-import { isWcagGuide, postPath } from '../../lib/posts';
+import { isNoindexPost, isWcagGuide, postPath } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -91,6 +91,7 @@ const schema = [
   schema={schema}
   image={cover?.og ?? undefined}
   imageAlt={cover?.og ? post.data.title : undefined}
+  noindex={isNoindexPost(post)}
 >
   <article>
     <header class="container article-head">
