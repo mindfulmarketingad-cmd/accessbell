@@ -88,7 +88,7 @@ export const COVER_TOPICS = {
   'european-accessibility-act-technical-compliance': { ui: 'globe', label: 'EAA', caption: 'Technical aspects of compliance' },
   'ada-website-accessibility': { a11y: 'universal-access', label: 'ADA', caption: 'Reduce lawsuit risk' },
   'best-ada-compliance-software-for-small-businesses': { ui: 'scale', label: 'Top 5', caption: 'ADA software for small business' },
-  'best-website-accessibility-testing-software': { ui: 'scan', label: 'Top 5', caption: 'Accessibility testing software' },
+  'best-website-accessibility-testing-software': { ui: 'scan', label: 'Top 6', caption: 'Accessibility testing software' },
   'digital-accessibility-platforms': { ui: 'bell', label: 'Top 3', caption: 'Monitoring and audit platforms' },
   '5-accessibe-alternatives': { ui: 'layers', label: 'Top 5', caption: 'accessiBe alternatives' },
   'userway-alternative': { ui: 'code', label: 'Widget', caption: 'UserWay alternative' },
