@@ -130,9 +130,13 @@ export const INDUSTRIES: Industry[] = [
       { q: 'Does this apply to private colleges too?', a: 'Yes. Section 504 applies to any institution receiving federal financial assistance, which includes essentially every accredited private college through federal student aid, regardless of the DOJ’s Title II rule, which only covers public institutions directly.' },
       { q: 'What is the compliance deadline?', a: 'Under the HHS Section 504 rule, institutions with 15 or more employees must comply by May 11, 2027, and smaller institutions by May 10, 2028. Public institutions also face DOJ Title II deadlines around April 2027-2028 depending on the entity.' },
       { q: 'Does this cover our learning management system content?', a: 'Yes. Course content, PDFs, videos and other materials delivered through your LMS are within scope, not just the public-facing website.' },
+      { q: 'When does Section 508 apply to a college or university?', a: 'Section 508 itself applies to federal agencies. Institutions that receive federal funding are typically covered by Section 504, and many still use Section 508 as a procurement or policy benchmark. For that WCAG 2.0 AA baseline, use the <a href="/tools/section-508-checker">Section 508 compliance checker</a>. Public institutions also follow the DOJ Title II rule, which uses WCAG 2.1 AA. This is not legal advice.' },
     ],
     related: ['ada-title-ii-website-compliance', 'ada-website-compliance-guide', 'wcag-2-2-checklist'],
     checkers: ['wcag-2-1-aa-checker', 'ada-compliance-checker'],
+    guides: [
+      { href: '/tools/section-508-checker', title: 'Section 508 Compliance Checker', note: 'Free WCAG 2.0 AA scan used as a 508 benchmark on many federally funded campuses.' },
+    ],
   },
   {
     slug: 'government',
@@ -162,7 +166,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     faqs: [
       { q: 'What deadline applies to my government entity?', a: 'Entities serving a population of 50,000 or more must comply by April 26, 2027. Smaller entities and special districts have until April 26, 2028. The underlying WCAG 2.1 AA obligation already applies.' },
-      { q: 'Is this different from Section 508?', a: 'Section 508 applies to federal agencies and federal contractors. The DOJ’s Title II rule specifically covers state and local government entities, both using WCAG 2.1 AA as the technical standard.' },
+      { q: 'Is this different from Section 508?', a: 'Section 508 applies to federal agencies and, through procurement, their contractors. The Revised 508 Standards incorporate WCAG 2.0 Level AA. Use the <a href="/tools/section-508-checker">Section 508 compliance checker</a> for that baseline. The DOJ’s Title II rule covers state and local government entities and uses WCAG 2.1 AA.' },
       { q: 'Does this cover our mobile apps too?', a: 'Yes. The Title II rule covers government mobile applications as well as websites.' },
     ],
     related: ['ada-title-ii-website-compliance', 'ada-website-compliance-guide', 'automated-vs-manual-accessibility-testing'],

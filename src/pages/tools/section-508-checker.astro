@@ -1,0 +1,289 @@
+---
+import { getEntry, getEntries } from 'astro:content';
+import { postPath } from '../../lib/posts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StickyAuditBar from '../../components/StickyAuditBar.astro';
+import Icon from '../../components/Icon.astro';
+import ScanForm from '../../components/ScanForm.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import MoreTools from '../../components/MoreTools.astro';
+import AuthorAvatar from '../../components/AuthorAvatar.astro';
+import PlatformLogo from '../../components/PlatformLogo.astro';
+import { PLATFORMS, platformCheckers } from '../../data/platforms';
+import { SITE } from '../../config/site';
+import { CHECKERS, checkerPath } from '../../data/checkers';
+import { coverageFor } from '../../lib/checker-coverage';
+import { authorPath, authorSchema } from '../../lib/authors';
+import { faqSchema, type FaqItem } from '../../lib/schema';
+import { formatDate } from '../../lib/format';
+import { ONE_TIME, PLAN } from '../../data/pricing';
+
+const c = CHECKERS.find((x) => x.slug === 'section-508-checker')!;
+const PATH = checkerPath(c);
+const REVIEWED = new Date('2026-12-23');
+const url = `${SITE.url}${PATH}`;
+const cov = coverageFor(c.version);
+const target = `WCAG ${c.version} Level ${c.level}`;
+const author = await getEntry('authors', 'anton-stewart');
+const related = await getEntries(c.related.map((id) => ({ collection: 'blog' as const, id })));
+const byPlatform = PLATFORMS.map((o) => ({ o, link: platformCheckers(o).find((x) => x.id === 'section-508-checker') })).filter((x): x is { o: typeof PLATFORMS[number]; link: NonNullable<typeof x.link> } => !!x.link);
+
+const faqs: FaqItem[] = [
+  {
+    q: 'What is a Section 508 compliance checker?',
+    a: 'A Section 508 compliance checker tests a web page against the technical rules in the Revised Section 508 Standards. For websites, those rules incorporate WCAG 2.0 Level A and AA. This free checker runs automated WCAG 2.0 AA rules on one public page and lists the failures it can detect in code. It does not certify that a site meets Section 508.',
+  },
+  {
+    q: 'Is a 508 accessibility checker the same as a WCAG checker?',
+    a: 'For web pages, the Revised 508 Standards incorporate WCAG 2.0 Level A and AA, so a 508 accessibility checker is a WCAG 2.0 AA scan. Section 508 also covers electronic documents, software, hardware and support documentation. Use the <a href="/tools/pdf-accessibility-checker">PDF accessibility checker</a> for files, and a person for keyboard, screen reader and document review.',
+  },
+  {
+    q: 'Does Section 508 apply to private companies?',
+    a: 'The statute applies to federal agencies when they develop, procure, maintain or use information and communication technology. Agencies buy ICT under the Federal Acquisition Regulation, so contractors and vendors are asked to show how their products meet the standards, often with an Accessibility Conformance Report. Many organizations that receive federal funding use Section 508 as a policy or procurement benchmark. Section 504 of the Rehabilitation Act is the provision that typically covers recipients of federal financial assistance. This page is not legal advice.',
+  },
+  {
+    q: 'Can 508 compliance software finish a VPAT or ACR?',
+    a: 'No. 508 compliance software can list code-level failures that help you write remarks. A VPAT is the blank template from the Information Technology Industry Council. The completed document is an Accessibility Conformance Report. Filling it in still needs manual testing, including keyboard and screen reader checks. See <a href="/blog/vpat-accessibility-conformance-report">how to prepare a VPAT accessibility conformance report</a>.',
+  },
+  {
+    q: 'Why does this checker use WCAG 2.0 for Section 508?',
+    a: 'Because the Revised 508 Standards incorporate WCAG 2.0 Level A and AA. Running the 2.0 rules matches what a Section 508 report is written against. Testing against WCAG 2.1 or 2.2 AA is a higher technical target, and it still covers the 2.0 success criteria that remain in those versions.',
+  },
+  {
+    q: 'What should I do after a free 508 scan?',
+    a: `Fix the failures the scan lists, then test key journeys by hand. A free scan covers one page. A <a href="${ONE_TIME.domainAudit.href}">Domain Audit</a> is $${ONE_TIME.domainAudit.price} once and tests up to ${PLAN.urlsPerDomain} pages, with a dated report. <a href="${PLAN.ctaHref}">Pro</a> is a 3-day free trial, then $${PLAN.price} per domain per month or $${PLAN.annualPrice} per year, and keeps a dated scan history in the <a href="/solutions/compliance-vault">Compliance Vault</a>.`,
+  },
+];
+
+const schema = [
+  {
+    '@type': 'WebApplication',
+    '@id': `${url}#app`,
+    name: c.name,
+    url,
+    description: c.description,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@id': `${SITE.url}/#organization` },
+  },
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: 'What a Section 508 Compliance Checker Tests',
+    description: c.description,
+    dateModified: REVIEWED.toISOString(),
+    author: author ? { '@id': `${SITE.url}${authorPath(author)}#author` } : { '@id': `${SITE.url}/#organization` },
+    publisher: { '@id': `${SITE.url}/#organization` },
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    citation: c.sources.map((s) => s.href),
+  },
+  ...(author ? [authorSchema(author)] : []),
+  faqSchema(faqs),
+];
+---
+<BaseLayout
+  title={`${c.seoTitle} | AccessBell`}
+  description={c.description}
+  breadcrumbs={[{ label: 'Tools', href: '/tools' }, { label: c.name, href: PATH }]}
+  schema={schema}
+>
+  <section class="checker-hero" id="scan" aria-labelledby="checker-title">
+    <div class="container">
+      <span class="eyebrow">Free Tool</span>
+      <h1 id="checker-title">Section 508 Compliance Checker</h1>
+      <p class="lead">Use this free Section 508 compliance checker to test any public web page against WCAG 2.0 Level AA, the baseline in the Revised Section 508 Standards. Federal agencies, contractors and vendors can see automated failures on one page, then decide what still needs a keyboard, screen reader or document review. No account needed.</p>
+      <ScanForm id="checker" standard={c.standardId} buttonLabel="Check Section 508" />
+      <p class="checker-meta">
+        <Icon name="check" /> Runs {cov.ruleCount} automated rules for {target}
+        <span aria-hidden="true">&middot;</span> Covers {cov.automated} of {cov.total} success criteria automatically
+      </p>
+    </div>
+  </section>
+
+  <section class="results" id="scan-results" aria-live="polite" aria-busy="false" hidden>
+    <div class="container" data-results></div>
+  </section>
+
+  <article class="container checker-body">
+    <div class="checker-byline">
+      {author && <a class="byline-person" href={authorPath(author)}><AuthorAvatar name={author.data.name} /><span><strong>{author.data.name}</strong><small>Author</small></span></a>}
+      <span>Reviewed <time datetime={REVIEWED.toISOString()}>{formatDate(REVIEWED)}</time> against the official sources below</span>
+    </div>
+
+    <section aria-labelledby="what-is">
+      <h2 id="what-is">What a Section 508 Compliance Checker Tests</h2>
+      <p>Section 508 of the Rehabilitation Act (<a href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title29-section794d&amp;num=0&amp;edition=prelim" rel="noopener noreferrer">29 U.S.C. § 794d</a>) requires federal agencies to make the information and communication technology they develop, procure, maintain or use accessible to employees and members of the public with disabilities. The U.S. Access Board published the Revised 508 Standards on January 18, 2017. They took effect on January 18, 2018 (<a href="https://www.section508.gov/manage/laws-and-policies/" rel="noopener noreferrer">Section508.gov</a>).</p>
+      <p>Those standards incorporate WCAG 2.0 Level A and AA by reference and apply that baseline to web pages and to non-web electronic content, including PDFs and office documents. A Section 508 compliance checker on this page runs the WCAG 2.0 AA automated rules, because that is the web baseline a 508 review is written against. The <a href="/wcag">WCAG success criteria library</a> explains each criterion in plain language.</p>
+      <div class="table-scroll" role="region" aria-label="Section 508 at a glance" tabindex="0">
+        <table class="facts-table">
+          <caption>Section 508 at a glance</caption>
+          <tbody>
+            {c.facts.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="requires">
+      <h2 id="requires">What Section 508 Requires</h2>
+      <p>For electronic content, Section508.gov states that the Revised 508 Standards incorporate WCAG 2.0 Level AA and apply those success criteria and conformance requirements to web and non-web electronic content. A page that fails even one of the 38 applicable WCAG 2.0 Level A and AA success criteria does not conform. A sequence of pages, such as finding, selecting and paying for a ticket, does not conform if any step fails (<a href="https://www.section508.gov/develop/applicability-conformance/" rel="noopener noreferrer">Section508.gov applicability and conformance</a>).</p>
+      <p>Documents such as PDFs must meet the WCAG 2.0 Level A and AA criteria that apply to documents, with four exceptions that only make sense for websites: 2.4.1 Bypass Blocks, 2.4.5 Multiple Ways, 3.2.3 Consistent Navigation and 3.2.4 Consistent Identification. Check files with the <a href="/tools/pdf-accessibility-checker">PDF accessibility checker</a>.</p>
+      <ul class="check-list">
+        <li><Icon name="check" /><span>Web pages and web applications: WCAG 2.0 Level A and AA.</span></li>
+        <li><Icon name="check" /><span>Electronic documents: the same WCAG 2.0 criteria that apply to documents, including tags, reading order and alternative text.</span></li>
+        <li><Icon name="check" /><span>Software and native apps: WCAG 2.0 as applied to software, plus the software requirements in the Revised 508 Standards.</span></li>
+        <li><Icon name="check" /><span>Functional performance: ways to use ICT without vision, with limited vision, without hearing, and with limited manipulation, among other modes in Chapter 3.</span></li>
+      </ul>
+      <p>This page explains the published standards. It is not legal advice. Agency counsel, a contracting officer or a qualified attorney is the right source for how Section 508, Section 504 or a contract applies to a specific organization. See our <a href="/disclaimer">disclaimer</a>.</p>
+    </section>
+
+    <section aria-labelledby="who">
+      <h2 id="who">Who Needs a 508 Accessibility Checker?</h2>
+      <ul class="check-list">
+        <li><Icon name="check" /><span>US federal departments and agencies, for public websites, intranets, documents and software. See the <a href="/industries/government">government accessibility checker</a> for state and local Title II work, which uses WCAG 2.1 AA.</span></li>
+        <li><Icon name="check" /><span>Federal contractors and software vendors, who are asked to show conformance when an agency buys ICT, often with an Accessibility Conformance Report based on the VPAT 508 edition.</span></li>
+        <li><Icon name="check" /><span>Colleges and universities that receive federal funding and use Section 508 as a procurement or policy benchmark, alongside Section 504. See the <a href="/industries/higher-education">higher education accessibility checker</a>.</span></li>
+        <li><Icon name="check" /><span>State agencies and other public bodies that adopt Section 508 in their own accessibility policies.</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="focus">
+      <h2 id="focus">What Makes Section 508 Different From a Plain WCAG Scan</h2>
+      <p>The web requirements are WCAG 2.0 AA, but a 508 review also covers documents, software and how results are reported.</p>
+      <ul class="focus-grid">
+        {c.focus.items.map((i) => <li><h3>{i.title}</h3><p>{i.text}</p></li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="coverage">
+      <h2 id="coverage">What This 508 Accessibility Checker Tests Automatically</h2>
+      <p>
+        {target} has {cov.total} success criteria. This Section 508 compliance checker runs {cov.ruleCount} automated rules, which test {cov.automated} of them.
+        The rest need a person to judge, and they are listed here so nothing is missed. Open a principle to see every criterion, or look one up in the <a href="/wcag">WCAG library</a>.
+      </p>
+      <div class="cov-stats">
+        <div><strong>{cov.ruleCount}</strong><span>automated rules</span></div>
+        <div><strong>{cov.automated}</strong><span>criteria tested automatically</span></div>
+        <div><strong>{cov.total - cov.automated}</strong><span>criteria that need manual review</span></div>
+      </div>
+      {cov.groups.map((g, i) => (
+        <details class="cov-group" open={i === 0}>
+          <summary>{g.principle} <span>{g.criteria.filter((x) => x.rules > 0).length} of {g.criteria.length} automated</span></summary>
+          <div class="table-scroll" role="region" aria-label={`${g.principle} criteria`} tabindex="0">
+            <table class="cov-list">
+              <caption class="visually-hidden">{g.principle} success criteria in {target}</caption>
+              <thead><tr><th scope="col">Success criterion</th><th scope="col">Level</th><th scope="col">How it is tested</th></tr></thead>
+              <tbody>
+                {g.criteria.map((x) => (
+                  <tr>
+                    <th scope="row"><span class="sc-no">{x.sc}</span> {x.name}</th>
+                    <td>{x.level}</td>
+                    <td>{x.rules > 0 ? <span class="cov-auto"><Icon name="check" /> Automated ({x.rules} {x.rules === 1 ? 'rule' : 'rules'})</span> : <span class="cov-manual"><Icon name="eye" /> Manual review</span>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      ))}
+    </section>
+
+    <section aria-labelledby="manual">
+      <h2 id="manual">What Automated 508 Checking Catches, and What Needs Manual Review</h2>
+      <p>Automated rules find code-level failures such as missing alternative text, unlabeled form fields, empty buttons, missing page language and some contrast problems. They cannot decide whether a page actually works for a person. Add these checks after the scan.</p>
+      <ol class="manual-list">
+        <li><strong>Keyboard.</strong> Complete the main task, such as sign-in, search or a form, using only a keyboard. Confirm that menus, dialogs and widgets can be reached, used and closed without a mouse.</li>
+        <li><strong>Screen reader.</strong> Listen to the same task with a screen reader such as NVDA or VoiceOver. Check names, roles, headings, form labels and error messages.</li>
+        <li><strong>PDFs and documents.</strong> Check linked PDFs and office files for tags, a title, a language, reading order, headings and alternative text. Start with the <a href="/tools/pdf-accessibility-checker">PDF accessibility checker</a>.</li>
+        <li><strong>VPAT and ACR prep.</strong> Record results per criterion so they can go into an Accessibility Conformance Report. A scan is evidence, not a completed VPAT. Read <a href="/blog/vpat-accessibility-conformance-report">how to prepare a VPAT accessibility conformance report</a>.</li>
+        <li>Confirm video has captions and, where needed, audio description.</li>
+        <li>Test with zoom and with high contrast, in line with the functional performance criteria.</li>
+      </ol>
+      <p>For a step-by-step routine, see <a href="/resources/help-center/fixing-issues/plan-manual-testing">Plan manual testing</a> in our Help Center, and <a href="/blog/automated-vs-manual-accessibility-testing">automated vs manual accessibility testing</a>.</p>
+    </section>
+
+    <section aria-labelledby="software">
+      <h2 id="software">508 Compliance Software After the Free Scan</h2>
+      <p>A free 508 accessibility checker tests one public page. Agencies, contractors and campus teams usually need a dated baseline across the site, then a record that the site is still being checked as it changes.</p>
+      <ul class="check-list">
+        <li><Icon name="check" /><span><strong>Free scan.</strong> One page, no account. Results stay on this page.</span></li>
+        <li><Icon name="check" /><span><strong><a href={ONE_TIME.domainAudit.href}>Domain Audit</a>, ${ONE_TIME.domainAudit.price} one time.</strong> Up to {PLAN.urlsPerDomain} pages, every issue with its fix, a PDF evidence pack and a dated good-faith summary. Useful as a starting list before manual testing and ACR writing. It does not complete a VPAT.</span></li>
+        <li><Icon name="check" /><span><strong><a href={PLAN.ctaHref}>Pro monitoring</a>, 3-day free trial.</strong> Then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year. Daily rescans of up to {PLAN.urlsPerDomain} URLs, with scan history kept in the <a href="/solutions/compliance-vault">Compliance Vault</a>.</span></li>
+      </ul>
+      <p>See <a href="/pricing">pricing</a> for the current plans. No tool or software package certifies Section 508 conformance.</p>
+    </section>
+
+    <section aria-labelledby="use">
+      <h2 id="use">How to Use Your Section 508 Compliance Checker Results</h2>
+      <ol class="steps-list">
+        <li><strong>Fix critical and serious issues first</strong>, especially on forms, navigation and documents linked from key pages. Each issue shows the failing code and how to fix it.</li>
+        <li><strong>Filter by criterion</strong> to hand one type of issue to the right person, for example contrast to design and labels to development.</li>
+        <li><strong>Rescan after each fix</strong> to confirm it, then run the keyboard, screen reader and document checks above.</li>
+        <li><strong>Keep a dated record.</strong> A free scan checks one page. A <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> covers the site once. <a href="/pricing">AccessBell Pro</a> monitors up to {PLAN.urlsPerDomain} URLs per domain against {target} every day.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="related-guides">
+      <h2 id="related-guides">Related Guides</h2>
+      <ul class="related-guides">
+        {related.map((p) => (
+          <li><a href={postPath(p)}>{p.data.title}</a><span>{p.data.description}</span></li>
+        ))}
+        <li><a href="/tools/pdf-accessibility-checker">PDF Accessibility Checker</a><span>Check tags, title, language, alt text and form labels in a PDF, in your browser.</span></li>
+        <li><a href="/industries/government">Government Accessibility Checker</a><span>State and local government sites under the DOJ Title II rule, which uses WCAG 2.1 AA.</span></li>
+        <li><a href="/industries/higher-education">Higher Education Accessibility Checker</a><span>College and university sites under Section 504 and, for public institutions, Title II.</span></li>
+        <li><a href="/wcag">WCAG Success Criteria Library</a><span>Look up any of the {cov.total} criteria in {target} in plain language, with how to test it by hand.</span></li>
+        <li><a href="/tools/statement-generator">Free Accessibility Statement Generator</a><span>Publish a statement that names {target} as your target and tells people how to report barriers.</span></li>
+        <li><a href="/solutions/compliance-vault">Compliance Vault</a><span>Dated scan history, a fix log and an exportable evidence package. This documents work. It is not a legal compliance guarantee.</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title">Section 508 Compliance Checker Questions</h2>
+      <Faq items={faqs} />
+    </section>
+
+    <section aria-labelledby="sources" class="checker-sources">
+      <h2 id="sources">Sources</h2>
+      <ul>
+        {c.sources.map((s) => <li><a href={s.href} rel="noopener noreferrer" target="_blank">{s.label}<span class="visually-hidden"> (opens in a new tab)</span></a></li>)}
+        <li><a href="https://www.section508.gov/develop/applicability-conformance/" rel="noopener noreferrer" target="_blank">Section508.gov: Applicability and conformance requirements<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.section508.gov/manage/laws-and-policies/" rel="noopener noreferrer" target="_blank">Section508.gov: IT accessibility laws and policies<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.w3.org/TR/WCAG20/" rel="noopener noreferrer" target="_blank">W3C: Web Content Accessibility Guidelines (WCAG) 2.0<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title29-section794d&amp;num=0&amp;edition=prelim" rel="noopener noreferrer" target="_blank">29 U.S.C. § 794d, Electronic and information technology<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+      <p class="muted">This page explains technical standards and is not legal advice. See our <a href="/disclaimer">disclaimer</a>.</p>
+    </section>
+  </article>
+
+  {byPlatform.length > 0 && (
+    <section class="section" aria-labelledby="std-by-platform">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="std-by-platform">Section 508 Checkers by Platform</h2>
+          <p>The same scan with the issues and fixes specific to your platform. Or browse the <a href="/platforms">platform hub</a>.</p>
+        </div>
+        <ul class="platform-links">
+          {byPlatform.map(({ o, link }) => (
+            <li>
+              <a href={link.href}>
+                <PlatformLogo slug={o.slug} name={o.name} size="sm" />
+                <span>{link.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <MoreTools current={PATH} />
+
+  <CtaBand title="Scan One Page, Then Audit the Whole Site" text={`The free Section 508 compliance checker tests one public page against WCAG 2.0 AA. A Domain Audit is $${ONE_TIME.domainAudit.price} once: up to ${PLAN.urlsPerDomain} pages, every issue with its fix, and a dated report. Pro keeps that work going after a 3-day free trial, then $${PLAN.price} per domain per month or $${PLAN.annualPrice} per year.`} />
+  <StickyAuditBar />
+</BaseLayout>
+<script>
+  import '../../scripts/free-scan.js';
+</script>
