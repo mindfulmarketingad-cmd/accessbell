@@ -3,12 +3,14 @@ title: 'The ADA Lawsuit Process: What Happens From Complaint to Settlement'
 seoTitle: 'ADA Lawsuit Process: 8 Stages and a Realistic Timeline'
 description: 'Every stage of the ADA lawsuit process, from the 21-day deadline to respond through mediation, discovery and settlement, plus what to do first if you are sued.'
 pubDate: 2026-09-28
-updatedDate: 2026-11-26
+updatedDate: 2026-12-23
 category: 'Compliance'
 contributors:
   - author: joseph-edwards
     role: Author
 history:
+  - date: 2026-12-23
+    note: 'Linked the first-week checklist to the ADA compliance lawsuit guide for readers who were just served.'
   - date: 2026-11-26
     note: 'Linked the physical-barrier sentence to the ADA ramp slope calculator.'
   - date: 2026-11-19
@@ -33,7 +35,7 @@ faqs:
 
 The **ADA lawsuit process** is the path a disability access case takes in federal court: the business is served with a complaint, has **21 days** to respond, often goes through mediation or settlement talks, and in most cases signs a settlement within **6 to 18 months**. Very few cases reach trial. For real case timelines, read [how long an ADA lawsuit takes](/blog/how-long-does-an-ada-lawsuit-take).
 
-This guide walks through each stage of an [ADA Title III](/blog/ada-title-iii-law-for-businesses) lawsuit, how long each one takes and what happens next. It also covers what to do in the first days after you are served; for a full checklist, see [what to do after an ADA lawsuit](/blog/ada-lawsuit-what-to-do). Most examples involve website accessibility cases, but the same federal court process applies to cases about physical barriers, including a ramp that is too steep. The [ADA ramp slope calculator](/tools/ada-ramp-slope-calculator) checks a rise against the 2010 Standards for slope, landings and handrails.
+This guide walks through each stage of an [ADA Title III](/blog/ada-title-iii-law-for-businesses) lawsuit, how long each one takes and what happens next. It also covers what to do in the first days after you are served. If you are facing an ADA compliance lawsuit over a website, start with [what to do after an ADA lawsuit](/blog/ada-lawsuit-what-to-do): the 21-day deadline, counsel, and a dated scan for your lawyer. Most examples involve website accessibility cases, but the same federal court process applies to cases about physical barriers, including a ramp that is too steep. The [ADA ramp slope calculator](/tools/ada-ramp-slope-calculator) checks a rise against the 2010 Standards for slope, landings and handrails.
 
 *This article is general information, not legal advice. Court rules and deadlines vary. If you have been served with a lawsuit or [demand letter](/blog/ada-demand-letter), speak with a lawyer experienced in ADA defense right away.*
 
@@ -146,6 +148,8 @@ Trials are **rare** in ADA Title III cases, and almost no website accessibility 
 After a final judgment, either side can appeal. Under Federal Rule of Appellate Procedure 4(a), the notice of appeal is generally due **30 days** after the judgment is entered. Certain post-judgment motions, such as a motion for a new trial, reset that clock to 30 days after the court rules on the motion. Appeals can add a year or more.
 
 ## What to Do if You Are Sued
+
+If the case is an ADA compliance lawsuit over your website, use the full first-week checklist in [what to do after an ADA lawsuit](/blog/ada-lawsuit-what-to-do). The short list:
 
 1. **Do not ignore the complaint.** Calendar the response deadline immediately.
 2. **Hire experienced counsel.** ADA defense is a specialty, and an experienced lawyer knows local judges, programs and typical terms.

@@ -3,12 +3,14 @@ title: 'How To Look Up ADA Lawsuits Against a Business or a Plaintiff'
 seoTitle: 'How To Look Up ADA Lawsuits: PACER and CourtListener'
 description: 'How to look up ADA lawsuits against a business or a serial plaintiff in federal court records: PACER, the free RECAP archive, the 446 code and what to record.'
 pubDate: 2026-11-23
-updatedDate: 2026-11-23
+updatedDate: 2026-12-23
 category: 'Compliance'
 contributors:
   - author: joseph-edwards
     role: Author
 history:
+  - date: 2026-12-23
+    note: 'Linked the opening and the first-week search reason to the ADA compliance lawsuit guide.'
   - date: 2026-11-23
     note: 'First published. PACER fees checked against the PACER pricing page. Nature of suit codes checked against the U.S. Courts Civil Nature of Suit Code Descriptions (JS 44). RECAP Archive details checked against Free Law Project. Repeat-defendant figures checked against the UsableNet 2025 Year-End report.'
 related: ['ada-lawsuit-what-to-do', 'ada-website-lawsuits-by-industry', 'ada-demand-letter']
@@ -25,7 +27,7 @@ faqs:
     a: 'No. PACER covers federal courts only. Cases filed in state court, such as California Unruh Act claims filed in state court, are in that state''s own court records system, and access rules differ by state and county.'
 ---
 
-You can **look up ADA lawsuits** against any business, or by any plaintiff, in public federal court records. If you were just served, this is Step 6 of our [first-week guide to what to do after an ADA lawsuit](/blog/ada-lawsuit-what-to-do): find the plaintiff's other cases and hand them to your lawyer. This page shows where to search, what it costs, which filter finds ADA cases, and what to write down.
+You can **look up ADA lawsuits** against any business, or by any plaintiff, in public federal court records. If you were just served with an ADA compliance lawsuit, this is Step 6 of our [first-week guide to what to do after an ADA lawsuit](/blog/ada-lawsuit-what-to-do): find the plaintiff's other cases and hand them to your lawyer. This page shows where to search, what it costs, which filter finds ADA cases, and what to write down.
 
 *This is general information, not legal advice. Share what you find with a lawyer who defends ADA cases.*
 

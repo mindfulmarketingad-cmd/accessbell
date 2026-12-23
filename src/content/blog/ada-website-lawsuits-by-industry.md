@@ -10,7 +10,7 @@ contributors:
     role: Author
 history:
   - date: 2026-12-23
-    note: 'Retitled for ADA website lawsuits by industry, with ecommerce and financial-technology queries in the title and new sections. Added a Title III category table of user flows and WCAG 2.2 AA failure patterns, with no new lawsuit counts. Added 3 FAQs. Linked the New York ADA website lawsuits guide and the ecommerce, restaurant, healthcare, dental, hotel and law-firm industry pages. UsableNet 2025 and 2026 figures already on the page were left as published.'
+    note: 'Retitled for ADA website lawsuits by industry, with ecommerce and financial-technology queries in the title and new sections. Added a Title III category table of user flows and WCAG 2.2 AA failure patterns, with no new lawsuit counts. Added 3 FAQs. Linked the New York ADA website lawsuits guide and the ecommerce, restaurant, healthcare, dental, hotel and law-firm industry pages. UsableNet 2025 and 2026 figures already on the page were left as published. Later the same day, linked the served-with-a-complaint sentence to the ADA compliance lawsuit first-week guide.'
   - date: 2026-11-20
     note: 'First published. Industry, company-size, repeat-defendant and widget figures checked against the UsableNet 2025 Year-End and 2026 Midyear Digital Accessibility Lawsuit Reports (PDFs). Public-accommodation categories checked against 42 U.S.C. § 12181(7) on the Cornell Legal Information Institute.'
 related: ['new-york-ada-website-lawsuits', 'ada-lawsuits-2026', 'ada-lawsuit-what-to-do', 'ada-demand-letter']
@@ -150,7 +150,7 @@ Widgets did not change this. UsableNet counted 1,416 lawsuits in 2025 against co
 
 ## Demand Letters Do Not Show Up in These Numbers
 
-Many businesses hear from a plaintiff's lawyer by letter before, or instead of, a lawsuit. Those letters are not court filings, so no industry count includes them. If you got one, read [what an ADA demand letter means and how to respond](/blog/ada-demand-letter). If you were already served, start with [what to do after an ADA lawsuit](/blog/ada-lawsuit-what-to-do). New York claims can also name state or city law; that path is covered in [New York ADA website lawsuits](/blog/new-york-ada-website-lawsuits).
+Many businesses hear from a plaintiff's lawyer by letter before, or instead of, a lawsuit. Those letters are not court filings, so no industry count includes them. If you got one, read [what an ADA demand letter means and how to respond](/blog/ada-demand-letter). If you were already served with an ADA compliance lawsuit, start with [what to do after an ADA lawsuit](/blog/ada-lawsuit-what-to-do). New York claims can also name state or city law; that path is covered in [New York ADA website lawsuits](/blog/new-york-ada-website-lawsuits).
 
 ## Check Your Site Before It Is Named in a Complaint
 

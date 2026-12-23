@@ -3,11 +3,14 @@ title: 'Received an ADA Demand Letter? Here Is What to Do First'
 seoTitle: 'ADA Demand Letter: What to Do First'
 description: 'Got an ADA website demand letter? Here is exactly what to do in the first week, what it typically costs to resolve, and how to avoid the next one.'
 pubDate: 2026-09-28
+updatedDate: 2026-12-23
 category: 'Compliance'
 contributors:
   - author: joseph-edwards
     role: Author
 history:
+  - date: 2026-12-23
+    note: 'Linked the ignore-the-letter section to the ADA compliance lawsuit guide for readers who have already been served.'
   - date: 2026-09-28
     note: 'First published. Lawsuit filing counts checked against Seyfarth Shaw''s ADA Title III tracker; settlement figures checked against multiple independent sources and given as ranges.'
 related: ['ada-lawsuit-process', 'ada-title-iii-law-for-businesses']
@@ -59,7 +62,7 @@ This is the financial case for fixing real issues now: the cost of a scan, devel
 
 ## What Happens if You Ignore It
 
-Sources consistently describe the same pattern: the sender escalates to a filed lawsuit if a demand letter goes unanswered. Once a complaint is filed, you are on a legal clock (commonly 21 days to answer), the costs above increase, and you lose the leniency that comes from moving early. If you have already been served with a lawsuit rather than a demand letter, follow our step-by-step guide on [what to do after an ADA lawsuit](/blog/ada-lawsuit-what-to-do), see our [ADA lawsuit process guide](/blog/ada-lawsuit-process) for the deadlines involved, and [one small store's story of being sued for violating ADA website compliance](/blog/what-happens-after-being-sued-for-ada-website-compliance) for what it cost them.
+Sources consistently describe the same pattern: the sender escalates to a filed lawsuit if a demand letter goes unanswered. Once a complaint is filed, you are on a legal clock (commonly 21 days to answer), the costs above increase, and you lose the leniency that comes from moving early. If you have already been served with an ADA compliance lawsuit rather than a demand letter, follow our step-by-step guide on [what to do after an ADA lawsuit](/blog/ada-lawsuit-what-to-do), see our [ADA lawsuit process guide](/blog/ada-lawsuit-process) for the deadlines involved, and [one small store's story of being sued for violating ADA website compliance](/blog/what-happens-after-being-sued-for-ada-website-compliance) for what it cost them.
 
 ## After the Letter: Staying Out of the Next One
 
