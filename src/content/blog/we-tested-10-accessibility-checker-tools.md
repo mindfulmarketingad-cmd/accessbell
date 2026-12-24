@@ -251,4 +251,4 @@ To run this kind of test on every page of your own site at once, a [Domain Audit
 
 For a broader buyer's view of paid checkers and overlays, see our comparison of the [best website accessibility checkers](/blog/website-accessibility-checkers), or start now with a [free scan of your own site](/#scan).
 
-Comparing paid platforms as well? See the [5 best website accessibility testing software tools](/blog/best-website-accessibility-testing-software) by features, pricing and free resources.
+Comparing paid platforms as well? See the [6 best website accessibility testing software tools](/blog/best-website-accessibility-testing-software) by features, pricing and free resources.
