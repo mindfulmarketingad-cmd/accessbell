@@ -1,0 +1,334 @@
+---
+import { getEntry, getEntries } from 'astro:content';
+import { postPath } from '../../lib/posts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StickyAuditBar from '../../components/StickyAuditBar.astro';
+import Icon from '../../components/Icon.astro';
+import ScanForm from '../../components/ScanForm.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import MoreTools from '../../components/MoreTools.astro';
+import AuthorAvatar from '../../components/AuthorAvatar.astro';
+import PlatformLogo from '../../components/PlatformLogo.astro';
+import { PLATFORMS, platformCheckers } from '../../data/platforms';
+import { SITE } from '../../config/site';
+import { CHECKERS, checkerPath } from '../../data/checkers';
+import { coverageFor } from '../../lib/checker-coverage';
+import { criterionPath } from '../../lib/wcag-pages';
+import { authorPath, authorSchema } from '../../lib/authors';
+import { faqSchema, type FaqItem } from '../../lib/schema';
+import { formatDate } from '../../lib/format';
+import { ONE_TIME, PLAN } from '../../data/pricing';
+
+const c = CHECKERS.find((x) => x.slug === 'wcag-2-1-aa-checker')!;
+const PATH = checkerPath(c);
+const REVIEWED = new Date('2026-12-24');
+const url = `${SITE.url}${PATH}`;
+const cov = coverageFor(c.version);
+const cov22 = coverageFor('2.2');
+const target = `WCAG ${c.version} Level ${c.level}`;
+const author = await getEntry('authors', 'anton-stewart');
+const related = await getEntries(c.related.map((id) => ({ collection: 'blog' as const, id })));
+const byPlatform = PLATFORMS.map((o) => ({ o, link: platformCheckers(o).find((x) => x.id === 'wcag-2-1-checker') })).filter((x): x is { o: typeof PLATFORMS[number]; link: NonNullable<typeof x.link> } => !!x.link);
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Is WCAG 2.1 AA required for ADA compliance?',
+    a: 'For state and local governments, yes. The Department of Justice Title II rule names WCAG 2.1 Level AA as the technical standard for web content and mobile apps (<a href="https://www.ada.gov/resources/2024-03-08-web-rule/" rel="noopener noreferrer">ADA.gov fact sheet</a>). For businesses open to the public under Title III, no regulation names a technical standard. The DOJ’s March 2022 <a href="https://www.ada.gov/resources/web-guidance/" rel="noopener noreferrer">web guidance</a> says the ADA applies to goods and services offered online and points to WCAG as helpful guidance. Many Title III cases and settlements still use WCAG 2.1 AA as the measure. This page is not legal advice.',
+  },
+  {
+    q: 'What does an online WCAG 2.1 AA checker catch vs. miss?',
+    a: `This WCAG 2.1 AA checker runs ${cov.ruleCount} automated rules and can test ${cov.automated} of the ${cov.total} Level A and AA success criteria in code. It catches failures such as missing alternative text, unlabeled fields, empty buttons and some text-contrast problems, and it shows the failing HTML. It cannot decide whether alt text is meaningful, whether a keyboard path works end to end, whether focus is visible, whether content reflows at 400 percent zoom, or whether a status message is announced. Those criteria are listed on this page for manual review. ADA.gov says automated checkers can be helpful tools but need to be used carefully, and a clean report does not mean a page is accessible.`,
+  },
+  {
+    q: 'How is WCAG 2.1 AA different from WCAG 2.2 AA?',
+    a: 'WCAG 2.2 is the current W3C Recommendation. It keeps the WCAG 2.1 Level A and AA criteria except 4.1.1 Parsing, which was retired, and it adds six Level A and AA criteria, including Target Size (Minimum) and Focus Not Obscured (Minimum). Content that meets WCAG 2.2 AA also meets 2.1 AA. If a law, contract or report names WCAG 2.1 AA, test and report against 2.1 AA. If you can choose, the <a href="/tools/wcag-2-2-aa-checker">WCAG 2.2 AA checker</a> covers both.',
+  },
+  {
+    q: 'How do I scan my entire website instead of one page?',
+    a: `A free scan on this page tests one public URL. A <a href="${ONE_TIME.domainAudit.href}">Domain Audit</a> is $${ONE_TIME.domainAudit.price} once and tests up to ${PLAN.urlsPerDomain} pages, with the failing code, a fix for each issue and a dated report. <a href="${PLAN.ctaHref}">Pro</a> is a 3-day free trial, then $${PLAN.price} per domain per month or $${PLAN.annualPrice} per year, and rescans the site so later edits do not quietly reintroduce the same failures.`,
+  },
+  {
+    q: 'Is a WCAG 2.1 tester the same as an ADA compliance checker?',
+    a: 'For a web page, an ADA compliance check is in practice a WCAG 2.1 AA scan, because that is the Title II standard and the benchmark most often used in Title III work. The <a href="/tools/ada-compliance-checker">ADA compliance checker</a> runs the same WCAG 2.1 AA rules with ADA-focused guidance. This WCAG 2.1 AA checker is the page to use when a contract, policy or report names WCAG 2.1 AA itself.',
+  },
+  {
+    q: 'Can a WCAG 2.1 compliance checker certify that a site conforms?',
+    a: 'No. Automated rules find code-level failures. Conformance to WCAG 2.1 AA also needs a person to judge the criteria tools cannot decide, including keyboard use, meaningful alternative text, captions and several of the 2.1 additions such as Reflow and Non-text Contrast. Use the scan as a starting list, then test key journeys by hand. See <a href="/methodology">how AccessBell tests</a>.',
+  },
+];
+
+const schema = [
+  {
+    '@type': 'WebApplication',
+    '@id': `${url}#app`,
+    name: c.name,
+    url,
+    description: c.description,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@id': `${SITE.url}/#organization` },
+  },
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: 'What a WCAG 2.1 AA Checker Tests',
+    description: c.description,
+    dateModified: REVIEWED.toISOString(),
+    author: author ? { '@id': `${SITE.url}${authorPath(author)}#author` } : { '@id': `${SITE.url}/#organization` },
+    publisher: { '@id': `${SITE.url}/#organization` },
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    citation: c.sources.map((s) => s.href),
+  },
+  ...(author ? [authorSchema(author)] : []),
+  faqSchema(faqs),
+];
+---
+<BaseLayout
+  title={`${c.seoTitle} | AccessBell`}
+  description={c.description}
+  breadcrumbs={[{ label: 'Tools', href: '/tools' }, { label: c.name, href: PATH }]}
+  schema={schema}
+>
+  <section class="checker-hero" id="scan" aria-labelledby="checker-title">
+    <div class="container">
+      <span class="eyebrow">Free Tool</span>
+      <h1 id="checker-title">WCAG 2.1 AA Checker</h1>
+      <p class="lead">Use this free WCAG 2.1 AA checker to run a WCAG 2.1 AA test online on any public web page. The scan lists the failing HTML and the WCAG criteria it can detect, so you can see automated issues before a keyboard or screen reader review. WCAG 2.1 Level AA is the technical standard in the ADA Title II web rule and the benchmark most often used for Title III websites. No account needed.</p>
+      <ScanForm id="checker" standard={c.standardId} buttonLabel="Check WCAG 2.1 AA" />
+      <p class="checker-meta">
+        <Icon name="check" /> Runs {cov.ruleCount} automated rules for {target}
+        <span aria-hidden="true">&middot;</span> Covers {cov.automated} of {cov.total} success criteria automatically
+      </p>
+    </div>
+  </section>
+
+  <section class="results" id="scan-results" aria-live="polite" aria-busy="false" hidden>
+    <div class="container" data-results></div>
+  </section>
+
+  <article class="container checker-body">
+    <div class="checker-byline">
+      {author && <a class="byline-person" href={authorPath(author)}><AuthorAvatar name={author.data.name} /><span><strong>{author.data.name}</strong><small>Author</small></span></a>}
+      <span>Reviewed <time datetime={REVIEWED.toISOString()}>{formatDate(REVIEWED)}</time> against the official sources below</span>
+    </div>
+
+    <section aria-labelledby="what-is">
+      <h2 id="what-is">What a WCAG 2.1 AA Checker Tests</h2>
+      <p>The Web Content Accessibility Guidelines (WCAG) 2.1 became a W3C Recommendation on June 5, 2018. The current Recommendation, updated with errata, is dated May 6, 2025 (<a href="https://www.w3.org/TR/WCAG21/" rel="noopener noreferrer">W3C WCAG 2.1</a>). WCAG 2.1 extends WCAG 2.0 with success criteria for mobile use, low vision, and cognitive and learning disabilities, and it keeps the 2.0 criteria. Content that meets WCAG 2.1 also meets WCAG 2.0.</p>
+      <p>At Level A and AA, WCAG 2.1 has {cov.total} success criteria. A WCAG 2.1 AA checker on this page runs the automated rules for that target on one public page and maps each failure to the criterion it relates to. The <a href="/wcag">WCAG success criteria library</a> explains each criterion in plain language. Level AA includes every Level A requirement plus the Level AA ones, which is the level named in the ADA Title II rule.</p>
+      <div class="table-scroll" role="region" aria-label="WCAG 2.1 AA at a glance" tabindex="0">
+        <table class="facts-table">
+          <caption>WCAG 2.1 AA at a glance</caption>
+          <tbody>
+            {c.facts.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+            <tr><th scope="row">Automated rules on this checker</th><td>{cov.ruleCount} rules, testing {cov.automated} of {cov.total} criteria</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="legal">
+      <h2 id="legal">Why WCAG 2.1 AA Is the Current Legal Benchmark</h2>
+      <p>In April 2024 the Department of Justice published a Title II rule that names WCAG 2.1 Level AA as the technical standard for state and local government web content and mobile apps (<a href="https://www.ada.gov/resources/2024-03-08-web-rule/" rel="noopener noreferrer">ADA.gov fact sheet</a>). After an April 20, 2026 interim final rule, entities serving a population of 50,000 or more must comply by April 26, 2027. Smaller entities and special district governments must comply by April 26, 2028. Read the <a href="/blog/ada-title-ii-website-compliance">ADA Title II website compliance guide</a> for who is covered and the exceptions.</p>
+      <p>Title III covers businesses open to the public. The DOJ’s March 18, 2022 <a href="https://www.ada.gov/resources/web-guidance/" rel="noopener noreferrer">web guidance</a> says the ADA applies to the goods and services those businesses offer online. That guidance notes that the Department did not then have a regulation setting detailed website standards, and it points to WCAG as a helpful reference. In practice, many Title III demand letters, settlements and court orders still use WCAG 2.1 AA. See the <a href="/blog/ada-website-compliance-guide">ADA website compliance guide</a> and, if a claim has already arrived, <a href="/blog/ada-lawsuit-what-to-do">what to do after an ADA lawsuit</a>.</p>
+      <p>Federal agencies still follow Section 508, which incorporates WCAG 2.0 AA. Use the <a href="/tools/section-508-checker">Section 508 compliance checker</a> when the report has to match that baseline. Documents linked from a site, including PDFs, are checked separately with the <a href="/tools/pdf-accessibility-checker">PDF accessibility checker</a>.</p>
+      <p>This page explains the published standards. It is not legal advice. See our <a href="/disclaimer">disclaimer</a>.</p>
+    </section>
+
+    <section aria-labelledby="who">
+      <h2 id="who">Who Needs a WCAG 2.1 AA Test?</h2>
+      <ul class="check-list">
+        <li><Icon name="check" /><span>US state and local governments, public schools, public universities and transit agencies, under the ADA Title II rule. See the <a href="/industries/government">government accessibility checker</a>.</span></li>
+        <li><Icon name="check" /><span>Businesses serving the public in the US, where WCAG 2.1 AA is the benchmark most often used in Title III website work. Start with the <a href="/tools/ada-compliance-checker">ADA compliance checker</a> if the question is ADA rather than a named WCAG version.</span></li>
+        <li><Icon name="check" /><span>Colleges and universities covered by Section 504, and public institutions also covered by Title II. See the <a href="/industries/higher-education">higher education accessibility checker</a>.</span></li>
+        <li><Icon name="check" /><span>Public sector bodies in the EU, and organizations reporting against EN 301 549 V3.2.1, whose web clause uses WCAG 2.1 AA. See the <a href="/tools/en-301-549-checker">EN 301 549 checker</a>.</span></li>
+        <li><Icon name="check" /><span>Vendors answering a questionnaire or contract that names WCAG 2.1 AA, even if the newest W3C version is 2.2.</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="criteria">
+      <h2 id="criteria">WCAG 2.1 AA Criteria Most Often Flagged in Audits</h2>
+      <p>These Level A and AA criteria show up often in website reviews, demand letters and Title II preparation. Some can be tested automatically. Others need a person. The coverage table below shows which is which for every criterion.</p>
+      <ul class="focus-grid">
+        <li>
+          <h3><a href={criterionPath('1.4.3')}>1.4.3 Contrast (Minimum)</a>, AA</h3>
+          <p>Text needs a contrast ratio of at least 4.5:1, or 3:1 for large text. This checker tests it automatically. Confirm the result with the <a href="/tools/contrast-checker">contrast checker</a> when you change brand colors.</p>
+        </li>
+        <li>
+          <h3><a href={criterionPath('1.4.11')}>1.4.11 Non-text Contrast</a>, AA</h3>
+          <p>Icons, input borders, focus indicators and chart elements need 3:1 contrast against adjacent colors. Added in WCAG 2.1. This criterion needs manual review; the scan does not mark it pass or fail on its own.</p>
+        </li>
+        <li>
+          <h3><a href={criterionPath('1.4.10')}>1.4.10 Reflow</a>, AA</h3>
+          <p>Content must work at a width of 320 CSS pixels, equivalent to 400 percent zoom on a 1280-pixel-wide screen, without scrolling in two directions. Added in WCAG 2.1. A person has to zoom or narrow the window and check.</p>
+        </li>
+        <li>
+          <h3><a href={criterionPath('2.1.1')}>2.1.1 Keyboard</a>, A</h3>
+          <p>Every function must work from a keyboard. Automated rules catch some keyboard-related markup failures. Completing a form, menu or checkout with only a keyboard is still a manual test. See also <a href="/blog/keyboard-accessibility-testing">keyboard accessibility testing</a>.</p>
+        </li>
+        <li>
+          <h3><a href={criterionPath('2.4.7')}>2.4.7 Focus Visible</a>, AA</h3>
+          <p>Keyboard focus must be visible. A missing or faint focus style is a common finding, and it is not something this automated scan can fully judge. Check it while you tab through the page.</p>
+        </li>
+        <li>
+          <h3><a href={criterionPath('4.1.3')}>4.1.3 Status Messages</a>, AA</h3>
+          <p>Messages such as “saved”, a cart count or a form error must be announced to assistive technology without moving focus. Added in WCAG 2.1. This needs a screen reader check.</p>
+        </li>
+      </ul>
+      <p>Other frequent automated findings include missing alternative text (<a href={criterionPath('1.1.1')}>1.1.1 Non-text Content</a>), unlabeled fields (<a href={criterionPath('3.3.2')}>3.3.2 Labels or Instructions</a>, <a href={criterionPath('4.1.2')}>4.1.2 Name, Role, Value</a>) and empty links (<a href={criterionPath('2.4.4')}>2.4.4 Link Purpose</a>). WCAG 2.1 also added <a href={criterionPath('1.3.5')}>1.3.5 Identify Input Purpose</a> and <a href={criterionPath('1.4.12')}>1.4.12 Text Spacing</a>, which this checker tests with automated rules, and <a href={criterionPath('1.3.4')}>1.3.4 Orientation</a>, which needs a manual check.</p>
+    </section>
+
+    <section aria-labelledby="coverage">
+      <h2 id="coverage">What This WCAG 2.1 AA Checker Tests Automatically</h2>
+      <p>
+        {target} has {cov.total} success criteria. This WCAG 2.1 AA checker runs {cov.ruleCount} automated rules, which test {cov.automated} of them.
+        The rest need a person to judge, and they are listed here so nothing is missed. Open a principle to see every criterion, or look one up in the <a href="/wcag">WCAG library</a>.
+      </p>
+      <div class="cov-stats">
+        <div><strong>{cov.ruleCount}</strong><span>automated rules</span></div>
+        <div><strong>{cov.automated}</strong><span>criteria tested automatically</span></div>
+        <div><strong>{cov.total - cov.automated}</strong><span>criteria that need manual review</span></div>
+      </div>
+      {cov.groups.map((g, i) => (
+        <details class="cov-group" open={i === 0}>
+          <summary>{g.principle} <span>{g.criteria.filter((x) => x.rules > 0).length} of {g.criteria.length} automated</span></summary>
+          <div class="table-scroll" role="region" aria-label={`${g.principle} criteria`} tabindex="0">
+            <table class="cov-list">
+              <caption class="visually-hidden">{g.principle} success criteria in {target}</caption>
+              <thead><tr><th scope="col">Success criterion</th><th scope="col">Level</th><th scope="col">How it is tested</th></tr></thead>
+              <tbody>
+                {g.criteria.map((x) => (
+                  <tr>
+                    <th scope="row"><a href={criterionPath(x.sc)}><span class="sc-no">{x.sc}</span> {x.name}</a>{x.version !== '2.0' && <span class="since">new in {x.version}</span>}</th>
+                    <td>{x.level}</td>
+                    <td>{x.rules > 0 ? <span class="cov-auto"><Icon name="check" /> Automated ({x.rules} {x.rules === 1 ? 'rule' : 'rules'})</span> : <span class="cov-manual"><Icon name="eye" /> Manual review</span>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      ))}
+    </section>
+
+    <section aria-labelledby="manual">
+      <h2 id="manual">What an Online WCAG 2.1 AA Checker Catches, and What Needs Manual Review</h2>
+      <p>Automated rules find code-level failures such as missing alternative text, unlabeled form fields, empty buttons, missing page language and some contrast problems. They cannot decide whether a page actually works for a person. ADA.gov says automated checkers can be helpful, and that pairing them with a manual check gives a better picture. Add these checks after the scan.</p>
+      <ol class="manual-list">
+        <li><strong>Keyboard.</strong> Complete the main task, such as sign-in, search or checkout, using only a keyboard. Confirm that menus, dialogs and widgets can be reached, used and closed without a mouse (<a href={criterionPath('2.1.1')}>2.1.1 Keyboard</a>).</li>
+        <li><strong>Focus visible.</strong> Tab through the same task and confirm you can always see which control has focus (<a href={criterionPath('2.4.7')}>2.4.7 Focus Visible</a>).</li>
+        <li><strong>Reflow and zoom.</strong> Zoom the browser to 400 percent, or narrow the window to 320 CSS pixels, and check that nothing needs sideways scrolling (<a href={criterionPath('1.4.10')}>1.4.10 Reflow</a>).</li>
+        <li><strong>Non-text contrast.</strong> Check icons, input borders and focus outlines against their backgrounds (<a href={criterionPath('1.4.11')}>1.4.11 Non-text Contrast</a>).</li>
+        <li><strong>Screen reader and status messages.</strong> Listen to the main task with NVDA or VoiceOver. Check names, headings, labels, errors and messages that appear without a focus change (<a href={criterionPath('4.1.3')}>4.1.3 Status Messages</a>).</li>
+        <li><strong>PDFs and documents.</strong> Check linked files for tags, a title, a language, reading order and alternative text. Start with the <a href="/tools/pdf-accessibility-checker">PDF accessibility checker</a>.</li>
+      </ol>
+      <p>For a step-by-step routine, see <a href="/resources/help-center/fixing-issues/plan-manual-testing">Plan manual testing</a> in our Help Center, and <a href="/blog/automated-vs-manual-accessibility-testing">automated vs manual accessibility testing</a>.</p>
+    </section>
+
+    <section aria-labelledby="compare">
+      <h2 id="compare">WCAG 2.1 AA vs WCAG 2.2 AA and the ADA Title II Rule</h2>
+      <p>WCAG 2.1 AA is the version named in current US Title II rules and in many contracts. WCAG 2.2 AA is the current W3C Recommendation. AccessBell can scan against either. This page presets the free scan to WCAG 2.1 AA. The homepage scan and the <a href="/tools/wcag-2-2-aa-checker">WCAG 2.2 AA checker</a> use WCAG 2.2 AA, which still covers the 2.1 criteria that remain.</p>
+      <div class="table-scroll" role="region" aria-label="WCAG 2.1 AA compared with WCAG 2.2 AA and ADA Title II" tabindex="0">
+        <table class="facts-table compare-table">
+          <caption>WCAG 2.1 AA, WCAG 2.2 AA and ADA Title II</caption>
+          <thead>
+            <tr><th scope="col">Question</th><th scope="col">WCAG 2.1 AA</th><th scope="col">WCAG 2.2 AA</th><th scope="col">ADA Title II web rule</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Publisher</th><td>W3C, first Recommendation June 5, 2018</td><td>W3C, Recommendation October 5, 2023</td><td>US Department of Justice, April 2024</td></tr>
+            <tr><th scope="row">Level A and AA criteria</th><td>{cov.total}</td><td>{cov22.total} (adds 6; retires 4.1.1 Parsing)</td><td>Requires WCAG 2.1 Level AA</td></tr>
+            <tr><th scope="row">Who it is aimed at</th><td>Contracts, policies and reports that name 2.1 AA</td><td>Teams that want the current W3C version</td><td>State and local governments, including public schools and transit</td></tr>
+            <tr><th scope="row">Title III businesses</th><td>Usual technical benchmark in practice; not named in a Title III regulation</td><td>A higher target that still meets 2.1 AA</td><td>Does not apply; Title III is a separate part of the ADA</td></tr>
+            <tr><th scope="row">AccessBell scan</th><td>This checker, {cov.ruleCount} automated rules</td><td>{cov22.ruleCount} automated rules, {cov22.automated} of {cov22.total} criteria</td><td>Use this WCAG 2.1 AA preset, then manual review</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>If a report must say WCAG 2.1 AA, scan and report against 2.1 AA. If you are free to choose, testing against 2.2 AA is the stricter technical target and still covers 2.1 AA. Equivalent facilitation in the Title II rule allows a public entity to use a later standard if it provides the same or greater accessibility. Confirm that choice with counsel. This is not legal advice.</p>
+    </section>
+
+    <section aria-labelledby="software">
+      <h2 id="software">After a Free WCAG 2.1 AA Scan: Audit the Whole Site</h2>
+      <p>A free WCAG 2.1 AA checker tests one public page. Most sites repeat templates, and a missing label or contrast failure on one product, form or department page is easy to miss. After you fix what the free scan finds, the next step is a dated check of the rest of the site, then a record that later edits have not brought the same issues back.</p>
+      <ul class="check-list">
+        <li><Icon name="check" /><span><strong>Free scan.</strong> One page, no account. Results stay on this page, with the failing HTML and the WCAG criterion for each automated issue.</span></li>
+        <li><Icon name="check" /><span><strong><a href={ONE_TIME.domainAudit.href}>Domain Audit</a>, ${ONE_TIME.domainAudit.price} one time.</strong> Up to {PLAN.urlsPerDomain} pages, every issue with its fix, a PDF evidence pack and a dated good-faith summary. Useful as a starting list before manual testing. It does not certify WCAG conformance.</span></li>
+        <li><Icon name="check" /><span><strong><a href={PLAN.ctaHref}>Pro monitoring</a>, 3-day free trial.</strong> Then ${PLAN.price} per domain per month or ${PLAN.annualPrice} per year. Daily rescans of up to {PLAN.urlsPerDomain} URLs, with scan history kept in the <a href="/solutions/compliance-vault">Compliance Vault</a>.</span></li>
+      </ul>
+      <p>See <a href="/pricing">pricing</a> for the current plans. No automated tool certifies WCAG 2.1 AA conformance.</p>
+    </section>
+
+    <section aria-labelledby="use">
+      <h2 id="use">How to Use Your WCAG 2.1 AA Checker Results</h2>
+      <ol class="steps-list">
+        <li><strong>Fix critical and serious issues first</strong>, especially on forms, navigation and checkout. Each issue shows the failing code and how to fix it.</li>
+        <li><strong>Filter by criterion</strong> to hand one type of issue to the right person, for example contrast to design and labels to development.</li>
+        <li><strong>Rescan after each fix</strong> to confirm it, then run the keyboard, zoom, contrast and screen reader checks above.</li>
+        <li><strong>Keep a dated record.</strong> A free scan checks one page. A <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> covers the site once. <a href="/pricing">AccessBell Pro</a> monitors up to {PLAN.urlsPerDomain} URLs per domain against {target} every day.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="related-guides">
+      <h2 id="related-guides">Related Guides</h2>
+      <ul class="related-guides">
+        {related.map((p) => (
+          <li><a href={postPath(p)}>{p.data.title}</a><span>{p.data.description}</span></li>
+        ))}
+        <li><a href="/blog/ada-lawsuit-what-to-do">ADA Compliance Lawsuit? What To Do Next</a><span>First-week steps if a website case has been filed, including a dated scan of the pages named in the complaint.</span></li>
+        <li><a href="/tools/section-508-checker">Section 508 Compliance Checker</a><span>Free WCAG 2.0 AA scan for the Revised 508 Standards used by federal agencies and contractors.</span></li>
+        <li><a href="/tools/pdf-accessibility-checker">PDF Accessibility Checker</a><span>Check tags, title, language, alt text and form labels in a PDF, in your browser.</span></li>
+        <li><a href="/tools/wcag-2-2-aa-checker">WCAG 2.2 AA Checker</a><span>The current W3C Recommendation, including the six new Level A and AA criteria.</span></li>
+        <li><a href="/tools/ada-compliance-checker">ADA Compliance Checker</a><span>The same WCAG 2.1 AA scan, written for ADA Title II and Title III questions.</span></li>
+        <li><a href="/wcag">WCAG Success Criteria Library</a><span>Look up any of the {cov.total} criteria in {target} in plain language, with how to test it by hand.</span></li>
+        <li><a href="/tools/statement-generator">Free Accessibility Statement Generator</a><span>Publish a statement that names {target} as your target and tells people how to report barriers.</span></li>
+        <li><a href="/solutions/compliance-vault">Compliance Vault</a><span>Dated scan history, a fix log and an exportable evidence package. This documents work. It is not a legal compliance guarantee.</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title">WCAG 2.1 AA Checker Questions</h2>
+      <Faq items={faqs} />
+    </section>
+
+    <section aria-labelledby="sources" class="checker-sources">
+      <h2 id="sources">Sources</h2>
+      <ul>
+        {c.sources.map((s) => <li><a href={s.href} rel="noopener noreferrer" target="_blank">{s.label}<span class="visually-hidden"> (opens in a new tab)</span></a></li>)}
+        <li><a href="https://www.ada.gov/resources/web-guidance/" rel="noopener noreferrer" target="_blank">ADA.gov: Guidance on web accessibility and the ADA<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.w3.org/TR/WCAG22/" rel="noopener noreferrer" target="_blank">W3C: Web Content Accessibility Guidelines (WCAG) 2.2<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/" rel="noopener noreferrer" target="_blank">W3C WAI: What is new in WCAG 2.2<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+      <p class="muted">This page explains technical standards and is not legal advice. See our <a href="/disclaimer">disclaimer</a>.</p>
+    </section>
+  </article>
+
+  {byPlatform.length > 0 && (
+    <section class="section" aria-labelledby="std-by-platform">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="std-by-platform">WCAG 2.1 AA Checkers by Platform</h2>
+          <p>The same scan with the issues and fixes specific to your platform. Or browse the <a href="/platforms">platform hub</a>.</p>
+        </div>
+        <ul class="platform-links">
+          {byPlatform.map(({ o, link }) => (
+            <li>
+              <a href={link.href}>
+                <PlatformLogo slug={o.slug} name={o.name} size="sm" />
+                <span>{link.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <MoreTools current={PATH} />
+
+  <CtaBand title="Scan One Page, Then Audit the Whole Site" text={`The free WCAG 2.1 AA checker tests one public page. A Domain Audit is $${ONE_TIME.domainAudit.price} once: up to ${PLAN.urlsPerDomain} pages, every issue with its fix, and a dated report. Pro keeps that work going after a 3-day free trial, then $${PLAN.price} per domain per month or $${PLAN.annualPrice} per year.`} />
+  <StickyAuditBar />
+</BaseLayout>
+<script>
+  import '../../scripts/free-scan.js';
+</script>

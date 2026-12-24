@@ -4286,6 +4286,16 @@ body:has(.sticky-cta:not([hidden])) {
   font-weight: 600;
   color: var(--ink-900);
 }
+.facts-table.compare-table {
+  min-width: 640px;
+}
+.facts-table.compare-table th,
+.facts-table.compare-table td {
+  width: auto;
+}
+.facts-table.compare-table thead th {
+  background: var(--surface);
+}
 .focus-grid {
   list-style: none;
   margin: 20px 0 0;

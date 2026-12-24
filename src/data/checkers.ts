@@ -94,14 +94,14 @@ export const CHECKERS: Checker[] = [
   },
   {
     slug: 'wcag-2-1-aa-checker',
-    related: ['wcag-2-aa-checklist', 'ada-website-compliance-guide', 'what-is-a-website-accessibility-checker'],
+    related: ['ada-website-compliance-guide', 'ada-title-ii-website-compliance', 'wcag-2-aa-checklist'],
     standardId: 'wcag21',
     name: 'WCAG 2.1 AA Checker',
-    seoTitle: 'Free WCAG 2.1 AA Checker: Test Any Page',
-    description: 'Free WCAG 2.1 AA checker. Test any page against the standard most accessibility laws reference, and see how many failures it has, ranked by severity.',
+    seoTitle: 'WCAG 2.1 AA Checker — Free Online Accessibility Test',
+    description: 'Free WCAG 2.1 AA checker. Instant online test of one public page, with the failing HTML and WCAG criteria. ADA Title II and Title III benchmark.',
     version: '2.1',
     level: 'AA',
-    lead: 'Test any public web page against WCAG 2.1 Level AA, the version most accessibility laws and lawsuits reference today. Free, with no account needed.',
+    lead: 'Use this free WCAG 2.1 AA checker to run a WCAG 2.1 AA test online on any public web page. Free, with no account needed.',
     whatIs: {
       heading: 'What Is WCAG 2.1 Level AA?',
       paragraphs: [
@@ -111,7 +111,7 @@ export const CHECKERS: Checker[] = [
       ],
     },
     facts: [
-      ['Published', 'June 5, 2018 (W3C Recommendation)'],
+      ['Published', 'June 5, 2018; current Recommendation May 6, 2025'],
       ['Success criteria at Level A and AA', '50'],
       ['New in 2.1 at Level A and AA', '12 (plus 5 at Level AAA)'],
       ['Referenced by', 'DOJ ADA Title II rule, EN 301 549, most ADA settlements'],

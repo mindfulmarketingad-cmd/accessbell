@@ -21,8 +21,8 @@ import { faqSchema } from '../../lib/schema';
 import { formatDate } from '../../lib/format';
 
 export function getStaticPaths() {
-  // Section 508 has a dedicated page at /tools/section-508-checker.
-  return CHECKERS.filter((c) => c.slug !== 'section-508-checker').map((c) => ({ params: { checker: c.slug }, props: { c } }));
+  // Dedicated pages live at /tools/section-508-checker and /tools/wcag-2-1-aa-checker.
+  return CHECKERS.filter((c) => c.slug !== 'section-508-checker' && c.slug !== 'wcag-2-1-aa-checker').map((c) => ({ params: { checker: c.slug }, props: { c } }));
 }
 
 const { c } = Astro.props as { c: Checker };
