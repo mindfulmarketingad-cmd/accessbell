@@ -118,7 +118,12 @@ export async function getRoutes(): Promise<RouteEntry[]> {
       path: checkerPath(c),
       label: c.name,
       note: `Free WCAG ${c.version} Level ${c.level} scan`,
-      lastmod: c.slug === 'section-508-checker' ? new Date('2026-12-23T00:00:00Z') : undefined,
+      lastmod:
+        c.slug === 'section-508-checker'
+          ? new Date('2026-12-23T00:00:00Z')
+          : c.slug === 'wcag-2-1-aa-checker'
+            ? new Date('2026-12-24T00:00:00Z')
+            : undefined,
       group: 'main' as const,
     })),
     ...COMPARISONS.map((c) => ({ path: comparisonPath(c), label: `${c.name} vs. AccessBell`, note: c.kind, lastmod: new Date(`${c.checked}T00:00:00Z`), group: 'main' as const })),

@@ -79,7 +79,7 @@ Because these barriers are easy to detect, they are also easy for plaintiffs' fi
 
 ## Steps Toward ADA Compliance for Websites
 
-**1. Audit your current state.** Start with a [website accessibility checker](/) on your key templates: home, product or service pages, forms, checkout and account areas. Then test the same pages with a keyboard and a screen reader. Our step-by-step guide on [how to check if your website is ADA compliant](/blog/how-to-check-if-website-is-ada-compliant) covers each manual check.
+**1. Audit your current state.** Start with a [website accessibility checker](/) or the [WCAG 2.1 AA checker](/tools/wcag-2-1-aa-checker) on your key templates: home, product or service pages, forms, checkout and account areas. Then test the same pages with a keyboard and a screen reader. Our step-by-step guide on [how to check if your website is ADA compliant](/blog/how-to-check-if-website-is-ada-compliant) covers each manual check.
 
 **2. Audit the whole site, not one page.** A free scan checks one page. Templates repeat, but a missing label on one form or a menu that traps focus on one section is easy to miss. A [Domain Audit](/solutions/domain-audit) is $79 one time: it scans up to 500 pages against WCAG 2.2 AA and gives you every issue with its fix and a PDF evidence pack. For a single page, such as the one named in a demand letter, a [Page Report](/solutions/page-report) is $19.
 
@@ -112,7 +112,7 @@ Targeting WCAG 2.2 AA puts you in a strong position across all of them.
 
 ADA compliance for websites applies to businesses open to the public and to state and local governments. WCAG AA is the practical standard, with WCAG 2.1 AA required for public entities under the Title II rule and 2.2 AA as the forward-looking target. Find barriers, fix what blocks real tasks first, monitor continuously and document everything.
 
-[Run a free ADA compliance check](/tools/ada-compliance-checker) to see where your site stands against WCAG 2.1 AA, get the [$79 Domain Audit](/solutions/domain-audit) for up to 500 pages in one pass, work through the [WCAG 2 AA checklist](/blog/wcag-2-aa-checklist) for manual testing, or [talk to our team](/contact) about monitoring your domains.
+[Run a free ADA compliance check](/tools/ada-compliance-checker) or the [WCAG 2.1 AA checker](/tools/wcag-2-1-aa-checker) to see where your site stands against WCAG 2.1 AA, get the [$79 Domain Audit](/solutions/domain-audit) for up to 500 pages in one pass, work through the [WCAG 2 AA checklist](/blog/wcag-2-aa-checklist) for manual testing, or [talk to our team](/contact) about monitoring your domains.
 
 Choosing a tool? Compare the [5 best ADA compliance software for small businesses](/blog/best-ada-compliance-software-for-small-businesses).
 
