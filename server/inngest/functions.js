@@ -16,6 +16,7 @@ import {
   abandonedReminderSender,
   fetchSuppressedEmails,
 } from '../app/funnel.js';
+import { subscribedEmailsFromDb } from '../app/audit-pro-offer.js';
 import { sendAbandonedCheckoutReminders } from '../app/one-time.js';
 import { recheckLeadPage } from '../app/lead-recheck.js';
 import {
@@ -124,7 +125,7 @@ export const funnelAbandonedCheckoutFn = inngest.createFunction(
   },
 );
 
-/** Daily: one post-purchase upsell per buyer (Page Report -> Audit, Audit -> Pro). */
+/** Daily: one post-purchase upsell per buyer (Page Report -> Audit, Audit -> included Pro month). */
 export const funnelUpsellFn = inngest.createFunction(
   { id: 'funnel-upsell', triggers: [{ cron: 'TZ=UTC 0 9 * * *' }] },
   async ({ step }) => {
@@ -136,7 +137,11 @@ export const funnelUpsellFn = inngest.createFunction(
           where status = 'paid' and upsell_sent_at is null
           order by paid_at asc nulls last limit 100`,
       );
-      const candidates = upsellCandidates({ purchases, suppressedEmails: await fetchSuppressedEmails() });
+      const candidates = upsellCandidates({
+        purchases,
+        suppressedEmails: await fetchSuppressedEmails(),
+        subscribedEmails: await subscribedEmailsFromDb(),
+      });
       return runUpsells({
         candidates,
         sendPageUpsell: sendPageReportUpsell,

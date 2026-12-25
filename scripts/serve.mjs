@@ -33,6 +33,8 @@ const handlers = {
   '/api/stripe-webhook': await import(join(root, 'api/stripe-webhook.js')),
   '/api/inngest': await import(join(root, 'api/inngest.js')).catch(() => ({})),
   '/api/one-time-rerun': await import(join(root, 'api/one-time-rerun.js')),
+  '/api/one-time-report': await import(join(root, 'api/one-time-report.js')),
+  '/api/audit-pro-claim': await import(join(root, 'api/audit-pro-claim.js')),
 };
 
 async function tryFile(p) {

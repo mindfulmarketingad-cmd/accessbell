@@ -288,6 +288,15 @@ export function emailVerifiedSession(accessToken) {
   }
 }
 
+async function markOfferClaim(session) {
+  try {
+    const { markAuditProOfferClaimed } = await import('./audit-pro-offer.js');
+    await markAuditProOfferClaimed(session);
+  } catch (err) {
+    console.error('audit pro offer claim mark failed', err?.message);
+  }
+}
+
 async function accountForSubscription(sub) {
   const row = await one(
     'select id from app.accounts where stripe_subscription_id = $1 limit 1',
@@ -337,12 +346,16 @@ async function processStripeEvent(event, fetchSubscription, sendWelcome, isAcces
     // Paid through the Payment Link without an AccessBell login: create one
     // with Supabase's invite (the buyer gets a set-password email).
     if (!accountId) accountId = await accountFromInvite(obj.customer_details?.email || obj.customer_email);
-    if (!accountId) return 'unmatched checkout';
+    if (!accountId) {
+      await markOfferClaim(obj);
+      return 'unmatched checkout';
+    }
     // First subscription on this account? Checked before linking, so a retried
     // event (or a later resubscribe) never sends the welcome a second time.
     const prior = await one('select stripe_subscription_id from app.accounts where id = $1', [accountId]);
     await applySubscription(accountId, subscription);
     if (!prior?.stripe_subscription_id) await welcomeOnce(accountId, obj, sendWelcome);
+    await markOfferClaim(obj);
     return 'linked';
   }
 

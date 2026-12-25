@@ -79,7 +79,7 @@ export function reportReadyEmail({ hostname, reportUrl, summary }) {
       s.pagesScanned ? `Pages scanned: ${s.pagesScanned}. Issues found: ${s.issues || 0} (${s.critical || 0} critical, ${s.serious || 0} serious).` : '',
       '',
       'The report includes every issue with its fix, a PDF evidence pack download, a dated good-faith summary and an accessibility statement.',
-      'Keep it current: Pro monitoring rescans your domain daily and emails you when a new issue appears. See https://www.accessbell.co/pricing.',
+      'Your first month of AccessBell Pro is included with this audit: 30 days free, then $29/mo, cancel anytime. Claim it from your report when you are ready to keep the domain monitored.',
       FOOT,
     ]
       .filter(Boolean)
@@ -212,16 +212,19 @@ export function abandonedCheckoutEmail({ to, product, hostname, checkoutUrl }) {
   };
 }
 
-/** Audit-to-Pro upsell (sequence): sent after a domain audit is delivered. */
-export function auditUpsellEmail({ to, hostname, reportUrl }) {
+/** Audit-to-Pro follow-up (sequence): sent 7 days after a Domain Audit is delivered. */
+export function auditUpsellEmail({ to, hostname, reportUrl, claimUrl }) {
+  const claim = claimUrl || reportUrl;
   return {
-    subject: `Keep your ${hostname} audit current with monitoring`,
+    subject: `Your first month of AccessBell Pro for ${hostname} is still included`,
     text: [
       `Your Domain Audit for ${hostname} is a snapshot: the next edit to your site can introduce new issues.`,
       '',
       `Your report: ${reportUrl}`,
       '',
-      'AccessBell Pro ($29 per domain per month, or $199 per year) rescans your domain daily, emails you when a new critical or serious issue appears, and keeps a dated record of every scan and fix. Start a 3-day free trial at https://www.accessbell.co/app/signup.',
+      'The first month of AccessBell Pro is included with that audit. That is 30 days free, then $29/mo, and you can cancel anytime. Pro rescans the domain, emails you when a new critical or serious issue appears, and keeps a dated record of every scan and fix.',
+      '',
+      `Claim the included month here: ${claim}`,
       FOOT,
     ].join('\n') + marketingFooter(to),
   };

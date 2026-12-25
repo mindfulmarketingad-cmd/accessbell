@@ -5,6 +5,7 @@
 // built by the Inngest crawl; while it is pending this endpoint nudges the
 // crawl event again, so a lost webhook event self-heals.
 import { getPurchaseByToken, validToken, sendOneTimeAuditEvent } from '../server/app/one-time.js';
+import { reportOfferState } from '../server/app/audit-pro-offer.js';
 import { sendDegradedAuditAlert } from '../server/app/email-sequences.js';
 import { one } from '../server/app/db.js';
 import { runPaidCheck } from '../server/one-time-audit.js';
@@ -48,14 +49,16 @@ export async function GET(request) {
     return json(200, { status: purchase.status, delivery: purchase.delivery, product: purchase.product, hostname: purchase.hostname });
   }
   if (purchase.delivery === 'ready' && purchase.report) {
-    return json(200, {
+    const body = {
       status: 'paid',
       delivery: 'ready',
       product: purchase.product,
       hostname: purchase.hostname,
       report: purchase.report,
       pdfUrl: `/api/one-time-pdf?token=${token}`,
-    });
+    };
+    if (purchase.product === 'domain_audit') body.proOffer = await reportOfferState(purchase);
+    return json(200, body);
   }
   if (purchase.product === 'page_report') {
     try {

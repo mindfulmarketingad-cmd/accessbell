@@ -201,9 +201,28 @@ test('upsell templates carry an opt-out line and the right offer', () => {
   assert.match(page.text, /\$79/);
   assert.match(page.text, /opt out/);
   assert.match(page.text, /Domain Audit/);
-  const audit = auditUpsellEmail({ hostname: 'example.org', reportUrl: 'https://www.accessbell.co/report?token=y' });
+  const audit = auditUpsellEmail({
+    hostname: 'example.org',
+    reportUrl: 'https://www.accessbell.co/report?token=y',
+    claimUrl: 'https://www.accessbell.co/api/audit-pro-claim?token=y',
+  });
   assert.match(audit.text, /\$29/);
+  assert.match(audit.text, /30 days free/);
+  assert.match(audit.text, /\/api\/audit-pro-claim\?token=y/);
   assert.match(audit.text, /opt out/);
+});
+
+test('domain audit follow-up waits 7 days after delivery and skips claimed or subscribed buyers', () => {
+  const now = new Date('2026-10-30T12:00:00Z');
+  const rows = [
+    { id: 'ready', product: 'domain_audit', status: 'paid', delivery: 'ready', paid_at: '2026-10-20T11:00:00Z', delivered_at: '2026-10-23T11:00:00Z', email: 'a@example.com', upsell_sent_at: null },
+    { id: 'soon', product: 'domain_audit', status: 'paid', delivery: 'ready', paid_at: '2026-10-20T11:00:00Z', delivered_at: '2026-10-28T11:00:00Z', email: 'b@example.com', upsell_sent_at: null },
+    { id: 'building', product: 'domain_audit', status: 'paid', delivery: 'building', paid_at: '2026-10-20T11:00:00Z', delivered_at: null, email: 'c@example.com', upsell_sent_at: null },
+    { id: 'claimed', product: 'domain_audit', status: 'paid', delivery: 'ready', paid_at: '2026-10-20T11:00:00Z', delivered_at: '2026-10-20T11:00:00Z', email: 'd@example.com', pro_offer_claimed_at: '2026-10-21T00:00:00Z', upsell_sent_at: null },
+    { id: 'pro', product: 'domain_audit', status: 'paid', delivery: 'ready', paid_at: '2026-10-20T11:00:00Z', delivered_at: '2026-10-20T11:00:00Z', email: 'Pro@Example.com', upsell_sent_at: null },
+  ];
+  const out = upsellCandidates({ purchases: rows, subscribedEmails: ['pro@example.com'], now });
+  assert.deepEqual(out.map((r) => r.id), ['ready']);
 });
 
 // ---------- Free-scan sequence: day 1 and day 3 ----------
