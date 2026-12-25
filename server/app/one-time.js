@@ -147,12 +147,23 @@ export async function startOneTimeAudit(token) {
 
 /** Store the finished report and mark the audit ready. Only the run that still holds 'building' wins. */
 export async function finishOneTimeAudit(token, report) {
-  const row = await one(
-    `update app.one_time_purchases set delivery = 'ready', report = $2::jsonb
-      where token = $1 and delivery = 'building' returning *`,
-    [token, JSON.stringify(report)],
-  );
-  return { ready: Boolean(row), purchase: row || null };
+  try {
+    const row = await one(
+      `update app.one_time_purchases set delivery = 'ready', report = $2::jsonb, delivered_at = coalesce(delivered_at, now())
+        where token = $1 and delivery = 'building' returning *`,
+      [token, JSON.stringify(report)],
+    );
+    return { ready: Boolean(row), purchase: row || null };
+  } catch (err) {
+    // Migration 0018 not run yet: still deliver the report.
+    if (err?.code !== '42703') throw err;
+    const row = await one(
+      `update app.one_time_purchases set delivery = 'ready', report = $2::jsonb
+        where token = $1 and delivery = 'building' returning *`,
+      [token, JSON.stringify(report)],
+    );
+    return { ready: Boolean(row), purchase: row || null };
+  }
 }
 
 export async function failOneTimeAudit(token) {

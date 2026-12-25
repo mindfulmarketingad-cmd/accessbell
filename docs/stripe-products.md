@@ -42,6 +42,23 @@ replaced, update the default (or the env var) and keep the
 `server/app/one-time.js` appends the purchase token and the buyer's email
 (`prefilled_email`) to whatever link is configured.
 
+## Domain Audit first-month Pro offer
+
+Paid Domain Audit buyers can claim the first month of AccessBell Pro from
+the delivered report (`POST /api/audit-pro-claim`) or from the 7-day
+follow-up link (`GET /api/audit-pro-claim?token=...`). The server checks the
+paid audit token, then creates a Stripe Checkout Session for the monthly Pro
+price with `subscription_data.trial_period_days = 30`, the buyer's email, and
+metadata (`offer=audit_pro_month`, `audit_token`, `hostname`). The existing
+webhook still links the subscription. After `checkout.session.completed`, the
+audit row is marked claimed so the same token cannot claim twice.
+
+The monthly price comes from `STRIPE_PRICE_PRO_MONTHLY` when set, otherwise
+from the monthly Payment Link already used by the dashboard. Run
+`supabase/migrations/0018_audit_pro_offer.sql` before relying on claim
+tracking. The 7-day email uses the existing Inngest `funnel-upsell` job
+(daily 09:00 UTC) and stays dry-run until `FUNNEL_EMAIL_LIVE=1`.
+
 ## What is not handled yet
 
 - Refunds: a refunded one-time purchase is not revoked automatically.

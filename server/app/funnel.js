@@ -160,22 +160,37 @@ export function isAbandonedCheckout(row, now = new Date()) {
   return ageMs >= ABANDONED_MIN_AGE_HOURS * 60 * 60 * 1000;
 }
 
+/** When a Domain Audit counts as delivered: delivered_at, else paid_at. */
+export function auditDeliveredAt(row) {
+  return row?.delivered_at || row?.paid_at || null;
+}
+
 /**
  * Post-purchase upsell candidates: paid purchases with no upsell sent yet
- * whose payment is older than the per-product delay. Page Report buyers get
- * the Domain Audit upsell; Domain Audit buyers get the Pro upsell.
+ * whose payment (Page Report) or delivery (Domain Audit) is older than the
+ * per-product delay. Page Report buyers get the Domain Audit upsell; Domain
+ * Audit buyers get the included first month of Pro. Domain Audit buyers who
+ * already claimed that offer, or who already have Pro, are skipped.
  */
-export function upsellCandidates({ purchases, suppressedEmails = [], now = new Date() }) {
+export function upsellCandidates({ purchases, suppressedEmails = [], subscribedEmails = [], now = new Date() }) {
   const suppressed = new Set((suppressedEmails || []).map(normalizeEmail));
+  const subscribed = new Set((subscribedEmails || []).map(normalizeEmail));
   return purchases
     .filter((row) => {
       if (row.status !== 'paid') return false;
       if (suppressed.has(normalizeEmail(row.email))) return false;
       if (isExcludedHostname(row.hostname)) return false;
       if (row.upsell_sent_at) return false;
+      if (row.product === 'domain_audit') {
+        if (row.delivery && row.delivery !== 'ready') return false;
+        if (row.pro_offer_claimed_at) return false;
+        if (subscribed.has(normalizeEmail(row.email))) return false;
+        const start = auditDeliveredAt(row);
+        if (!start) return false;
+        return now - new Date(start) >= DOMAIN_AUDIT_UPSELL_DELAY_DAYS * 24 * 60 * 60 * 1000;
+      }
       if (!row.paid_at) return false;
-      const delay = row.product === 'page_report' ? PAGE_REPORT_UPSELL_DELAY_DAYS : DOMAIN_AUDIT_UPSELL_DELAY_DAYS;
-      return now - new Date(row.paid_at) >= delay * 24 * 60 * 60 * 1000;
+      return now - new Date(row.paid_at) >= PAGE_REPORT_UPSELL_DELAY_DAYS * 24 * 60 * 60 * 1000;
     })
     .map((row) => ({
       ...row,
@@ -297,6 +312,7 @@ export async function runUpsells({ candidates, sendPageUpsell, sendAuditUpsell, 
           to: entry.to,
           hostname: row.hostname,
           reportUrl: `https://www.accessbell.co/report?token=${row.token}`,
+          claimUrl: `https://www.accessbell.co/api/audit-pro-claim?token=${row.token}`,
         });
     if (res?.ok) {
       await markUpsellSent(row.id);
@@ -353,7 +369,13 @@ export async function funnelPreview({ now = new Date() } = {}) {
     `select * from app.one_time_purchases where status = 'paid' and upsell_sent_at is null
       order by paid_at asc nulls last limit 100`,
   );
-  const upsells = upsellCandidates({ purchases, suppressedEmails, now }).filter((r) => hasEmail(r.email));
+  const { subscribedEmailsFromDb } = await import('./audit-pro-offer.js');
+  const upsells = upsellCandidates({
+    purchases,
+    suppressedEmails,
+    subscribedEmails: await subscribedEmailsFromDb(),
+    now,
+  }).filter((r) => hasEmail(r.email));
   const counts = await query(
     `select (select count(*) from app.free_scans)::int as free_scans,
             (select count(distinct hostname) from app.free_scans)::int as free_scan_hostnames,

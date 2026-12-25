@@ -9358,6 +9358,9 @@ img.platform-logo-lg {
   margin: 12px 0 0;
   color: var(--ink-500);
 }
+.report-pro-offer {
+  border-color: var(--sage-700);
+}
 
 /* Quotable key-facts box near the top of an article */
 .key-facts {

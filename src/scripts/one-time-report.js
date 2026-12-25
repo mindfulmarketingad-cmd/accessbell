@@ -49,6 +49,85 @@ function monitorOffer(hostname) {
   return box;
 }
 
+function auditProOffer(data) {
+  const host = String(data.hostname || '').replace(/^www\./, '');
+  const offer = data.proOffer || { eligible: true };
+  const box = document.createElement('section');
+  box.className = 'report-monitor-offer report-pro-offer';
+  box.setAttribute('aria-labelledby', 'report-pro-offer-heading');
+  const claimedNow = new URLSearchParams(location.search).get('claimed') === '1';
+  if (offer.claimed || claimedNow) {
+    const h = text('h3', 'Your first month of AccessBell Pro is claimed');
+    h.id = 'report-pro-offer-heading';
+    box.append(h);
+    box.append(text('p', host ? `Open your dashboard to add ${host} and keep it monitored. The first 30 days are included, then $29/mo. Cancel anytime.` : 'Open your dashboard to add this domain and keep it monitored. The first 30 days are included, then $29/mo. Cancel anytime.'));
+    const btns = document.createElement('div');
+    btns.className = 'scan-cta-actions';
+    btns.append(link('/app', 'Open your dashboard', 'btn btn-accent btn-sm'));
+    box.append(btns);
+    return box;
+  }
+  if (offer.subscribed) {
+    const h = text('h3', host ? `${host} can stay monitored on Pro` : 'This site can stay monitored on Pro');
+    h.id = 'report-pro-offer-heading';
+    box.append(h);
+    box.append(text('p', 'This email already has AccessBell Pro. Open your dashboard to add the domain from this audit and keep rescanning it after you fix the issues.'));
+    const btns = document.createElement('div');
+    btns.className = 'scan-cta-actions';
+    btns.append(link('/app', 'Open your dashboard', 'btn btn-accent btn-sm'));
+    box.append(btns);
+    return box;
+  }
+  const h = text('h3', 'Your first month of AccessBell Pro is included');
+  h.id = 'report-pro-offer-heading';
+  box.append(h);
+  box.append(text('p', host
+    ? `This Domain Audit is a snapshot. Claim the included first month to keep ${host} monitored while you fix the issues: 30 days free, then $29/mo, cancel anytime.`
+    : 'This Domain Audit is a snapshot. Claim the included first month to keep this domain monitored while you fix the issues: 30 days free, then $29/mo, cancel anytime.'));
+  const btns = document.createElement('div');
+  btns.className = 'scan-cta-actions';
+  const claim = document.createElement('button');
+  claim.type = 'button';
+  claim.className = 'btn btn-accent btn-sm';
+  claim.textContent = 'Claim your first month of Pro';
+  const err = text('p', '', 'scan-cta-note');
+  err.hidden = true;
+  claim.addEventListener('click', async () => {
+    claim.disabled = true;
+    err.hidden = true;
+    try {
+      const res = await fetch('/api/audit-pro-claim', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ token: token.toLowerCase() }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (res.ok && body.checkoutUrl) {
+        location.href = body.checkoutUrl;
+        return;
+      }
+      err.textContent = body.error || 'Checkout could not be started. Please try again.';
+      err.hidden = false;
+    } catch {
+      err.textContent = 'Checkout could not be started. Please try again.';
+      err.hidden = false;
+    }
+    claim.disabled = false;
+  });
+  btns.append(claim);
+  btns.append(link('/pricing', 'Compare plans', 'btn btn-outline btn-sm'));
+  box.append(btns);
+  box.append(text('p', 'A card is added at checkout. There is no charge for 30 days, and you can cancel anytime before then.', 'scan-cta-note'));
+  box.append(err);
+  if (offer.eligible === false && offer.reason === 'not-configured') {
+    claim.disabled = true;
+    err.textContent = 'This offer is not available yet. Email hello@accessbell.co if you need help.';
+    err.hidden = false;
+  }
+  return box;
+}
+
 function showTokenForm(message) {
   mount.replaceChildren();
   const card = document.createElement('div');
@@ -254,7 +333,7 @@ function showReport(data) {
   printBtn.addEventListener('click', () => window.print());
   actions.append(printBtn);
   card.append(actions);
-  card.append(monitorOffer(data.hostname));
+  card.append(data.product === 'domain_audit' ? auditProOffer(data) : monitorOffer(data.hostname));
   card.append(text('p', 'This report records automated findings. Some checks need a person, and no tool can guarantee legal compliance on its own. See our disclaimer.', 'scan-cta-note'));
   // The mount still holds "Loading your report…". Replace it, or the page looks stuck.
   mount.replaceChildren();

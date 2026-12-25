@@ -64,6 +64,7 @@ test('showReport removes the loading placeholder', async () => {
           score: 70,
           scannedAt: '2026-11-19T00:00:00.000Z',
         },
+        proOffer: { eligible: true, claimed: false, subscribed: false },
       }),
       { status: 200, headers: { 'content-type': 'application/json' } },
     );
@@ -76,8 +77,9 @@ test('showReport removes the loading placeholder', async () => {
   assert.equal(mount.children[0].className, 'results-card scan-result');
   assert.match(dumped, /Domain Audit: nosh-flow-admin\.base44\.app/);
   assert.doesNotMatch(dumped, /Loading your report/);
-  // Paid buyers get a trial link prefilled with the site in this report.
-  assert.match(dumped, /\/app\/signup\?domain=nosh-flow-admin\.base44\.app/);
-  assert.match(dumped, /Start 3-day free trial for nosh-flow-admin\.base44\.app/);
-  assert.match(dumped, /no charge until the trial ends/);
+  // Paid Domain Audit buyers get the included first month of Pro.
+  assert.match(dumped, /Your first month of AccessBell Pro is included/);
+  assert.match(dumped, /Claim your first month of Pro/);
+  assert.match(dumped, /30 days free, then \$29\/mo/);
+  assert.doesNotMatch(dumped, /Start 3-day free trial/);
 });

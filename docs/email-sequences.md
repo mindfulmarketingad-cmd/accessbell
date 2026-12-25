@@ -21,7 +21,7 @@ its schedule; every sequence email carries an opt-out line
 |---|---|---|---|
 | Scan follow-up | `app.scan_leads` rows | Visitor left an email after a free scan | Once per lead, on the ops schedule |
 | Abandoned checkout | `app.one_time_purchases` rows stuck pending | 24 hours after checkout started | Once per purchase (`reminder_sent_at` is set after sending; see `sendAbandonedCheckoutReminders` in `server/app/one-time.js`) |
-| Audit-to-Pro upsell | Buyers of a delivered Domain Audit | After the audit report is delivered | Once per buyer, on the ops schedule |
+| Audit-to-Pro upsell | Buyers of a delivered Domain Audit | 7 days after the audit report is delivered | Once per audit (`upsell_sent_at`). Skips buyers who already claimed the included first month of Pro or who already have Pro. |
 
 Open items for the ops job: scan follow-up and upsell sends are not yet
 tracked in Supabase (the abandoned-checkout sweep is, via
