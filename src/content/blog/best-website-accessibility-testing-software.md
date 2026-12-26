@@ -3,19 +3,21 @@ title: 'Best Web Accessibility Software: 6 Accessibility Testing Software Tools 
 seoTitle: 'Best Web Accessibility Software: 6 Testing Tools Compared'
 description: 'Best web accessibility software in 2026: AccessBell, axe DevTools, BrowserStack, WAVE, Pope Tech and Siteimprove compared on features, pricing and limits.'
 pubDate: 2026-10-01
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 category: 'Comparisons'
 contributors:
   - author: joseph-edwards
     role: Author
 history:
+  - date: 2026-12-26
+    note: 'Pointed the Siteimprove section at the new Siteimprove accessibility alternative guide, which covers quote-only Siteimprove pricing without repeating unverified dollar estimates.'
   - date: 2026-12-23
     note: 'Added BrowserStack Accessibility Testing as a sponsored #3 placement. WAVE, Pope Tech and Siteimprove move down one place. Comparison tables, the at-a-glance graphic and ranking numbers now cover six tools. BrowserStack copy and the outbound URL are placeholders pending the sponsor''s final preferred URL and talking points.'
   - date: 2026-12-14
     note: 'Retitled around web accessibility software, rewrote the introduction, and added two sections: the types of web accessibility software (testing tools vs. overlays vs. audits) and what web accessibility software costs. Rechecked Pope Tech pricing on its pricing page (unchanged) and noted its PDF scanning add-on. Added two FAQs.'
   - date: 2026-10-01
     note: 'First published. Prices checked against each vendor''s pricing page where one is published, otherwise against independent estimates, as of September 2026.'
-related: ['we-tested-10-accessibility-checker-tools', 'automated-vs-manual-accessibility-testing', 'best-ada-compliance-software-for-small-businesses']
+related: ['we-tested-10-accessibility-checker-tools', 'siteimprove-alternative', 'best-ada-compliance-software-for-small-businesses']
 faqs:
   - q: 'What is web accessibility software?'
     a: 'Web accessibility software is any tool that helps make a website usable by people with disabilities. The main kind is accessibility testing software, which checks your pages against WCAG and shows what to fix: browser extensions such as WAVE and axe DevTools, testing suites such as BrowserStack Accessibility Testing, and site-wide platforms such as AccessBell, Pope Tech and Siteimprove. Overlay widgets are sold under the same name but change the page in the visitor''s browser instead of fixing the source code.'
@@ -140,7 +142,7 @@ Pope Tech runs the WAVE engine across your whole site, adds scheduled scans, das
 
 Siteimprove bundles accessibility testing with SEO, content quality, analytics and policy tools in one platform for large organizations with many sites and editors.
 
-- **Pricing:** not published. Independent estimates put small accessibility-only contracts around $11,000 per year. See our [Siteimprove alternative](/comparisons/siteimprove-vs-accessbell) comparison.
+- **Pricing:** not published. Siteimprove sells by custom enterprise quote. See our [Siteimprove accessibility alternative](/blog/siteimprove-alternative) guide and the [Siteimprove vs. AccessBell](/comparisons/siteimprove-vs-accessbell) comparison.
 - **Free resources:** a free browser extension, guides and webinars.
 - **Watch out for:** enterprise contracts and a demo-led sales process. Small teams usually pay for modules they do not use.
 
@@ -167,7 +169,7 @@ Siteimprove bundles accessibility testing with SEO, content quality, analytics a
 | BrowserStack | Free, 5 pages | Not published, quoted by sales | Quote |
 | WAVE | Free extension | API by credits | Usage |
 | Pope Tech | Free, 25 pages | From $25/month, billed annually | Pages |
-| Siteimprove | Demo | Not published, often $11,000+/year | Quote |
+| Siteimprove | Demo | Not published, custom enterprise quote | Quote |
 
 ## Website Accessibility Testing Software Compared: Free Resources
 
