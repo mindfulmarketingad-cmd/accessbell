@@ -177,12 +177,12 @@ export const COMPARISONS: Comparison[] = [
     name: 'accessiBe',
     kind: 'Overlay widget',
     summary: 'accessiBe’s accessWidget changes your page in the visitor’s browser and is priced by traffic. AccessBell finds issues in your code and documents every fix for a flat price.',
-    description: 'accessiBe vs AccessBell: accessiBe pricing from $59/month by traffic, the $1 million FTC order, and alternatives that fix code, for $29 per domain or a $79 audit.',
-    seoTitle: 'accessiBe vs AccessBell: Pricing, FTC Order and Alternatives',
+    description: 'accessiBe vs AccessBell: accessiBe pricing from $59/month, a free WCAG scan, a $79 Domain Audit and $29/mo monitoring that shows the code to fix.',
+    seoTitle: 'accessiBe Pricing vs AccessBell: Free Scan, $79 Audit, $29/mo',
     intro: [
-      'accessiBe is best known for accessWidget, an AI-powered overlay that adjusts your page in the visitor’s browser and adds a toolbar, with accessiBe pricing set by your monthly traffic. AccessBell takes the opposite approach: it tests your pages, shows the failing code with a corrected example so it can be fixed at the source, and keeps dated evidence of your work. If you are weighing accessiBe alternatives, this page compares the price, the FTC order and what each one changes on your site.',
+      'accessiBe is best known for accessWidget, an AI-powered overlay that adjusts your page in the visitor’s browser and adds a toolbar, with accessiBe pricing set by your monthly traffic. AccessBell takes the opposite approach: it tests your pages with a free WCAG scan, shows the failing code with a corrected example so it can be fixed at the source, and keeps dated evidence of your work. If you are weighing accessiBe alternatives, this page compares accessiBe pricing, an accessibility checker versus the overlay, the FTC order and what each product changes on your site. Start with the [free WCAG 2.1 AA checker](/tools/wcag-2-1-aa-checker), the [accessiBe alternatives guide](/blog/5-accessibe-alternatives) or [accessibility overlay lawsuits](/blog/accessibility-overlay-lawsuits).',
     ],
-    short: 'accessiBe sells an AI overlay priced by traffic, and was ordered by the FTC to pay $1 million over its compliance claims. AccessBell is not an overlay: it shows the code to fix, monitors 500 URLs per domain daily and documents every fix, for $29 per domain.',
+    short: 'accessiBe sells an AI overlay priced by traffic, and was ordered by the FTC to pay $1 million over its compliance claims. AccessBell is not an overlay: a free scan tests one page, a $79 Domain Audit covers up to 500 pages with no subscription, and Pro monitors 500 URLs per domain daily for $29.',
     cells: {
       price: 'From $59/month or $490/year (Micro plan, up to 5,000 monthly visits)',
       free: 'Free scan',
@@ -194,14 +194,21 @@ export const COMPARISONS: Comparison[] = [
     differences: [
       { h: 'An overlay vs fixing the code', text: 'A widget runs on top of your page and cannot rebuild missing labels, headings or keyboard support in the code. AccessBell shows exactly what to change in your code, then confirms the fix on the next scan.' },
       { h: 'The FTC order', text: 'In 2025 the FTC finalized an order requiring accessiBe to pay $1 million over claims that its product could make any website WCAG compliant. AccessBell does not claim any tool can make a site compliant on its own.' },
-      { h: 'Price that does not grow with traffic', text: 'accessiBe’s widget price rises with monthly visits. AccessBell is $29 per domain per month whatever your traffic.' },
+      { h: 'Price that does not grow with traffic', text: 'accessiBe’s widget price rises with monthly visits. AccessBell is $29 per domain per month whatever your traffic, or a $79 Domain Audit with no subscription. A free one-page scan needs no account.' },
     ],
     background: [
       {
         h: 'accessiBe Pricing in 2026',
         paras: [
-          'The [accessWidget pricing page](https://accessibe.com/pricing/accesswidget) (checked December 15, 2026) lists four plans priced by traffic. accessiBe says it uses Similarweb to estimate your average monthly visits over the past six months. Micro is $59 a month or $490 a year for up to 5,000 visits a month. Growth is $179 a month or $1,490 a year for up to 30,000 visits. Scale is $479 a month or $3,990 a year for up to 100,000 visits and adds yearly manual testing. Enterprise, above 100,000 visits, is a custom quote. Subdomains need their own plans.',
-          'AccessBell Pro is $29 per domain per month or $199 per year whatever your traffic, after a 3-day free trial, and monitors up to 500 URLs per domain. If you want a one-time answer before any subscription, the [$79 Domain Audit](/solutions/domain-audit) crawls up to 500 pages once and lists every automated issue with the fix. A [Page Report](/solutions/page-report) is $19 for one page.',
+          'The [accessWidget pricing page](https://accessibe.com/pricing/accesswidget) (checked December 25, 2026) lists four plans priced by traffic. accessiBe says it uses Similarweb to estimate your average monthly visits over the past six months. Micro is $59 a month or $490 a year for up to 5,000 visits a month. Growth is $179 a month or $1,490 a year for up to 30,000 visits. Scale is $479 a month or $3,990 a year for up to 100,000 visits and adds yearly manual testing. Enterprise, above 100,000 visits, is a custom quote. Subdomains need their own plans.',
+          'AccessBell Pro is $29 per domain per month or $199 per year whatever your traffic, after a 3-day free trial, and monitors up to 500 URLs per domain. The free scan tests one public page with no account. If you want a one-time answer before any subscription, the [$79 Domain Audit](/solutions/domain-audit) crawls up to 500 pages once and lists every automated issue with the fix. A [Page Report](/solutions/page-report) is $19 for one page. Current AccessBell plans are on [pricing](/pricing).',
+        ],
+      },
+      {
+        h: 'Accessibility Checker vs accessiBe',
+        paras: [
+          'An accessibility checker tests a page and reports what failed. accessiBe’s accessWidget is an overlay: it adjusts the page in the visitor’s browser. Those are different jobs. AccessBell’s [free WCAG 2.1 AA checker](/tools/wcag-2-1-aa-checker) is a checker. It lists automated issues on one public page, mapped to WCAG, with no account and no widget install. A clean automated report is not a conformance claim; a person still tests key tasks with a keyboard.',
+          'If you need the whole site once, the [$79 Domain Audit](/solutions/domain-audit) crawls up to 500 pages. If the site keeps changing, Pro monitoring rescans up to 500 URLs per domain daily.',
         ],
       },
       {
@@ -214,7 +221,7 @@ export const COMPARISONS: Comparison[] = [
       {
         h: 'What the FTC Found',
         paras: [
-          'In January 2025 the [FTC announced a $1 million settlement](https://www.ftc.gov/news-events/news/press-releases/2025/04/ftc-approves-final-order-requiring-accessibe-pay-1-million) with accessiBe. Its complaint said accessiBe marketed accessWidget as able to make websites comply with WCAG 2.1 AA automatically, when the widget failed to make basic components such as menus, form fields and image descriptions accessible. The FTC also found that accessiBe published paid endorsements formatted to look like independent reviews. The order became final in April 2025.',
+          'On April 21, 2025 the FTC issued a [Decision and Order](https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf) in the matter of accessiBe (Docket No. C-4817) requiring accessiBe to pay $1,000,000. The order bars accessiBe from claiming, without competent and reliable evidence, that its products can make any website compliant with WCAG, or keep it compliant over time as content changes. accessiBe neither admitted nor denied the allegations. The earlier FTC press-release URL for this order now returns not found.',
           'The [Overlay Fact Sheet](https://overlayfactsheet.com/en/), signed by more than 1,000 accessibility professionals, names accessiBe among overlay vendors whose products it says can interfere with screen readers and keyboard use rather than fixing the underlying problems.',
         ],
       },
@@ -226,21 +233,22 @@ export const COMPARISONS: Comparison[] = [
       },
     ],
     chooseThem: ['You want a visitor toolbar and accept the limits of an overlay.'],
-    chooseUs: ['You want issues fixed in your code, with the fix shown.', 'You want a price that does not rise with traffic.', 'You want dated evidence of testing and fixes.'],
+    chooseUs: ['You want issues fixed in your code, with the fix shown.', 'You want a price that does not rise with traffic.', 'You want a free scan, a $79 one-time Domain Audit, or daily monitoring.', 'You want dated evidence of testing and fixes.'],
     faqs: [
       { q: 'Does accessiBe make a website ADA compliant?', a: 'No tool can on its own. The FTC ordered accessiBe to pay $1 million in 2025 over claims that its widget could make any website WCAG compliant, and sites using overlays have continued to be sued.' },
-      { q: 'How much does accessiBe cost compared with AccessBell?', a: 'accessiBe’s accessWidget starts at $59 a month or $490 a year for up to 5,000 monthly visits and rises with traffic: $179 a month for up to 30,000 visits and $479 a month for up to 100,000 (pricing page checked December 15, 2026). AccessBell is $29 per domain per month or $199 per year, or a one-time $79 Domain Audit.' },
-      { q: 'What are the best accessiBe alternatives?', a: 'It depends on what you want changed. Another overlay, such as UserWay or AudioEye, works the same way as accessWidget. A testing and monitoring tool such as AccessBell finds the issues in your code so they can be fixed at the source. A manual audit covers what automated tools cannot judge. Our accessiBe alternatives guide compares five options.' },
+      { q: 'How much does accessiBe pricing cost compared with AccessBell?', a: 'accessiBe’s accessWidget starts at $59 a month or $490 a year for up to 5,000 monthly visits and rises with traffic: $179 a month for up to 30,000 visits and $479 a month for up to 100,000 (pricing page checked December 25, 2026). AccessBell’s free scan tests one page with no account. A Domain Audit is $79 one time for up to 500 pages, with no subscription required. Pro is $29 per domain per month or $199 per year for daily monitoring.' },
+      { q: 'Is an accessibility checker the same as accessiBe?', a: 'No. An accessibility checker tests the page and reports what failed. accessiBe sells an overlay that adjusts the page in the visitor’s browser. AccessBell’s <a href="/tools/wcag-2-1-aa-checker">free WCAG 2.1 AA checker</a> lists automated issues on one public page. It does not install a widget. See the <a href="/blog/5-accessibe-alternatives">accessiBe alternatives guide</a> for scanners versus overlays.' },
+      { q: 'What are the best accessiBe alternatives?', a: 'It depends on what you want changed. Another overlay, such as UserWay or AudioEye, works the same way as accessWidget. A testing and monitoring tool such as AccessBell finds the issues in your code so they can be fixed at the source. A manual audit covers what automated tools cannot judge. Our <a href="/blog/5-accessibe-alternatives">accessiBe alternatives guide</a> compares five options. Lawsuit counts for sites that already run a widget are in <a href="/blog/accessibility-overlay-lawsuits">accessibility overlay lawsuits</a>.' },
       { q: 'Is accessiBe the same as UserWay?', a: 'No. They are different companies, but both sell a widget that runs in the visitor’s browser on top of your page. See UserWay vs. AccessBell for how UserWay’s pricing and features compare.' },
-      { q: 'How do I switch from accessiBe to AccessBell?', a: 'Run a free AccessBell scan with the widget removed to see what your code still fails, fix the critical issues first, then monitor the whole domain with a 3-day free trial.' },
+      { q: 'How do I switch from accessiBe to AccessBell?', a: 'Run a free AccessBell scan or a $79 Domain Audit, preferably with the widget off, so you can see what your code still fails. Remove the overlay script, fix the critical issues in the source, then monitor the whole domain with a 3-day free trial. If a demand letter is open, ask your lawyer before you change the site.' },
     ],
     sources: [
       { label: 'accessiBe: accessWidget pricing', href: 'https://accessibe.com/pricing/accesswidget' },
-      { label: 'FTC: final order requiring accessiBe to pay $1 million', href: 'https://www.ftc.gov/news-events/news/press-releases/2025/04/ftc-approves-final-order-requiring-accessibe-pay-1-million' },
+      { label: 'FTC Decision and Order, Docket No. C-4817 (April 21, 2025)', href: 'https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf' },
       OVERLAY_FACT_SHEET,
     ],
     related: ['5-accessibe-alternatives', 'accessibility-overlay-lawsuits', 'ada-website-accessibility'],
-    checked: '2026-12-15',
+    checked: '2026-12-25',
   },
   {
     slug: 'userway-vs-accessbell',
