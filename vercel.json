@@ -239,11 +239,6 @@
       "permanent": true
     },
     {
-      "source": "/blog/siteimprove-alternative",
-      "destination": "/comparisons/siteimprove-vs-accessbell",
-      "permanent": true
-    },
-    {
       "source": "/comparison",
       "destination": "/comparisons",
       "permanent": true

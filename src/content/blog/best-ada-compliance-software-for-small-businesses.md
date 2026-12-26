@@ -3,17 +3,19 @@ title: '5 Best ADA Compliance Software for Small Businesses (Updated 2026)'
 seoTitle: 'ADA Compliance Software for Small Business, 2026'
 description: 'ADA compliance software for small businesses in 2026: what accessibility compliance software checks, how to choose a tool, and five options compared by price.'
 pubDate: 2026-10-01
-updatedDate: 2026-12-11
+updatedDate: 2026-12-26
 category: 'Comparisons'
 contributors:
   - author: joseph-edwards
     role: Author
 history:
+  - date: 2026-12-26
+    note: 'Added a link to the Siteimprove accessibility alternative and pricing guide for teams comparing enterprise suites with published-price ADA compliance software.'
   - date: 2026-12-11
     note: 'Retitled the title tag around ADA compliance software, added a section on what accessibility compliance software and rule-checking software do (W3C evaluation tools, WCAG-EM, ADA.gov), expanded the how-to-choose checklist, and added two FAQs. accessiBe price rechecked on accessibe.com ($490/year for up to 5,000 visits) and the FTC order checked against the April 21, 2025 Decision and Order, Docket C-4817, $1,000,000. AccessibilityChecker.org Lite rechecked at $69 per domain per month billed annually for 25 URLs. UserWay and AudioEye dollar figures were not on a vendor pricing page we could read on this date, so those lines stay as of September 2026. The at-a-glance graphic was left as published because no starting price in it changed.'
   - date: 2026-10-01
     note: 'First published. Prices checked against each vendor''s pricing page where one is published, otherwise against software directories such as Capterra, as of September 2026. Lawsuit figures from Seyfarth Shaw and UsableNet''s 2025 reports.'
-related: ['digital-accessibility-platforms', '5-accessibe-alternatives', 'ada-website-compliance-guide']
+related: ['digital-accessibility-platforms', 'siteimprove-alternative', 'ada-website-compliance-guide']
 faqs:
   - q: 'What is the best ADA compliance software for small businesses?'
     a: 'For most small businesses, AccessBell is the best fit: it monitors up to 500 pages per domain against WCAG, shows the exact code to fix, checks PDFs and keeps dated evidence of your work in its Compliance Vault, for a flat $29 per domain per month or $199 per year. Overlay widgets cost as much or more and do not fix your code.'
@@ -193,7 +195,7 @@ Use this checklist before you pay for ADA compliance software. It works on any t
 
 [Scan one public page free](/#scan). No account. For the rest of the site, a [Domain Audit](/solutions/domain-audit) is $79 one time for up to 500 pages, with every automated issue, its fix, and a PDF evidence pack. It is an automated report, not a law-firm audit and not a promise of compliance. To keep the site checked, [start a 3-day free trial](/app/signup) of Pro, then $29 per domain per month or $199 per year. A card is added at checkout, and you are not charged until the trial ends.
 
-Need expert audits as well? See our comparison of [digital accessibility platforms with ongoing monitoring and audits](/blog/digital-accessibility-platforms), or compare the [best website accessibility testing software](/blog/best-website-accessibility-testing-software) for development teams.
+Need expert audits as well? See our comparison of [digital accessibility platforms with ongoing monitoring and audits](/blog/digital-accessibility-platforms), or compare the [best website accessibility testing software](/blog/best-website-accessibility-testing-software) for development teams. If you are leaving a quote-only suite, the [Siteimprove accessibility alternative](/blog/siteimprove-alternative) guide covers Siteimprove pricing and the options that publish a price.
 
 Not sure where to start? If the store runs on WooCommerce, work through the [WooCommerce accessibility checklist](/resources/woocommerce-accessibility-checklist). Or scan with the [Shopify accessibility checker](/platforms/shopify/accessibility-checker), [WooCommerce accessibility checker](/platforms/woocommerce/accessibility-checker), [Wix accessibility checker](/platforms/wix/accessibility-checker), or [Squarespace accessibility checker](/platforms/squarespace/accessibility-checker), or see [every platform checker](/platforms).
 
