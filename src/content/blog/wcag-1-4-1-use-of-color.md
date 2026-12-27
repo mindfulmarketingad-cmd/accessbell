@@ -1,17 +1,24 @@
 ---
-title: 'WCAG 1.4.1 Use of Color Explained in Plain English'
-seoTitle: 'WCAG 1.4.1 Use of Color Explained'
-description: 'WCAG 1.4.1 Use of Color explained simply: why color cannot be the only cue, fixes for links, forms, charts and status icons, and how to test your pages.'
+title: 'WCAG 1.4.1 Use of Color: Color Cannot Be the Only Cue'
+seoTitle: 'WCAG 1.4.1 Use of Color: Not Color Alone'
+description: 'WCAG 1.4.1 Use of Color says color cannot be the only way information is shown. Add text, icons or underlines. WCAG 2.1 and 2.2, Level A.'
 pubDate: 2026-09-29
+updatedDate: 2026-12-27
 category: 'WCAG Codes Explained'
 contributors:
   - author: anton-stewart
     role: Author
 history:
+  - date: 2026-12-27
+    note: 'Retitled so the snippet states the 1.4.1 rule: color cannot be the only visual cue. Added a quick-answer box, two FAQs, and links to the contrast checker, chart color checker and free scan. Checked against the W3C WCAG 2.2 Recommendation.'
   - date: 2026-09-29
     note: 'First published. Checked against the W3C WCAG 2.2 Recommendation and the Understanding document for 1.4.1 Use of Color.'
 related: ['wcag-1-1-1-non-text-content', 'we-tested-10-accessibility-checker-tools', 'wcag-2-aa-checklist']
 faqs:
+  - q: 'What does WCAG 1.4.1 Use of Color require?'
+    a: 'Color cannot be the only visual means of conveying information, indicating an action, prompting a response, or distinguishing a visual element. Keep the color and add a second cue, such as text, an icon, a pattern or an underline. The rule is Level A in WCAG 2.0, 2.1 and 2.2.'
+  - q: 'How do I test WCAG 1.4.1 Use of Color on my site?'
+    a: 'View the page in grayscale and look for meaning that disappears: required fields, errors, links, chart series and status dots. AccessBell can flag some links that differ from surrounding text only by color. Most other color-only problems need a person. Run a free scan, then check the rest by hand. For palettes, use the chart color checker and the contrast checker.'
   - q: 'What level is WCAG 1.4.1 Use of Color?'
     a: 'Level A, the most basic level. It has been part of WCAG since version 2.0, so it applies to every site that aims for WCAG 2.0, 2.1 or 2.2.'
   - q: 'Does 1.4.1 Use of Color mean I cannot use color?'
@@ -22,7 +29,17 @@ faqs:
     a: '1.4.1 Use of Color is about whether color is the only cue. 1.4.3 Contrast (Minimum) is about whether text is dark or light enough against its background to read. A page can pass one and fail the other.'
 ---
 
-**1.4.1 Use of Color** is the WCAG success criterion that says color can never be the only way you show information. A red border on its own does not tell everyone a field has an error. A green dot on its own does not tell everyone a service is online. This guide explains WCAG 1.4.1 Use of Color in plain English, with fixes for links, forms, charts and status indicators, and how to test your pages.
+**WCAG 1.4.1 Use of Color** is the success criterion that says color can never be the only way you show information. A red border on its own does not tell everyone a field has an error. A green dot on its own does not tell everyone a service is online. This guide explains WCAG 1.4.1 Use of Color in plain English, with fixes for links, forms, charts and status indicators, and how to test your pages.
+
+<aside class="key-facts" aria-labelledby="use-of-color-quick-answer">
+<h2 id="use-of-color-quick-answer">Quick answer: WCAG 1.4.1 Use of Color</h2>
+<p><small>WCAG 2.1 and WCAG 2.2, Level A. Official source: <a href="https://www.w3.org/TR/WCAG22/#use-of-color">W3C WCAG 2.2, 1.4.1 Use of Color</a>.</small></p>
+<ul>
+<li><strong>The rule:</strong> color is not used as the only visual means of conveying information, indicating an action, prompting a response, or distinguishing a visual element.</li>
+<li><strong>The fix:</strong> keep the color and add text, an icon, a pattern, a shape or an underline.</li>
+<li><strong>Check a page:</strong> <a href="#check-your-site">scan one public page free</a>, measure link and text colors with the <a href="/tools/contrast-checker">contrast checker</a>, and test chart palettes with the <a href="/tools/chart-color-checker">chart color checker</a>.</li>
+</ul>
+</aside>
 
 > **The official wording:** "Color is not used as the only visual means of conveying information, indicating an action, prompting a response, or distinguishing a visual element." ([W3C, WCAG 2.2](https://www.w3.org/TR/WCAG22/#use-of-color))
 
@@ -140,4 +157,4 @@ For a quick reference, see our [1.4.1 Use of Color page](/wcag/1-4-1-use-of-colo
 - [1.4.11 Non-text Contrast](/wcag/1-4-11-non-text-contrast): icons, borders and chart parts have enough contrast.
 - [1.3.3 Sensory Characteristics](/wcag/1-3-3-sensory-characteristics): instructions do not rely only on shape, color, size or position.
 
-Want to find color-only links and low-contrast text automatically? [Run a free WCAG scan](/#scan) of any page, then check the rest by hand in grayscale.
+Want to find color-only links and low-contrast text automatically? [Run a free WCAG scan](/#scan) of any page, then check the rest by hand in grayscale. Measure a color pair with the [WCAG color contrast checker](/tools/contrast-checker), and test a chart palette with the [chart color checker](/tools/chart-color-checker). Color-only failures often sit in shared templates, so they repeat on every page: a [$79 Domain Audit](/solutions/domain-audit) tests up to 500 pages once. Paid Domain Audit buyers can claim the first month of AccessBell Pro.

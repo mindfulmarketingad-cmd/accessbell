@@ -136,6 +136,8 @@ Automated scans catch only part of WCAG, so a keyboard and screen reader check b
 | Travel and hospitality | Room search, booking, accessible-room details | [Hotel accessibility checker](/industries/hotels) |
 | Professional services | Contact, intake, document upload | [Law firm accessibility](/industries/law-firms) |
 
+Choosing a tool after the scan? See the [best website accessibility software for small businesses](/blog/best-ada-compliance-software-for-small-businesses), with a pick by business type.
+
 ## Small Businesses and Big Brands Are Both Targets
 
 Most defendants are not household names. In 2025, 64% of the companies sued had under $25 million in annual revenue, according to UsableNet. In the first half of 2026, UsableNet moved to a $50 million cutoff: 68% of suits were against companies below it, 22% against companies between $50 million and $1 billion, and 10% against companies above $1 billion.
