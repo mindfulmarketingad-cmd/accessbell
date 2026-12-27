@@ -1,24 +1,30 @@
 ---
-title: 'WCAG 1.4.3 Contrast (Minimum) Explained in Plain English'
-seoTitle: 'WCAG Contrast Ratio: 1.4.3 Minimum (4.5:1 and 3:1)'
-description: 'WCAG 1.4.3 Contrast (Minimum) in plain English: the 4.5:1 and 3:1 contrast ratios, what counts as large text, exceptions, how to fix colors and check them free.'
+title: 'WCAG 1.4.3 Contrast Minimum: 4.5:1 and 3:1'
+seoTitle: 'WCAG 2.1 & 2.2 Contrast: 4.5:1 and 3:1'
+description: 'WCAG 1.4.3 contrast minimum in WCAG 2.1 and 2.2: 4.5:1 for normal text and 3:1 for large text (18pt or 14pt bold). Check colors free.'
 pubDate: 2026-09-29
-updatedDate: 2026-12-10
+updatedDate: 2026-12-27
 category: 'WCAG Codes Explained'
 contributors:
   - author: anton-stewart
     role: Author
 history:
+  - date: 2026-12-27
+    note: 'Retitled so the snippet states the WCAG 2.1 and 2.2 contrast minimum: 4.5:1 for normal text and 3:1 for large text (18 point, or 14 point bold). Added a quick-answer box, FAQs that match official-ratio searches, and links to the contrast checker and free scan. Ratios rechecked against the W3C WCAG 2.2 Recommendation.'
   - date: 2026-12-10
     note: 'Retitled and rewritten meta description around the contrast ratio search, added a quick-answer table and two FAQs, and linked the free contrast checker and scan. Ratios and large-text sizes rechecked against the W3C WCAG 2.2 Recommendation.'
   - date: 2026-09-29
     note: 'First published. Checked against the W3C WCAG 2.2 Recommendation and the Understanding document for 1.4.3 Contrast (Minimum).'
 related: ['wcag-1-4-1-use-of-color', 'we-tested-10-accessibility-checker-tools', 'wcag-1-4-8-visual-presentation']
 faqs:
+  - q: 'What is the WCAG 2.2 contrast minimum for normal text and large text?'
+    a: 'WCAG 2.2 Level AA, success criterion 1.4.3 Contrast (Minimum), requires at least 4.5:1 for normal text and at least 3:1 for large text. Large text is at least 18 point, or at least 14 point bold. The same ratios are in WCAG 2.1. The official wording is in the W3C WCAG 2.2 Recommendation.'
+  - q: 'Is the WCAG 2.1 contrast minimum 4.5:1 for normal text?'
+    a: 'Yes. WCAG 2.1 Level AA uses the same 1.4.3 Contrast (Minimum) ratios as WCAG 2.2: 4.5:1 for normal text and 3:1 for large text. Large text means 18 point or larger, or 14 point bold or larger.'
   - q: 'What contrast ratio do I need to pass WCAG AA?'
     a: 'At least 4.5:1 for normal text and 3:1 for large text (18 point, about 24 CSS pixels, or 14 point bold, about 18.66 CSS pixels bold). Icons, input borders and chart elements have a separate 3:1 requirement under 1.4.11 Non-text Contrast.'
   - q: 'How do I check the contrast ratio of my colors?'
-    a: 'Enter the text color and background color in the free WCAG color contrast checker at /tools/contrast-checker, which shows the ratio and whether it passes for normal text, large text and UI components. To find failing text across a real page, run a free AccessBell scan.'
+    a: 'Enter the text color and background color in the free [WCAG color contrast checker](/tools/contrast-checker), which shows the ratio and whether it passes for normal text, large text and UI components. To find failing text across a real page, run a free AccessBell scan.'
   - q: 'What level is WCAG 1.4.3 Contrast (Minimum)?'
     a: 'Level AA. It has been part of WCAG since version 2.0, so it applies to every site that aims for WCAG 2.0, 2.1 or 2.2 Level AA, the level most accessibility laws point to.'
   - q: 'What contrast ratio does 1.4.3 Contrast (Minimum) require?'
@@ -29,9 +35,17 @@ faqs:
     a: 'No. Text in a logo or brand name, text on inactive (disabled) controls, purely decorative text and text that is part of a picture with other significant content have no contrast requirement under 1.4.3 Contrast (Minimum).'
 ---
 
-**1.4.3 Contrast (Minimum)** is the WCAG success criterion that makes sure text stands out clearly from its background. Normal text needs a contrast ratio of at least **4.5:1**, and large text at least **3:1**. Light gray text on white, white text on a pale photo and faint placeholder text are among the most common accessibility failures on the web. This guide explains WCAG 1.4.3 Contrast (Minimum) in plain English: the ratios, what counts as large text, the exceptions, how to fix low contrast and how to test your colors.
+**WCAG 1.4.3 Contrast Minimum** is the success criterion that makes sure text stands out clearly from its background. In WCAG 2.1 and WCAG 2.2, normal text needs a contrast ratio of at least **4.5:1**, and large text at least **3:1**. Light gray text on white, white text on a pale photo and faint placeholder text are among the most common accessibility failures on the web. This guide explains WCAG 1.4.3 Contrast Minimum in plain English: the ratios, what counts as large text, the exceptions, how to fix low contrast and how to test your colors.
 
-**Quick answer:** to pass WCAG 2.2 Level AA, text needs a contrast ratio of at least 4.5:1 against its background, or 3:1 if it is large text.
+<aside class="key-facts" aria-labelledby="contrast-quick-answer">
+<h2 id="contrast-quick-answer">Quick answer: WCAG 1.4.3 contrast minimum</h2>
+<p><small>WCAG 2.1 and WCAG 2.2, Level AA. Official source: <a href="https://www.w3.org/TR/WCAG22/#contrast-minimum">W3C WCAG 2.2, 1.4.3 Contrast (Minimum)</a>.</small></p>
+<ul>
+<li><strong>Normal text:</strong> at least <strong>4.5:1</strong> against its background.</li>
+<li><strong>Large text:</strong> at least <strong>3:1</strong>. Large text means at least <strong>18 point</strong> (about 24 CSS pixels), or at least <strong>14 point bold</strong> (about 18.66 CSS pixels bold).</li>
+<li><strong>Check a pair:</strong> use the free <a href="/tools/contrast-checker">WCAG color contrast checker</a>, or <a href="#check-your-site">scan a live page</a>.</li>
+</ul>
+</aside>
 
 | Text | Minimum ratio (Level AA) | Example that passes |
 | --- | --- | --- |
