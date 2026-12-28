@@ -176,7 +176,7 @@ const schema = [
             <a class="res-card" href={industryPath(ind)}>
               <span class="res-card-text">
                 <small>Free Tool</small>
-                <strong>{ind.name} Accessibility Checker</strong>
+                <strong>{ind.h1 ?? `${ind.name} Accessibility Checker`}</strong>
                 <span>{ind.lead}</span>
               </span>
               <Icon name="arrow" class="res-arrow" />

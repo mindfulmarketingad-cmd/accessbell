@@ -242,7 +242,7 @@ function scoreBlock(score) {
 }
 
 /** The homepage hides dollar amounts. Prices stay on /pricing and the checkout pages. */
-const showPrices = () => true;
+const showPrices = () => location.pathname !== '/';
 
 /** Four next steps, side by side, right after the issue summary. */
 function nextStepsStrip(trial, url, host, page) {
@@ -403,8 +403,8 @@ function riskPanel(urgent, url, trial) {
       { class: 'scan-risk-stats' },
       RISK_STATS.map((s) =>
         el('li', {}, [
-          el('strong', { text: s.value }),
-          el('span', { text: s.text }),
+          el('strong', { text: showPrices() ? s.value : s.value.replace(/\$[\d,]+(?:–\$[\d,]+)?\+?/g, 'See source') }),
+          el('span', { text: showPrices() ? s.text : s.text.replace('under $25 million', 'under 25 million dollars') }),
           el('a', { class: 'scan-risk-source', href: s.href, rel: 'noopener noreferrer', target: '_blank' }, [`Source: ${s.source}`, el('span', { class: 'visually-hidden', text: ' (opens in a new tab)' })]),
         ]),
       ),

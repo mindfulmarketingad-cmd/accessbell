@@ -5,11 +5,13 @@
 // The checkout needs an email and a domain (POST /api/one-time-checkout), so the CTA
 // goes to the purchase form at /solutions/domain-audit#buy instead of duplicating it.
 import { ONE_TIME, PLAN } from '../data/pricing';
+import { normalizePath } from '../config/site';
+const hidePrices = normalizePath(Astro.url.pathname) === '/';
 ---
 <div
   class="da-popup"
   role="dialog"
-  aria-label={`New: Domain Audit, $${ONE_TIME.domainAudit.price} one time`}
+  aria-label={hidePrices ? 'New: Domain Audit, one time' : `New: Domain Audit, $${ONE_TIME.domainAudit.price} one time`}
   data-da-popup
   data-cta-location="domain_audit_popup"
   hidden
@@ -17,9 +19,9 @@ import { ONE_TIME, PLAN } from '../data/pricing';
   <button type="button" class="da-popup-close" aria-label="Close the Domain Audit offer" data-da-popup-close>
     <span aria-hidden="true">×</span>
   </button>
-  <p class="da-popup-title"><span class="da-popup-badge">New</span> Domain Audit: ${ONE_TIME.domainAudit.price}, one time</p>
+  <p class="da-popup-title"><span class="da-popup-badge">New</span> {hidePrices ? 'Domain Audit, one time' : `Domain Audit: $${ONE_TIME.domainAudit.price}, one time`}</p>
   <p class="da-popup-desc">Up to {PLAN.urlsPerDomain} pages tested against WCAG 2.2 AA, with every issue, its fix, and a PDF evidence pack.</p>
-  <a class="btn btn-accent da-popup-cta" href={`${ONE_TIME.domainAudit.href}#buy`} data-da-popup-cta>Buy the Domain Audit — ${ONE_TIME.domainAudit.price}</a>
+  <a class="btn btn-accent da-popup-cta" href={`${ONE_TIME.domainAudit.href}#buy`} data-da-popup-cta>{hidePrices ? 'Buy the Domain Audit' : `Buy the Domain Audit — $${ONE_TIME.domainAudit.price}`}</a>
 </div>
 
 <style>

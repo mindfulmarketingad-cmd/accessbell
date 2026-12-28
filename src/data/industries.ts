@@ -22,6 +22,17 @@ export type Industry = {
   guides?: { href: string; title: string; note: string }[];
   /** When this page's content was last reviewed. Defaults to the shared industry review date. */
   reviewed?: Date;
+  /** Optional H1. Defaults to "{name} Accessibility Checker". */
+  h1?: string;
+  /** Optional H2 overrides so a page can target a software or checker keyword. */
+  headings?: {
+    whatIs?: string;
+    commonIssues?: string;
+    fixing?: string;
+    faq?: string;
+  };
+  /** Optional comparison of scanner, overlay and one-time audit, aimed at "best software" queries. */
+  software?: { heading: string; paragraphs: string[] };
 };
 
 export const INDUSTRIES: Industry[] = [
@@ -380,6 +391,13 @@ export const INDUSTRIES: Industry[] = [
       { href: 'https://www.w3.org/TR/WCAG22/', label: 'W3C: Web Content Accessibility Guidelines (WCAG) 2.2' },
       { href: 'https://www.w3.org/WAI/WCAG22/Techniques/#pdf', label: 'W3C: PDF Techniques for WCAG 2.2' },
     ],
+    guides: [
+      {
+        href: '/industries/accounting-firms',
+        title: 'Accounting Firm Website Accessibility Software',
+        note: 'The same Title III clause that names a lawyer’s office also names the office of an accountant. Client portals, tax-form PDFs and appointment forms.',
+      },
+    ],
   },
   {
     slug: 'gyms',
@@ -423,6 +441,141 @@ export const INDUSTRIES: Industry[] = [
     sources: [
       { href: 'https://www.ada.gov/resources/web-guidance/', label: 'ADA.gov: Guidance on Web Accessibility and the ADA (March 18, 2022)' },
       { href: 'https://www.w3.org/TR/WCAG22/', label: 'W3C: Web Content Accessibility Guidelines (WCAG) 2.2' },
+    ],
+  },
+  {
+    slug: 'accounting-firms',
+    name: 'Accounting Firm',
+    seoTitle: 'Accounting Firm Website Accessibility Software & Checker',
+    description:
+      'Accounting firm website accessibility software and a free checker for client-portal logins, tax-form PDFs and appointment forms. Scan a page, then fix the code.',
+    h1: 'Accounting Firm Website Accessibility Software',
+    lead: 'Accounting firm website accessibility software should start with the pages a client actually uses: the contact or appointment form, tax-form PDFs, and the public path into a client portal. This free checker scans a public page for WCAG failures so a small accounting firm can fix the code, not cover it with a widget.',
+    stat: {
+      text: 'Title III of the ADA defines places of public accommodation to include the “office of an accountant or lawyer” when the operations of that office affect commerce. 42 U.S.C. § 12181(7)(F).',
+      href: 'https://www.law.cornell.edu/uscode/text/42/12181',
+      label: '42 U.S.C. § 12181(7)(F): the office of an accountant or lawyer is a public accommodation',
+    },
+    whatIs: [
+      'An accountant’s office is named in the same Title III clause as a lawyer’s office. If the firm’s operations affect commerce, that office is a public accommodation. The Department of Justice, in its March 18, 2022 web guidance, says the ADA applies to the goods, services, privileges and activities that public accommodations offer on the web. For an accounting firm, that includes the pages a client uses to book a meeting, send documents, download a tax form or sign in to a portal.',
+      'There is no Title III regulation that sets a technical standard for business websites. The Department of Justice says businesses have flexibility in how they comply, and it points to the Web Content Accessibility Guidelines (WCAG) as helpful guidance. The same guidance lists barriers that show up on firm sites: poor color contrast, images without text alternatives, forms without labels or error messages, and mouse-only navigation. AccessBell’s ADA preset tests WCAG 2.1 Level AA. The free scan on this page tests one public URL. A client portal behind a login is outside that public scan.',
+    ],
+    commonIssues: [
+      { title: 'Contact and appointment forms without labels', text: 'Name, phone, email and tax-year fields are frequently unlabeled, and an error such as “enter a phone number” is not announced. The Department of Justice web guidance calls out inaccessible online forms, including missing labels, unclear instructions and missing error indicators. WCAG 3.3.2 and 3.3.1 cover labels and error identification.' },
+      { title: 'Client portal and document-upload logins', text: 'Login, upload and message screens often have unlabeled fields and controls that only work with a mouse. WCAG 3.3.2 and 2.1.1 cover labels and keyboard access. A file-upload control with no accessible name is a WCAG 4.1.2 failure. The free scan tests one public URL, so a page that requires a login is outside that scan.' },
+      { title: 'Tax-form and organizer PDFs', text: 'Organizers, engagement letters and blank tax forms posted only as an untagged PDF have no reading order a screen reader can follow. The W3C PDF techniques for WCAG describe tags, a document title and text alternatives for figures. A scan of the HTML page does not open the file; check the PDF itself.' },
+      { title: 'Calendar and booking widgets', text: 'Appointment calendars built as clickable grids often have no keyboard support and no accessible name for each day, so a client cannot choose a time without a mouse. The web guidance names mouse-only navigation as a barrier. That is a WCAG 2.1.1 and 4.1.2 failure. A third-party booking widget adds its own markup, and the theme cannot fix code the widget owns.' },
+      { title: 'Staff photos and office images with no text alternative', text: 'Headshots and office photos with empty alt text tell a screen reader user nothing about the person or the office shown. The web guidance says people who are blind will not understand the content and purpose of an image when no text alternative is provided. WCAG 1.1.1 requires a text alternative for an image that conveys information.' },
+    ],
+    fixNotes: [
+      'Start with the contact and appointment path: labels, errors and the confirmation. A person who cannot submit the form cannot hire the firm.',
+      'Label every field in text, such as “Phone number” and “Tax year”, and make sure an error says what is wrong and how to fix it. Do not rely on placeholder text or a red border alone.',
+      'Publish tax forms and organizers as HTML or as a tagged PDF, and give the link a name that says it opens a PDF. Check a file with the free PDF accessibility checker.',
+      'Check booking widgets, portal logins and document-upload controls with the keyboard: Tab to each control, activate it with Enter or Space, and leave calendars and pop-ups with Escape.',
+      'Use the code example on an issue, such as a missing label or empty alt text, as the guide for the edit in your own templates. A guided fix suggestion does not change the site by itself and does not make the site conform to WCAG.',
+    ],
+    faqs: [
+      { q: 'Does the ADA apply to my accounting firm website?', a: 'If you operate an office of an accountant and your operations affect commerce, Title III of the ADA lists that office as a public accommodation in 42 U.S.C. § 12181(7)(F), in the same clause as the office of a lawyer. The Department of Justice web guidance says the ADA applies to the goods, services, privileges and activities public accommodations offer on the web, which includes online contact, appointment booking and client documents. There is no Title III regulation that names a technical standard for business websites. This is general information, not legal advice.' },
+      { q: 'What should accounting firm website accessibility software look at first?', a: 'The contact or appointment form, a public page that links tax-form PDFs, and any public page that leads to the client portal. Those are the pages a client needs in order to work with the firm. Run the free scan above on each public URL, then fix critical and serious issues before the rest of the site. A tax form posted as a PDF can be checked with the <a href="/tools/pdf-accessibility-checker">free PDF accessibility checker</a>. A client portal behind a login is not part of that public scan. <a href="/resources/help-center/domains/scan-staging-and-protected-sites">Pro can send custom HTTP headers</a> for staging sites and pages behind basic authentication or a login.' },
+      { q: 'Will an overlay make my accounting firm website compliant?', a: 'No. An overlay runs in the visitor’s browser and does not change the appointment form, portal login, document upload or PDF. Accounting firm website accessibility software that reports the failing markup lets the firm fix the code at the source. Guided fix suggestions can speed up specific edits, such as missing alt text and unnamed buttons. They do not make a site conform to WCAG on their own, and no tool can guarantee you will not be sued.' },
+      { q: 'Can I scan my accounting firm site for free?', a: 'Yes. The scan on this page is free and needs no account. It tests one public URL. For the whole site, use a <a href="/solutions/domain-audit">Domain Audit</a>. Current plan details are on <a href="/pricing">pricing</a>. Pair the automated scan with the <a href="/tools/wcag-2-1-aa-checker">WCAG 2.1 AA checker</a> when you want that preset on a single page.' },
+    ],
+    related: ['best-ada-compliance-software-for-small-businesses', 'ada-title-iii-law-for-businesses', 'wcag-3-3-2-labels-or-instructions', 'wcag-1-1-1-non-text-content'],
+    checkers: ['ada-compliance-checker', 'wcag-2-1-aa-checker'],
+    reviewed: new Date('2026-12-28'),
+    headings: {
+      whatIs: 'ADA rules for accounting firm website accessibility software',
+      commonIssues: 'Common issues accounting firm website accessibility software should flag',
+      fixing: 'How to fix what accounting firm website accessibility software finds',
+      faq: 'Accounting firm website accessibility software questions',
+    },
+    software: {
+      heading: 'Best website accessibility software for a small accounting firm',
+      paragraphs: [
+        'The best website accessibility software for a small accounting firm is a scanner that reports the failing code and then helps the firm change that code. An overlay restyles the page in the visitor’s browser and does not label a portal login, name an upload button or tag a tax-form PDF. A one-time audit can list issues on a given day; it does not keep checking after the next form or PDF is published.',
+        'AccessBell scans a public page for free, maps each automated finding to a WCAG success criterion, and shows the failing HTML with a suggested fix. For a full-site pass, use a <a href="/solutions/domain-audit">Domain Audit</a>. Ongoing monitoring and current plan details are on <a href="/pricing">pricing</a>. No scanner, overlay or audit can guarantee that a site is ADA compliant. Pair the automated report with a keyboard check of the contact form, the appointment calendar and the client-portal login.',
+        'Compare that approach with overlay widgets and with a one-time manual audit in the <a href="/blog/best-ada-compliance-software-for-small-businesses">best website accessibility software for small businesses</a> guide. The same Title III clause that covers this office also covers a <a href="/industries/law-firms">law firm</a>. Browse every <a href="/industries">industry accessibility checker</a> if you need a different sector.',
+      ],
+    },
+    sources: [
+      { href: 'https://www.ada.gov/resources/web-guidance/', label: 'ADA.gov: Guidance on Web Accessibility and the ADA (March 18, 2022)' },
+      { href: 'https://www.w3.org/TR/WCAG22/', label: 'W3C: Web Content Accessibility Guidelines (WCAG) 2.2' },
+      { href: 'https://www.w3.org/WAI/WCAG22/Techniques/#pdf', label: 'W3C: PDF Techniques for WCAG 2.2' },
+    ],
+    guides: [
+      { href: '/tools/pdf-accessibility-checker', title: 'Free PDF Accessibility Checker', note: 'Check a tax form, organizer or engagement letter posted as a PDF.' },
+      { href: '/tools/wcag-2-1-aa-checker', title: 'WCAG 2.1 AA Checker', note: 'The WCAG 2.1 Level AA scan used as the usual ADA website benchmark.' },
+      { href: '/solutions/domain-audit', title: 'Domain Audit', note: 'A one-time scan of up to 500 pages, with the failing code and a fix for each issue.' },
+      { href: '/blog/best-ada-compliance-software-for-small-businesses', title: 'Best website accessibility software for small businesses', note: 'Scanner, overlay and audit compared, with a pick by business type.' },
+      { href: '/industries/law-firms', title: 'Law Firm Accessibility Checker', note: 'The same Title III clause names the office of a lawyer. Intake forms, bios and booking pages.' },
+    ],
+  },
+  {
+    slug: 'bakeries',
+    name: 'Bakery',
+    seoTitle: 'Bakery Website Accessibility Software & Checker',
+    description:
+      'Bakery website accessibility software and a free checker for online ordering, picture menus, gift-card and catering forms. Scan a public page, then fix the code.',
+    h1: 'Bakery Website Accessibility Software',
+    lead: 'Bakery website accessibility software should start with the pages a customer uses to buy: online ordering, a menu posted as an image or PDF, and gift-card or catering forms. This free checker scans a public page for WCAG failures so a small bakery can fix the code, not cover it with a widget.',
+    stat: {
+      text: 'Title III of the ADA lists a “bakery, grocery store, clothing store, hardware store, shopping center, or other sales or rental establishment” as a public accommodation when its operations affect commerce. A bakery that also serves food or drink can fall under the separate clause for a restaurant, bar, or other establishment serving food or drink. 42 U.S.C. § 12181(7)(E) and (7)(B).',
+      href: 'https://www.law.cornell.edu/uscode/text/42/12181',
+      label: '42 U.S.C. § 12181(7)(E) and (7)(B): a bakery, and an establishment serving food or drink, are public accommodations',
+    },
+    whatIs: [
+      'A bakery is named in the ADA’s list of sales establishments. Title III treats that bakery as a public accommodation when its operations affect commerce. If the shop also serves food or drink, the statute’s food-and-drink clause can apply as well. The Department of Justice, in its March 18, 2022 web guidance, lists retail stores and food and drink establishments among businesses open to the public, and says the ADA applies to the goods, services and privileges those businesses offer on the web. For a bakery, that includes online ordering, menus, gift cards and catering inquiries.',
+      'There is no Title III regulation that sets a technical standard for business websites. The Department of Justice says businesses have flexibility in how they comply, and it points to the Web Content Accessibility Guidelines (WCAG) as helpful guidance. In Robles v. Domino’s Pizza, the Ninth Circuit held in 2019 that the ADA applied to Domino’s website and mobile app because they connected customers to the goods and services of its physical restaurants. A bakery site that takes an order or a catering request is offering those goods and services on the web. AccessBell’s ADA preset tests WCAG 2.1 Level AA.',
+    ],
+    commonIssues: [
+      { title: 'Menus posted as images or PDFs', text: 'A photo of the pastry case, or a PDF exported without tags, has no text alternative. Screen reader users cannot hear the items or the prices. WCAG 1.1.1 requires a text alternative for that content. The W3C PDF techniques describe tags, a document title and a reading order.' },
+      { title: 'Online ordering controls that need a mouse', text: 'Size, flavor and add-to-cart controls built as clickable boxes often have no accessible name and no keyboard support, so a customer cannot build an order without a mouse. That is a WCAG 2.1.1 and 4.1.2 failure.' },
+      { title: 'Gift-card and catering forms', text: 'Amount, pickup date and delivery fields are frequently unlabeled, and an error such as “choose a date” is not announced. The Department of Justice web guidance calls out inaccessible online forms. WCAG 3.3.2 and 3.3.1 cover labels and error identification.' },
+      { title: 'Daily specials shown only by color or low contrast', text: 'A red badge for sold out, or light gray text for allergens, fails people who cannot see that color or that faint type. WCAG 1.4.1 and 1.4.3 cover color and contrast.' },
+      { title: 'Embedded ordering, gift-card and chat widgets', text: 'Third-party ordering, gift-card, review and chat widgets add their own markup. One unlabeled button or focus trap in the widget is on every page that loads it, and the theme cannot fix code the widget owns.' },
+    ],
+    fixNotes: [
+      'Start with the pages that take an order, a gift-card purchase or a catering request. A customer who cannot read the menu or submit the form cannot buy from you.',
+      'Publish the menu as real text, or add a text alternative that includes the items and prices. Do not rely on a photo or an untagged PDF as the only menu. Check a PDF with the free PDF accessibility checker.',
+      'Label every gift-card and catering field in text, such as “Pickup date” and “Amount”, and make sure an error says what is wrong and how to fix it.',
+      'Name every ordering control in text, such as “Size: dozen” and “Add sourdough loaf”, and check the flow with the keyboard: Tab to each control, activate it with Enter or Space, and leave pop-ups with Escape.',
+      'Rescan after every theme, plugin or ordering-widget update. A new widget can add unlabeled buttons to every page overnight.',
+    ],
+    faqs: [
+      { q: 'Does the ADA apply to my bakery website?', a: 'If you operate a bakery and your operations affect commerce, Title III of the ADA lists a bakery as a public accommodation in 42 U.S.C. § 12181(7)(E). A bakery that also serves food or drink can fall under § 12181(7)(B) as well. The Department of Justice web guidance says the ADA applies to the goods and services those businesses offer on the web, which includes online ordering, menus and catering forms. There is no Title III regulation that names a technical standard for business websites. This is general information, not legal advice.' },
+      { q: 'What should bakery website accessibility software look at first?', a: 'The menu, the online ordering flow, and the gift-card or catering form. Those are the pages a customer needs in order to buy. Run the free scan above on each public URL, then fix critical and serious issues before the rest of the site. A menu posted as a PDF can be checked with the <a href="/tools/pdf-accessibility-checker">free PDF accessibility checker</a>.' },
+      { q: 'Will an overlay make my bakery website compliant?', a: 'No. An overlay runs in the visitor’s browser and does not change the menu, ordering controls or catering form. Bakery website accessibility software that reports the failing markup lets the shop fix the code at the source. Guided fix suggestions can speed up specific edits, such as missing alt text and unnamed buttons. They do not make a site conform to WCAG on their own, and no tool can guarantee you will not be sued.' },
+      { q: 'Can I scan my bakery site for free?', a: 'Yes. The scan on this page is free and needs no account. It tests one public URL. For the whole site, use a <a href="/solutions/domain-audit">Domain Audit</a>. Current plan details are on <a href="/pricing">pricing</a>. Pair the automated scan with the <a href="/tools/wcag-2-1-aa-checker">WCAG 2.1 AA checker</a> when you want that preset on a single page. A restaurant with a similar menu and ordering flow can start on the <a href="/industries/restaurants">restaurant accessibility checker</a>.' },
+    ],
+    related: ['best-ada-compliance-software-for-small-businesses', 'ada-title-iii-law-for-businesses', 'wcag-1-1-1-non-text-content', 'wcag-3-3-2-labels-or-instructions'],
+    checkers: ['ada-compliance-checker', 'wcag-2-1-aa-checker'],
+    reviewed: new Date('2026-12-28'),
+    headings: {
+      whatIs: 'ADA rules for bakery website accessibility software',
+      commonIssues: 'Common issues bakery website accessibility software should flag',
+      fixing: 'How to fix what bakery website accessibility software finds',
+      faq: 'Bakery website accessibility software questions',
+    },
+    software: {
+      heading: 'Best website accessibility software for a small bakery',
+      paragraphs: [
+        'The best website accessibility software for a small bakery is a scanner that reports the failing code and then helps the shop change that code. An overlay restyles the page in the visitor’s browser and does not turn a picture menu into text, name an add-to-cart button or label a catering form. A one-time audit can list issues on a given day; it does not keep checking after the next menu photo or seasonal form is published.',
+        'AccessBell scans a public page for free, maps each automated finding to a WCAG success criterion, and shows the failing HTML with a suggested fix. For a full-site pass, use a <a href="/solutions/domain-audit">Domain Audit</a>. Ongoing monitoring and current plan details are on <a href="/pricing">pricing</a>. No scanner, overlay or audit can guarantee that a site is ADA compliant. Pair the automated report with a keyboard check of the order flow, the menu and the gift-card or catering form.',
+        'Compare that approach with overlay widgets and with a one-time manual audit in the <a href="/blog/best-ada-compliance-software-for-small-businesses">best website accessibility software for small businesses</a> guide. A restaurant with online ordering can start on the <a href="/industries/restaurants">restaurant accessibility checker</a>. Browse every <a href="/industries">industry accessibility checker</a> if you need a different sector.',
+      ],
+    },
+    sources: [
+      { href: 'https://www.ada.gov/resources/web-guidance/', label: 'ADA.gov: Guidance on Web Accessibility and the ADA (March 18, 2022), listing retail stores and food and drink establishments' },
+      { href: 'https://cdn.ca9.uscourts.gov/datastore/opinions/2019/01/15/17-55504.pdf', label: 'Robles v. Domino’s Pizza, 913 F.3d 898 (9th Cir. 2019)' },
+      { href: 'https://www.w3.org/TR/WCAG22/', label: 'W3C: Web Content Accessibility Guidelines (WCAG) 2.2' },
+      { href: 'https://www.w3.org/WAI/WCAG22/Techniques/#pdf', label: 'W3C: PDF Techniques for WCAG 2.2' },
+    ],
+    guides: [
+      { href: '/tools/pdf-accessibility-checker', title: 'Free PDF Accessibility Checker', note: 'Check a menu, catering package or allergen sheet posted as a PDF.' },
+      { href: '/tools/wcag-2-1-aa-checker', title: 'WCAG 2.1 AA Checker', note: 'The WCAG 2.1 Level AA scan used as the usual ADA website benchmark.' },
+      { href: '/solutions/domain-audit', title: 'Domain Audit', note: 'A one-time scan of up to 500 pages, with the failing code and a fix for each issue.' },
+      { href: '/blog/best-ada-compliance-software-for-small-businesses', title: 'Best website accessibility software for small businesses', note: 'Scanner, overlay and audit compared, with a pick by business type.' },
+      { href: '/industries/restaurants', title: 'Restaurant Accessibility Checker', note: 'Menus, online ordering and reservations, the closest food-service checker on this site.' },
     ],
   },
 ];

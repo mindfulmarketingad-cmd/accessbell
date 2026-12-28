@@ -83,7 +83,7 @@ export const GET: APIRoute = async () => {
         link('Website accessibility laws by state', '/state-accessibility-laws'),
         ...PLATFORMS.map((p) => link(`${p.name} Accessibility Checkers`, platformHome(p))),
         ...PLATFORMS.flatMap((p) => platformCheckers(p).filter((c) => ['accessibility-checker', 'ada-compliance-checker'].includes(c.id)).map((c) => link(c.label, c.href))),
-        ...INDUSTRIES.map((i) => link(`${i.name} Accessibility Checker`, industryPath(i))),
+        ...INDUSTRIES.map((i) => link(i.h1 ?? `${i.name} Accessibility Checker`, industryPath(i))),
         ...STATE_LAWS.map((s) => link(`${s.name} Website Accessibility Checker`, stateLawPath(s))),
         link('Privacy Policy', '/privacy'),
         link('Terms of Service', '/terms'),

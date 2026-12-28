@@ -28,11 +28,19 @@ const others = INDUSTRIES.filter((o) => o.slug !== i.slug);
 const related = (await Promise.all(i.related.map((id) => getEntry('blog', id)))).filter(Boolean);
 const checkers = i.checkers.map((slug) => CHECKERS.find((c) => c.slug === slug)!).filter(Boolean);
 
+const h1 = i.h1 ?? `${i.name} Accessibility Checker`;
+const headings = {
+  whatIs: i.headings?.whatIs ?? `Accessibility Requirements for ${i.name}`,
+  commonIssues: i.headings?.commonIssues ?? `Common Issues on ${i.name} Sites`,
+  fixing: i.headings?.fixing ?? 'How to Fix What the Scan Finds',
+  faq: i.headings?.faq ?? `${i.name} Accessibility Questions`,
+};
+
 const schema = [
   {
     '@type': 'WebApplication',
     '@id': `${url}#app`,
-    name: `${i.name} Accessibility Checker`,
+    name: h1,
     url,
     description: i.description,
     applicationCategory: 'DeveloperApplication',
@@ -43,7 +51,7 @@ const schema = [
   {
     '@type': 'Article',
     '@id': `${url}#article`,
-    headline: `${i.name} Website Accessibility Checker`,
+    headline: h1,
     description: i.description,
     dateModified: REVIEWED.toISOString(),
     author: author ? { '@id': `${SITE.url}${authorPath(author)}#author` } : { '@id': `${SITE.url}/#organization` },
@@ -57,13 +65,13 @@ const schema = [
 <BaseLayout
   title={fitTitle(`${i.seoTitle} | AccessBell`, i.seoTitle)}
   description={i.description}
-  breadcrumbs={[{ label: 'Resources', href: '/resources' }, { label: 'Industries', href: '/industries' }, { label: `${i.name} Accessibility Checker`, href: industryPath(i) }]}
+  breadcrumbs={[{ label: 'Resources', href: '/resources' }, { label: 'Industries', href: '/industries' }, { label: h1, href: industryPath(i) }]}
   schema={schema}
 >
   <section class="checker-hero" id="scan" aria-labelledby="industry-title">
     <div class="container">
       <span class="eyebrow">Free Tool</span>
-      <h1 id="industry-title">{i.name} Accessibility Checker</h1>
+      <h1 id="industry-title">{h1}</h1>
       <p class="lead">{i.lead}</p>
       <ScanForm id="industry" buttonLabel="Check My Site" />
       <p class="checker-meta">
@@ -83,21 +91,28 @@ const schema = [
       <span>Reviewed <time datetime={REVIEWED.toISOString()}>{formatDate(REVIEWED)}</time></span>
     </div>
 
+    {i.software && (
+      <section aria-labelledby="best-software">
+        <h2 id="best-software">{i.software.heading}</h2>
+        {i.software.paragraphs.map((para) => <p set:html={para} />)}
+      </section>
+    )}
+
     <section aria-labelledby="what-is">
-      <h2 id="what-is">Accessibility Requirements for {i.name}</h2>
+      <h2 id="what-is">{headings.whatIs}</h2>
       {i.whatIs.map((para) => <p>{para}</p>)}
       <p><a href={i.stat.href} rel="noopener noreferrer" target="_blank">{i.stat.text}<span class="visually-hidden"> (opens in a new tab, source: {i.stat.label})</span></a></p>
     </section>
 
     <section aria-labelledby="common-issues">
-      <h2 id="common-issues">Common Issues on {i.name} Sites</h2>
+      <h2 id="common-issues">{headings.commonIssues}</h2>
       <ul class="focus-grid">
         {i.commonIssues.map((x) => <li><h3>{x.title}</h3><p>{x.text}</p></li>)}
       </ul>
     </section>
 
     <section aria-labelledby="fixing">
-      <h2 id="fixing">How to Fix What the Scan Finds</h2>
+      <h2 id="fixing">{headings.fixing}</h2>
       <ol class="steps-list">
         {i.fixNotes.map((n) => <li>{n}</li>)}
         <li>Run a free scan above on your homepage and a few key pages, fix issues starting with critical and serious, then rescan to confirm.</li>
@@ -123,7 +138,7 @@ const schema = [
     </section>
 
     <section aria-labelledby="faq-title">
-      <h2 id="faq-title">{i.name} Accessibility Questions</h2>
+      <h2 id="faq-title">{headings.faq}</h2>
       <Faq items={i.faqs} />
     </section>
 

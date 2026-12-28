@@ -5,10 +5,12 @@
  */
 import Icon from './Icon.astro';
 import { ONE_TIME, PLAN } from '../data/pricing';
+import { normalizePath } from '../config/site';
 interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
+const hidePrices = normalizePath(Astro.url.pathname) === '/';
 const steps = [
   'Add your domain and choose a standard, such as WCAG 2.2 Level AA.',
   'AccessBell finds the pages on your site from your sitemap and links.',
@@ -39,7 +41,7 @@ const steps = [
       <p>The site in the demo is an example store with example results.</p>
     </details>
     <div class="demo-actions">
-      <a class="btn btn-green" href={ONE_TIME.domainAudit.href}>Get the Domain Audit — ${ONE_TIME.domainAudit.price} one-time</a>
+      <a class="btn btn-green" href={ONE_TIME.domainAudit.href}>{hidePrices ? 'Get the Domain Audit' : `Get the Domain Audit — $${ONE_TIME.domainAudit.price} one-time`}</a>
       <a class="btn btn-outline" href={PLAN.ctaHref}>Keep it fixed with Pro</a>
     </div>
   </dialog>

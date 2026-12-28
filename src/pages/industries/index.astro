@@ -15,13 +15,13 @@ const schema = [
     name: 'Accessibility Checkers by Industry',
     url,
     isPartOf: { '@id': `${SITE.url}/#website` },
-    hasPart: ITEMS.map((x) => ({ '@type': 'WebPage', name: `${x.name} Accessibility Checker`, url: `${SITE.url}${PATH_FN(x)}` })),
+    hasPart: ITEMS.map((x) => ({ '@type': 'WebPage', name: x.h1 ?? `${x.name} Accessibility Checker`, url: `${SITE.url}${PATH_FN(x)}` })),
   },
 ];
 ---
 <BaseLayout
   title="Industry Accessibility Checkers: Healthcare and More | AccessBell"
-  description="Free industry accessibility checkers for gyms, law firms, dental practices, hotels, restaurants, e-commerce, healthcare, education, government and real estate."
+  description="Free industry accessibility checkers for accounting firms, bakeries, gyms, law firms, dental practices, hotels, restaurants, e-commerce, healthcare and more."
   breadcrumbs={[{ label: 'Resources', href: '/resources' }, { label: 'Industries', href: PATH }]}
   schema={schema}
 >
@@ -54,7 +54,7 @@ const schema = [
             <a class="res-card" href={PATH_FN(x)}>
               <span class="res-card-text">
                 <small>Industry checker</small>
-                <strong>{x.name} Accessibility Checker</strong>
+                <strong>{x.h1 ?? `${x.name} Accessibility Checker`}</strong>
                 <span>{x.lead}</span>
               </span>
               <Icon name="arrow" class="res-arrow" />
@@ -69,7 +69,7 @@ const schema = [
     <div class="container cc-prose">
       <h2 id="hub-about">Why Use an Industry Accessibility Checker?</h2>
       <p>Accessibility requirements are not the same everywhere. Public bodies, healthcare providers, universities and online stores each face different laws, deadlines and enforcement. An industry accessibility checker scans your pages against the W3C’s <a href="https://www.w3.org/TR/WCAG22/" rel="noopener noreferrer">WCAG 2.2</a> and explains which rules matter most in your sector, with sources for each requirement.</p>
-      <p>Running a gym or fitness center? The <a href="/industries/gyms">gyms and fitness accessibility checker</a> covers class booking, membership signup and trainer pages. Running a law firm? The <a href="/industries/law-firms">law firm accessibility checker</a> covers contact forms, attorney bios and booking pages. Running a dental practice? The <a href="/industries/dental-practices">dental practice accessibility checker</a> covers appointment, new-patient and contact pages. Running a hotel? The <a href="/industries/hotels">hotel accessibility checker</a> covers booking, room and contact pages. Running a restaurant? The <a href="/industries/restaurants">restaurant accessibility checker</a> covers menus, online ordering and reservations. Comparing tools after the scan? See the <a href="/blog/best-ada-compliance-software-for-small-businesses">best website accessibility software for small businesses</a>, with a pick by business type. Looking for a different kind of checker? Browse <a href="/platforms">accessibility checkers by platform</a>, <a href="/state-accessibility-laws">website accessibility checkers by state</a>, or all <a href="/resources">free accessibility tools</a>.</p>
+      <p>Running a gym or fitness center? The <a href="/industries/gyms">gyms and fitness accessibility checker</a> covers class booking, membership signup and trainer pages. Running a law firm? The <a href="/industries/law-firms">law firm accessibility checker</a> covers contact forms, attorney bios and booking pages. Running an accounting firm? <a href="/industries/accounting-firms">Accounting firm website accessibility software</a> covers client-portal logins, tax-form PDFs and appointment forms. Running a dental practice? The <a href="/industries/dental-practices">dental practice accessibility checker</a> covers appointment, new-patient and contact pages. Running a hotel? The <a href="/industries/hotels">hotel accessibility checker</a> covers booking, room and contact pages. Running a restaurant? The <a href="/industries/restaurants">restaurant accessibility checker</a> covers menus, online ordering and reservations. Running a bakery? <a href="/industries/bakeries">Bakery website accessibility software</a> covers online ordering, picture menus, and gift-card and catering forms. Comparing tools after the scan? See the <a href="/blog/best-ada-compliance-software-for-small-businesses">best website accessibility software for small businesses</a>, with a pick by business type. Looking for a different kind of checker? Browse <a href="/platforms">accessibility checkers by platform</a>, <a href="/state-accessibility-laws">website accessibility checkers by state</a>, or all <a href="/resources">free accessibility tools</a>.</p>
     </div>
   </section>
 
