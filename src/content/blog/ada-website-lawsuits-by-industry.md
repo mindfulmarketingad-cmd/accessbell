@@ -3,12 +3,14 @@ title: 'ADA Website Lawsuits by Industry: Ecommerce, Food and Fintech'
 seoTitle: 'ADA Website Lawsuits by Industry: Ecommerce & Fintech'
 description: 'ADA website lawsuits by industry: ecommerce stores, restaurants, clinics and fintech sites, the WCAG 2.2 AA failures complaints name, and what to check first.'
 pubDate: 2026-11-20
-updatedDate: 2026-12-23
+updatedDate: 2026-12-28
 category: 'Compliance'
 contributors:
   - author: anton-stewart
     role: Author
 history:
+  - date: 2026-12-28
+    note: 'Linked the food-service and professional-services rows to the new bakery and accounting-firm industry pages. Lawsuit figures left as published.'
   - date: 2026-12-23
     note: 'Retitled for ADA website lawsuits by industry, with ecommerce and financial-technology queries in the title and new sections. Added a Title III category table of user flows and WCAG 2.2 AA failure patterns, with no new lawsuit counts. Added 3 FAQs. Linked the New York ADA website lawsuits guide and the ecommerce, restaurant, healthcare, dental, hotel and law-firm industry pages. UsableNet 2025 and 2026 figures already on the page were left as published. Later the same day, linked the served-with-a-complaint sentence to the ADA compliance lawsuit first-week guide.'
   - date: 2026-11-20
@@ -85,12 +87,12 @@ The table below maps Title III public-accommodation categories to the flows a cu
 
 | Title III category | User flows complaints describe | Common WCAG 2.2 AA failure patterns |
 | --- | --- | --- |
-| Ecommerce and retail ([§ 12181(7)(E)](https://www.law.cornell.edu/uscode/text/42/12181)) | Search, product pages, variant pickers, cart, checkout | Missing product alt text (1.1.1); unlabeled filters and quantity fields (3.3.2, 4.1.2); keyboard traps in cart drawers (2.1.1, 2.1.2); low-contrast prices (1.4.3) |
+| Ecommerce and retail, including bakeries ([§ 12181(7)(E)](https://www.law.cornell.edu/uscode/text/42/12181)) | Search, product pages, variant pickers, cart, checkout; bakery menus and online ordering | Missing product alt text (1.1.1); unlabeled filters and quantity fields (3.3.2, 4.1.2); keyboard traps in cart drawers (2.1.1, 2.1.2); low-contrast prices (1.4.3). A bakery can start on [bakery website accessibility software](/industries/bakeries). |
 | Food and hospitality ([§ 12181(7)(B)](https://www.law.cornell.edu/uscode/text/42/12181)) | Menus, online ordering, reservations | Menus as images or untagged PDFs (1.1.1); unlabeled order forms (3.3.2); reservation widgets that ignore the keyboard (2.1.1) |
 | Healthcare and dental ([§ 12181(7)(F)](https://www.law.cornell.edu/uscode/text/42/12181)) | Appointment booking, new-patient forms, portal login | Missing form labels (1.3.1, 3.3.2); inaccessible date pickers (2.1.1); login that fails accessible authentication checks (3.3.8) |
 | Financial services and fintech ([§ 12181(7)(F)](https://www.law.cornell.edu/uscode/text/42/12181)) | Account opening, transfers, card payments, statements | Unlabeled account fields (3.3.2); timeout with no warning (2.2.1); PDFs of statements with no tags (1.1.1, 1.3.1); contrast on balances and errors (1.4.3) |
 | Travel and lodging ([§ 12181(7)(A)](https://www.law.cornell.edu/uscode/text/42/12181)) | Room search, booking, accessible-room details | Date pickers and filters that need a mouse (2.1.1); booking forms without labels (3.3.2); room photos with no alt text (1.1.1) |
-| Professional services, including law offices ([§ 12181(7)(F)](https://www.law.cornell.edu/uscode/text/42/12181)) | Contact forms, intake, document upload, client login | Unlabeled intake fields (3.3.2); upload controls with no name (4.1.2); PDFs of brochures or retainers that a screen reader cannot read (1.1.1) |
+| Professional services, including law and accounting offices ([§ 12181(7)(F)](https://www.law.cornell.edu/uscode/text/42/12181)) | Contact forms, intake, document upload, client login | Unlabeled intake fields (3.3.2); upload controls with no name (4.1.2); PDFs of brochures, retainers or tax forms that a screen reader cannot read (1.1.1). An accounting firm can start on [accounting firm website accessibility software](/industries/accounting-firms). |
 
 ## Ecommerce ADA Website Lawsuits: What Stores Should Test First
 
@@ -129,12 +131,12 @@ Automated scans catch only part of WCAG, so a keyboard and screen reader check b
 | Industry | Pages to check first | Industry guide |
 | --- | --- | --- |
 | E-commerce | Product images (alt text), variant pickers, cart, checkout form labels and errors | [E-commerce accessibility](/industries/ecommerce) and the [WCAG 2.2 checklist for online stores](/resources/wcag-2-2-checklist-for-online-stores) |
-| Food service | Menus posted as images or PDFs, online ordering, reservation widgets | [Restaurant accessibility checker](/industries/restaurants) |
+| Food service | Menus posted as images or PDFs, online ordering, reservation widgets | [Restaurant accessibility checker](/industries/restaurants) and [bakery website accessibility software](/industries/bakeries) |
 | Healthcare and dental | Appointment booking, new-patient forms, patient portal login | [Healthcare](/industries/healthcare) and [dental practices](/industries/dental-practices) |
 | Financial services | Account opening, transfers, payments, statement PDFs | Scan the live account and payment URLs; there is no separate industry checker |
 | Fitness and wellness | Class schedules, membership sign-up, booking | [Gyms and fitness](/industries/gyms) |
 | Travel and hospitality | Room search, booking, accessible-room details | [Hotel accessibility checker](/industries/hotels) |
-| Professional services | Contact, intake, document upload | [Law firm accessibility](/industries/law-firms) |
+| Professional services | Contact, intake, document upload | [Law firm accessibility](/industries/law-firms) and [accounting firm website accessibility software](/industries/accounting-firms) |
 
 Choosing a tool after the scan? See the [best website accessibility software for small businesses](/blog/best-ada-compliance-software-for-small-businesses), with a pick by business type.
 

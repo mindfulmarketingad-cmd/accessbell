@@ -1,7 +1,9 @@
 ---
-import { FOOTER_GROUPS, SITE } from '../config/site';
+import { FOOTER_GROUPS, SITE, normalizePath } from '../config/site';
 import { ONE_TIME, PLAN } from '../data/pricing';
 import LogoMark from './LogoMark.astro';
+
+const hidePrices = normalizePath(Astro.url.pathname) === '/';
 
 const year = new Date().getFullYear();
 const socials = [
@@ -32,7 +34,7 @@ const socials = [
         </a>
         <p class="footer-tagline">Scan, monitor and fix WCAG and ADA issues. Not an overlay. The main report is a one-time Domain Audit. Pro keeps it fixed.</p>
         <div class="footer-cta-row">
-          <a class="btn btn-accent footer-cta" href={ONE_TIME.domainAudit.href}>Get the Domain Audit — ${ONE_TIME.domainAudit.price} one-time</a>
+          <a class="btn btn-accent footer-cta" href={ONE_TIME.domainAudit.href}>{hidePrices ? 'Get the Domain Audit' : `Get the Domain Audit — $${ONE_TIME.domainAudit.price} one-time`}</a>
           <a class="footer-pro" href={PLAN.ctaHref}>Keep it fixed with Pro</a>
         </div>
       </div>

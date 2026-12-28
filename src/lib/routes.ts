@@ -143,7 +143,7 @@ export async function getRoutes(): Promise<RouteEntry[]> {
         .filter((c) => !NOINDEX_PLATFORM_CHECKERS.has(c.id))
         .map((c) => ({ path: c.href, label: c.label, note: `Free ${p.name} scan`, group: 'main' as const })),
     ),
-    ...INDUSTRIES.map((ind) => ({ path: industryPath(ind), label: `${ind.name} Accessibility Checker`, note: 'Free scan for this industry', group: 'main' as const })),
+    ...INDUSTRIES.map((ind) => ({ path: industryPath(ind), label: ind.h1 ?? `${ind.name} Accessibility Checker`, note: 'Free scan for this industry', group: 'main' as const })),
     ...STATE_LAWS.map((st) => ({ path: stateLawPath(st), label: `${st.name} Website Accessibility Checker`, note: 'State accessibility law and a free scan', group: 'main' as const })),
     ...Object.values(CRITERIA).map((c) => {
       // Criteria with a written guide take the guide's dates; the rest have no content date.
