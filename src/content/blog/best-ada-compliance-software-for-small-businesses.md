@@ -199,7 +199,7 @@ UserWay is an accessibility overlay: a widget that changes how your page looks a
 
 accessiBe's accessWidget is the best-known accessibility overlay. It uses AI to adjust your page in the visitor's browser and offers a visitor toolbar.
 
-- **Pricing:** priced by monthly website visits. On [accessiBe's pricing page](https://accessibe.com/pricing/accesswidget), checked December 11, 2026, Micro is $490 per year ($59 per month) for up to 5,000 visits a month, Growth is $1,490 per year for up to 30,000 visits, and Scale is $3,990 per year for up to 100,000 visits.
+- **Pricing:** priced by monthly website visits. On [accessiBe's pricing page](https://accessibe.com/pricing/accesswidget), checked December 11, 2026, Micro is $490 per year ($59 per month) for up to 5,000 visits a month, Growth is $1,490 per year for up to 30,000 visits, and Scale is $3,990 per year for up to 100,000 visits. The December 29, 2026 plan-by-plan write-up is [accessiBe pricing](/blog/accessibe-pricing).
 - **Free resources:** a free scanner and published guides.
 - **Watch out for:** On April 21, 2025 the FTC issued a final [Decision and Order](https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf) (Docket No. C-4817) requiring accessiBe to pay $1,000,000. The order says accessiBe must not claim that accessWidget can make any website compliant with WCAG, or keep it compliant automatically as the site changes, unless the claim is non-misleading and backed by competent and reliable evidence. The older FTC press-release URL for this order now returns "not found." See our [accessiBe alternative](/comparisons/accessibe-vs-accessbell) guide.
 

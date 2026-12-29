@@ -186,7 +186,7 @@ This short overview from the W3C Web Accessibility Initiative explains the resou
 4. **Book an expert audit** if your customers or contracts require one, and log what you fix in the Compliance Vault.
 5. **Repeat.** Accessibility is ongoing work, not a one-time project.
 
-If you are replacing an existing tool, see our [Siteimprove accessibility alternative](/blog/siteimprove-alternative) guide, the [Siteimprove vs. AccessBell](/comparisons/siteimprove-vs-accessbell) comparison and [accessiBe alternatives](/blog/5-accessibe-alternatives), and read [what happens after being sued for ADA website compliance](/blog/what-happens-after-being-sued-for-ada-website-compliance) to understand what is at stake.
+If you are replacing an existing tool, see our [Siteimprove accessibility alternative](/blog/siteimprove-alternative) guide, the [Siteimprove vs. AccessBell](/comparisons/siteimprove-vs-accessbell) comparison, [accessiBe alternatives](/blog/5-accessibe-alternatives) and [accessiBe pricing](/blog/accessibe-pricing), and read [what happens after being sued for ADA website compliance](/blog/what-happens-after-being-sued-for-ada-website-compliance) to understand what is at stake.
 
 Want the detail on each part of AccessBell? See our [continuous website accessibility monitoring](/solutions/continuous-monitoring), [automated fixes](/solutions/automated-fixes) and [Compliance Vault](/solutions/compliance-vault) solutions.
 

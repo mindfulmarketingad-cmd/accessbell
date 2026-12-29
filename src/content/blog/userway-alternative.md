@@ -10,7 +10,7 @@ contributors:
 history:
   - date: 2026-12-22
     note: 'First published. Overlay limits checked against W3C WAI evaluation guidance and ADA.gov web guidance. FTC order terms checked against the Decision and Order in the accessiBe matter (Docket No. C-4817, issued April 21, 2025). That order is not an FTC action against UserWay. axe DevTools, WAVE and Lighthouse described from each publisher''s own documentation. AccessBell prices checked against the live pricing page.'
-related: ['5-accessibe-alternatives', 'accessibility-overlay-lawsuits', 'digital-accessibility-platforms']
+related: ['5-accessibe-alternatives', 'accessibe-pricing', 'accessibility-overlay-lawsuits', 'digital-accessibility-platforms']
 faqs:
   - q: 'What is the best UserWay alternative?'
     a: 'It depends on the job. If you need the failing code and a fix, use a scanner that tests the real page, such as AccessBell, axe DevTools, WAVE or Lighthouse, then repair the source. If you need a person to judge what automation cannot, add a manual WCAG audit. A UserWay alternative that is another overlay widget leaves the same class of code failures in place.'
@@ -26,7 +26,7 @@ faqs:
 
 A **UserWay alternative** is worth considering when a visitor toolbar is no longer enough and you need the pages themselves to work. UserWay sells an accessibility widget: JavaScript that changes the page in the visitor's browser. A useful UserWay alternative tests the HTML your server sends, shows the WCAG failures in that code, and leaves the repair in your templates. This guide explains why overlays cannot close those gaps, which source-code options to compare, and how to switch.
 
-For a product-by-product table, see [UserWay vs. AccessBell](/comparisons/userway-vs-accessbell). For lawsuit numbers on sites that already run widgets, see [accessibility overlay lawsuits](/blog/accessibility-overlay-lawsuits).
+For a product-by-product table, see [UserWay vs. AccessBell](/comparisons/userway-vs-accessbell). For lawsuit numbers on sites that already run widgets, see [accessibility overlay lawsuits](/blog/accessibility-overlay-lawsuits). If you are also pricing the best-known overlay, see [accessiBe pricing](/blog/accessibe-pricing).
 
 ## Why a UserWay Alternative Has to Fix the Source Code
 

@@ -10,7 +10,7 @@ contributors:
 history:
   - date: 2026-09-29
     note: 'First published. Pricing and feature claims checked against each vendor''s own pricing page where available, plus independent reviews, as of September 2026.'
-related: ['we-tested-10-accessibility-checker-tools', '5-accessibe-alternatives', 'free-tools-to-check-website-accessibility', 'what-is-a-website-accessibility-checker']
+related: ['we-tested-10-accessibility-checker-tools', '5-accessibe-alternatives', 'accessibe-pricing', 'what-is-a-website-accessibility-checker']
 faqs:
   - q: 'What is the best website accessibility checker overall?'
     a: 'For most teams that want to actually fix their site, AccessBell and AccessibilityChecker.org are the strongest picks: both scan real, rendered pages and show you the failing code rather than patching it with a widget. Which one fits best usually comes down to price and which extra features (AI-assisted fixes, industry-specific checkers) matter to you.'

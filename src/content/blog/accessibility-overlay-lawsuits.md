@@ -10,7 +10,7 @@ contributors:
 history:
   - date: 2026-12-13
     note: 'First published. Monthly widget-lawsuit counts read from the charts in the UsableNet 2025 Year-End and 2026 Midyear Digital Accessibility Lawsuit Reports (PDFs); the 2025 months add up to the 1,416 total used elsewhere on this site. FTC order terms checked against the Decision and Order (Docket No. C-4817). ADA.gov and Overlay Fact Sheet wording quoted from the live pages. This article is general information, not legal advice.'
-related: ['userway-alternative', 'ada-demand-letter', '5-accessibe-alternatives', 'ada-lawsuit-what-to-do']
+related: ['userway-alternative', 'ada-demand-letter', '5-accessibe-alternatives', 'accessibe-pricing']
 faqs:
   - q: 'Do accessibility overlays prevent ADA lawsuits?'
     a: 'No. UsableNet counted 1,416 ADA digital accessibility lawsuits in 2025 against companies that already had an accessibility widget on their website, and its 2026 midyear report says "the presence of a widget does not, by itself, prevent a lawsuit or demonstrate that a website is accessible."'
@@ -24,7 +24,7 @@ faqs:
     a: 'Fix the code. An automated scan finds code-level failures such as missing alt text, low contrast and unlabeled fields, a manual keyboard and screen reader check covers what automation cannot judge, and monitoring catches new failures when the site changes. ADA.gov recommends pairing automated checkers with a manual check.'
 ---
 
-**Accessibility overlay lawsuits** are not rare exceptions. Many site owners install an accessibility widget, the small icon that opens a menu of font, contrast and screen reader options, because they are told it will make the website ADA compliant and keep lawyers away. The lawsuit numbers say otherwise. This guide shows how many ADA website suits are filed against sites that already run an overlay, why a widget does not stop them, what the FTC's order against accessiBe says, and what to do if your site relies on one today.
+**Accessibility overlay lawsuits** are not rare exceptions. Many site owners install an accessibility widget, the small icon that opens a menu of font, contrast and screen reader options, because they are told it will make the website ADA compliant and keep lawyers away. The lawsuit numbers say otherwise. This guide shows how many ADA website suits are filed against sites that already run an overlay, why a widget does not stop them, what the FTC's order against accessiBe says, and what to do if your site relies on one today. If you are still comparing the widget’s subscription cost, see [accessiBe pricing](/blog/accessibe-pricing).
 
 <aside class="key-facts" aria-labelledby="overlay-key-facts">
 <h2 id="overlay-key-facts">Key facts: accessibility overlay lawsuits</h2>
