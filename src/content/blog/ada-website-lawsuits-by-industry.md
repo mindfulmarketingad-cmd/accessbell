@@ -15,7 +15,7 @@ history:
     note: 'Retitled for ADA website lawsuits by industry, with ecommerce and financial-technology queries in the title and new sections. Added a Title III category table of user flows and WCAG 2.2 AA failure patterns, with no new lawsuit counts. Added 3 FAQs. Linked the New York ADA website lawsuits guide and the ecommerce, restaurant, healthcare, dental, hotel and law-firm industry pages. UsableNet 2025 and 2026 figures already on the page were left as published. Later the same day, linked the served-with-a-complaint sentence to the ADA compliance lawsuit first-week guide.'
   - date: 2026-11-20
     note: 'First published. Industry, company-size, repeat-defendant and widget figures checked against the UsableNet 2025 Year-End and 2026 Midyear Digital Accessibility Lawsuit Reports (PDFs). Public-accommodation categories checked against 42 U.S.C. § 12181(7) on the Cornell Legal Information Institute.'
-related: ['new-york-ada-website-lawsuits', 'ada-lawsuits-2026', 'ada-lawsuit-what-to-do', 'ada-demand-letter']
+related: ['ada-website-compliance-guide', 'new-york-ada-website-lawsuits', 'ada-lawsuit-what-to-do', 'best-ada-compliance-software-for-small-businesses']
 faqs:
   - q: 'Which industry gets the most ADA website lawsuits?'
     a: 'E-commerce. UsableNet counted e-commerce in 70% of the digital accessibility lawsuits it tracked in 2025 and 79% of those filed in the first half of 2026. Food service was second both times, at 21% and 14%.'
@@ -138,7 +138,7 @@ Automated scans catch only part of WCAG, so a keyboard and screen reader check b
 | Travel and hospitality | Room search, booking, accessible-room details | [Hotel accessibility checker](/industries/hotels) |
 | Professional services | Contact, intake, document upload | [Law firm accessibility](/industries/law-firms) and [accounting firm website accessibility software](/industries/accounting-firms) |
 
-Choosing a tool after the scan? See the [best website accessibility software for small businesses](/blog/best-ada-compliance-software-for-small-businesses), with a pick by business type.
+What the ADA expects of those pages is in the [ADA website compliance guide](/blog/ada-website-compliance-guide). Choosing a tool after the scan? See the [best website accessibility software for small businesses](/blog/best-ada-compliance-software-for-small-businesses), with a pick by business type.
 
 ## Small Businesses and Big Brands Are Both Targets
 

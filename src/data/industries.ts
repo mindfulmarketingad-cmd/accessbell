@@ -251,7 +251,7 @@ export const INDUSTRIES: Industry[] = [
       { q: 'Will an overlay make my restaurant website compliant?', a: 'No. An overlay runs in the visitor’s browser and does not change your menu, forms or ordering code. The restaurant accessibility checker shows the failing markup so it can be fixed at the source. Guided fix suggestions can speed up specific edits, such as missing alt text and unnamed buttons. They do not make a site conform to WCAG on their own, and no tool can guarantee you will not be sued.' },
       { q: 'Can I scan my ordering page for free?', a: 'Yes. The scan on this page is free and needs no account. It tests one public URL. To see the failing code and the fix for every issue on that page, buy a Page Report for $19. A Domain Audit is $79 for up to 500 pages, once. Pro monitors up to 500 URLs per domain every day and starts with a 3-day free trial, then $29 per domain per month or $199 per domain per year.' },
     ],
-    related: ['ada-title-iii-law-for-businesses', 'ada-website-compliance-guide', 'ada-demand-letter', 'wcag-1-1-1-non-text-content'],
+    related: ['ada-title-iii-law-for-businesses', 'ada-website-compliance-guide', 'best-ada-compliance-software-for-small-businesses', 'ada-demand-letter'],
     checkers: ['ada-compliance-checker', 'wcag-2-2-aa-checker'],
     reviewed: new Date('2026-11-02'),
     sources: [
@@ -294,7 +294,7 @@ export const INDUSTRIES: Industry[] = [
       { q: 'Will an overlay make my hotel website compliant?', a: 'No. An overlay runs in the visitor’s browser and does not change your booking form, room descriptions or photos. The hotel accessibility checker shows the failing markup so it can be fixed at the source. Guided fix suggestions can speed up specific edits, such as missing alt text and unnamed buttons. They do not make a site conform to WCAG on their own, and no tool can guarantee you will not be sued.' },
       { q: 'Can I scan my booking page for free?', a: 'Yes. The scan on this page is free and needs no account. It tests one public URL. To see the failing code and the fix for every issue on that page, buy a Page Report for $19. A Domain Audit is $79 for up to 500 pages, once. Pro monitors up to 500 URLs per domain every day and starts with a 3-day free trial, then $29 per domain per month or $199 per domain per year.' },
     ],
-    related: ['ada-title-iii-law-for-businesses', 'ada-website-compliance-guide', 'ada-demand-letter', 'wcag-3-3-2-labels-or-instructions'],
+    related: ['ada-title-iii-law-for-businesses', 'ada-website-compliance-guide', 'best-ada-compliance-software-for-small-businesses', 'ada-demand-letter'],
     checkers: ['ada-compliance-checker', 'wcag-2-2-aa-checker'],
     reviewed: new Date('2026-11-03'),
     sources: [
@@ -338,7 +338,7 @@ export const INDUSTRIES: Industry[] = [
       { q: 'Will an overlay make my dental practice website compliant?', a: 'No. An overlay runs in the browser and does not change the appointment form, patient forms or photos. The dental practice accessibility checker shows the failing markup so it can be fixed at the source. Guided fix suggestions can speed up specific edits, such as missing alt text and unnamed buttons. They do not make a site conform to WCAG on their own, and no tool can guarantee you will not be sued.' },
       { q: 'Can I scan my appointment page for free?', a: 'Yes. The scan on this page is free and needs no account. It tests one public URL. To see the failing code and the fix for every issue on that page, buy a <a href="/solutions/page-report">Page Report</a> for $19. A <a href="/solutions/domain-audit">Domain Audit</a> is $79 for up to 500 pages, once. <a href="/app/signup">Pro</a> monitors up to 500 URLs per domain every day and starts with a 3-day free trial, then $29 per domain per month or $199 per domain per year. Cancel before the trial ends and you will not be charged.' },
     ],
-    related: ['ada-title-iii-law-for-businesses', 'ada-website-compliance-guide', 'ada-demand-letter', 'wcag-3-3-2-labels-or-instructions'],
+    related: ['ada-title-iii-law-for-businesses', 'ada-website-compliance-guide', 'best-ada-compliance-software-for-small-businesses', 'ada-demand-letter'],
     checkers: ['ada-compliance-checker', 'wcag-2-2-aa-checker'],
     reviewed: new Date('2026-11-04'),
     sources: [
@@ -383,7 +383,7 @@ export const INDUSTRIES: Industry[] = [
       { q: 'Will an overlay make my law firm website compliant?', a: 'No. An overlay runs in the browser and does not change the intake form, attorney photos, PDFs or booking widget. The law firm accessibility checker shows the failing markup so it can be fixed at the source. Guided fix suggestions and code examples can speed up specific edits, such as missing alt text and unnamed buttons. They do not make a site conform to WCAG on their own, and no tool can guarantee you will not be sued.' },
       { q: 'Can I scan my intake page for free?', a: 'Yes. The scan on this page is free and needs no account. It tests one public URL. To see the failing code and the fix for every issue on that page, buy a <a href="/solutions/page-report">Page Report</a> for $19. A <a href="/solutions/domain-audit">Domain Audit</a> is $79 for up to 500 pages, once. <a href="/app/signup">Pro</a> monitors up to 500 URLs per domain every day and starts with a 3-day free trial, then $29 per domain per month or $199 per domain per year. Cancel before the trial ends and you will not be charged.' },
     ],
-    related: ['ada-title-iii-law-for-businesses', 'ada-compliance-report-for-lawyer', 'wcag-3-3-2-labels-or-instructions', 'wcag-1-1-1-non-text-content'],
+    related: ['ada-website-compliance-guide', 'best-ada-compliance-software-for-small-businesses', 'ada-title-iii-law-for-businesses', 'ada-compliance-report-for-lawyer'],
     checkers: ['ada-compliance-checker', 'wcag-2-2-aa-checker'],
     reviewed: new Date('2026-11-05'),
     sources: [
@@ -435,7 +435,7 @@ export const INDUSTRIES: Industry[] = [
       { q: 'Will an overlay make my gym website compliant?', a: 'No. An overlay runs in the browser and does not change the booking widget, membership form, trainer photos or Join now badges. The gyms and fitness accessibility checker shows the failing markup so it can be fixed at the source. Guided fix suggestions and code examples can speed up specific edits, such as missing alt text and unnamed buttons. They do not make a site conform to WCAG on their own, and no tool can guarantee you will not be sued.' },
       { q: 'Can I scan my class or membership page for free?', a: 'Yes. The scan on this page is free and needs no account. It tests one public URL. To see the failing code and the fix for every issue on that page, buy a <a href="/solutions/page-report">Page Report</a> for $19. A <a href="/solutions/domain-audit">Domain Audit</a> is $79 for up to 500 pages, once. <a href="/app/signup">Pro</a> monitors up to 500 URLs per domain every day and starts with a 3-day free trial, then $29 per domain per month or $199 per domain per year. You add a card at checkout and are not charged until the trial ends. Cancel before then and you will not be charged.' },
     ],
-    related: ['ada-title-iii-law-for-businesses', 'wcag-2-1-2-no-keyboard-trap', 'wcag-1-4-3-contrast-minimum', 'wcag-1-1-1-non-text-content'],
+    related: ['ada-website-compliance-guide', 'best-ada-compliance-software-for-small-businesses', 'ada-title-iii-law-for-businesses', 'wcag-2-1-2-no-keyboard-trap'],
     checkers: ['ada-compliance-checker', 'wcag-2-2-aa-checker'],
     reviewed: new Date('2026-11-06'),
     sources: [
@@ -480,7 +480,7 @@ export const INDUSTRIES: Industry[] = [
       { q: 'Will an overlay make my accounting firm website compliant?', a: 'No. An overlay runs in the visitor’s browser and does not change the appointment form, portal login, document upload or PDF. Accounting firm website accessibility software that reports the failing markup lets the firm fix the code at the source. Guided fix suggestions can speed up specific edits, such as missing alt text and unnamed buttons. They do not make a site conform to WCAG on their own, and no tool can guarantee you will not be sued.' },
       { q: 'Can I scan my accounting firm site for free?', a: 'Yes. The scan on this page is free and needs no account. It tests one public URL. For the whole site, use a <a href="/solutions/domain-audit">Domain Audit</a>. Current plan details are on <a href="/pricing">pricing</a>. Pair the automated scan with the <a href="/tools/wcag-2-1-aa-checker">WCAG 2.1 AA checker</a> when you want that preset on a single page.' },
     ],
-    related: ['best-ada-compliance-software-for-small-businesses', 'ada-title-iii-law-for-businesses', 'wcag-3-3-2-labels-or-instructions', 'wcag-1-1-1-non-text-content'],
+    related: ['best-ada-compliance-software-for-small-businesses', 'ada-website-compliance-guide', 'ada-title-iii-law-for-businesses', 'wcag-3-3-2-labels-or-instructions'],
     checkers: ['ada-compliance-checker', 'wcag-2-1-aa-checker'],
     reviewed: new Date('2026-12-28'),
     headings: {
@@ -547,7 +547,7 @@ export const INDUSTRIES: Industry[] = [
       { q: 'Will an overlay make my bakery website compliant?', a: 'No. An overlay runs in the visitor’s browser and does not change the menu, ordering controls or catering form. Bakery website accessibility software that reports the failing markup lets the shop fix the code at the source. Guided fix suggestions can speed up specific edits, such as missing alt text and unnamed buttons. They do not make a site conform to WCAG on their own, and no tool can guarantee you will not be sued.' },
       { q: 'Can I scan my bakery site for free?', a: 'Yes. The scan on this page is free and needs no account. It tests one public URL. For the whole site, use a <a href="/solutions/domain-audit">Domain Audit</a>. Current plan details are on <a href="/pricing">pricing</a>. Pair the automated scan with the <a href="/tools/wcag-2-1-aa-checker">WCAG 2.1 AA checker</a> when you want that preset on a single page. A restaurant with a similar menu and ordering flow can start on the <a href="/industries/restaurants">restaurant accessibility checker</a>.' },
     ],
-    related: ['best-ada-compliance-software-for-small-businesses', 'ada-title-iii-law-for-businesses', 'wcag-1-1-1-non-text-content', 'wcag-3-3-2-labels-or-instructions'],
+    related: ['best-ada-compliance-software-for-small-businesses', 'ada-website-compliance-guide', 'ada-title-iii-law-for-businesses', 'wcag-1-1-1-non-text-content'],
     checkers: ['ada-compliance-checker', 'wcag-2-1-aa-checker'],
     reviewed: new Date('2026-12-28'),
     headings: {
