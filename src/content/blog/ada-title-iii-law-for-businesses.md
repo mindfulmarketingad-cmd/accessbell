@@ -3,11 +3,14 @@ title: 'ADA Title III Law for Businesses: What It Means for Your Website'
 seoTitle: 'ADA Title III Law for Businesses Explained'
 description: 'ADA Title III law for businesses explained: who it covers, how it applies to websites, what the DOJ and courts expect, the risks and a practical compliance plan.'
 pubDate: 2026-09-29
+updatedDate: 2026-12-31
 category: 'Compliance'
 contributors:
   - author: joseph-edwards
     role: Author
 history:
+  - date: 2026-12-31
+    note: 'Linked the bank and financial-services example to the digital accessibility platforms guide. Title III coverage and DOJ guidance left as published.'
   - date: 2026-09-29
     note: 'First published. Checked against the text of the ADA (42 U.S.C. 12181 and 12188), the Department of Justice web accessibility guidance on ADA.gov and IRS guidance on the Disabled Access Credit.'
 related: ['ada-website-compliance-guide', 'ada-lawsuit-process', 'ada-demand-letter']
@@ -45,7 +48,7 @@ The ADA lists 12 categories of public accommodation ([42 U.S.C. 12181](https://w
 - Restaurants and bars
 - Theaters, stadiums and other places of entertainment
 - Shops, malls and other sales or rental businesses
-- Service businesses, such as banks, law firms, accountants, doctors' and dentists' offices, hospitals and repair shops
+- Service businesses, such as banks, law firms, accountants, doctors' and dentists' offices, hospitals and repair shops. Banks and other financial firms comparing monitoring tools can use the [digital accessibility platforms](/blog/digital-accessibility-platforms) guide.
 - Museums, libraries, parks and zoos
 - Private schools, from nursery schools to universities
 - Day care centers and social service centers
