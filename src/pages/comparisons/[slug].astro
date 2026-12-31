@@ -58,11 +58,13 @@ const schema = [
   <section class="cmp-hero" aria-labelledby="cmp-title">
     <div class="container">
       <span class="cmp-eyebrow">{c.name} vs AccessBell</span>
-      <h1 id="cmp-title">{c.name} vs. <span class="cmp-accent">AccessBell</span></h1>
-      <p class="cmp-lead" set:html={md(c.intro[0])} />
+      <h1 id="cmp-title">{c.h1 ?? <>{c.name} vs. <span class="cmp-accent">AccessBell</span></>}</h1>
+      {c.intro.map((p) => <p class="cmp-lead" set:html={md(p)} />)}
       <div class="cmp-cta">
         <a class="btn btn-accent" href="/app/signup">Start 3-day free trial <Icon name="arrow" /></a>
         <a class="btn cmp-btn-ghost" href="#check-your-site">Run a free scan</a>
+        <a class="btn cmp-btn-ghost" href="/solutions/domain-audit">Domain Audit, ${ONE_TIME.domainAudit.price}</a>
+        <a class="btn cmp-btn-ghost" href="/pricing">See Pro pricing</a>
       </div>
     </div>
   </section>
@@ -73,6 +75,19 @@ const schema = [
       <p class="cmp-similar">Comparing {closest.length ? `other ${CATEGORY_LABEL[c.category]}` : 'more tools'}? See <Fragment set:html={joinLinks(nearby)} />, or <a href="/comparisons">all comparisons</a>.</p>
     </div>
   </div>
+
+  {c.lead && (
+    <section class="section-tight">
+      <div class="container cc-prose">
+        {c.lead.map((b) => (
+          <>
+            <h2>{b.h}</h2>
+            {b.paras.map((p) => <p set:html={md(p)} />)}
+          </>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="section-tight" aria-labelledby="cmp-table-title">
     <div class="container">

@@ -23,9 +23,13 @@ export type Comparison = {
   description: string;
   /** Optional full title tag (65 characters or fewer). Defaults to "<name> vs. AccessBell …". */
   seoTitle?: string;
+  /** Optional H1. Defaults to "<name> vs. AccessBell". */
+  h1?: string;
   /** "The short version" box */
   short: string;
   intro: string[];
+  /** Extra sourced sections rendered near the top, after the short version. */
+  lead?: { h: string; paras: string[] }[];
   /** Competitor answers. Rows the competitor has no sourced answer for are left out. */
   cells: Partial<Record<RowKey, Cell>>;
   differences: { h: string; text: string }[];
@@ -366,14 +370,52 @@ export const COMPARISONS: Comparison[] = [
     category: 'enterprise',
     name: 'Level Access',
     kind: 'Enterprise platform with expert services',
-    summary: 'Level Access combines an enterprise platform with expert audits and managed services, by quote. AccessBell is self-serve monitoring, code fixes and evidence for $29 per domain.',
-    description: 'Level Access vs AccessBell: an enterprise platform with expert audits by quote vs self-serve monitoring of 500 URLs per domain, code fixes and evidence for $29.',
+    summary: 'Level Access pricing is quote-only and combines software with managed expert services. AccessBell is self-serve monitoring, code fixes and evidence for $29 per domain.',
+    description: 'Level Access pricing is quote-only. See what affects cost, managed services vs software, quote questions, and a published-price AccessBell alternative.',
+    seoTitle: 'Level Access Pricing and Alternatives | AccessBell',
+    h1: 'Level Access Pricing vs. AccessBell',
     intro: [
-      'Level Access is one of the largest accessibility companies. It combines the Level Access Platform with expert audits, testing and managed services, merged with eSSENTIAL Accessibility and acquired [UserWay](/comparisons/userway-vs-accessbell) in 2024. It sells mainly to large organizations by quote. AccessBell is a self-serve platform for teams who fix their own sites: daily monitoring, code-level fixes and a legal evidence trail for a flat price.',
+      'Level Access pricing is not published on levelaccess.com. The company asks buyers to request a demo, then quotes a custom plan. Level Access combines the Level Access Platform with expert audits, testing and managed services, and it acquired [UserWay](/comparisons/userway-vs-accessbell) in 2024. AccessBell is a self-serve alternative for teams who fix their own websites: daily monitoring, code-level fixes and a legal evidence trail at a published price. Start with a [free scan](/#scan), a [$79 Domain Audit](/solutions/domain-audit) or [AccessBell pricing](/pricing).',
     ],
-    short: 'Level Access is an enterprise platform with a large team of experts, sold by quote. AccessBell is self-serve software for teams who fix their own sites: daily monitoring, code fixes and an evidence trail for $29 per domain.',
+    short: 'Level Access pricing is quote-only and bundles software with managed expert services. AccessBell is a published-price Level Access alternative for website monitoring: a free one-page scan, a $79 Domain Audit, and Pro at $29 per domain per month.',
+    lead: [
+      {
+        h: 'Level Access Pricing in 2026',
+        paras: [
+          'As of December 31, 2026, Level Access does not publish a self-serve price list. The [Level Access homepage](https://www.levelaccess.com/) and [request a demo](https://www.levelaccess.com/request-a-demo/) pages describe a personalized demo and a custom action plan. There is no public checkout. Treat any rumored annual figure as unverified unless it appears in a written quote or an official public contract listing.',
+          'Two official public listings still show labeled reference fees, not a storefront price. [Missouri MOCAP](https://mocap.mo.gov/levelaccess-eval/) lists third-party evaluation at $160 per hour, the Accessibility Management Platform (AMP) at $13,495 a year for up to five licensed users, and Access Advisor Enterprise managed service at $14,995 a year. The [Texas DIR contract PDF for DIR-CPO-5113](https://www.levelaccess.com/wp-content/uploads/2024/10/Pricing-DIR-CPO-5113.pdf) lists manufacturer MSRP, including AMP Continuum bundles from $4,995 for 1–5 users and 1 asset, Access Audit services at $215 per hour, and other software and training lines. Those DIR figures are government-contract list prices with a stated discount, not a price any buyer can pay online.',
+          'The current [AWS Marketplace listing](https://aws.amazon.com/marketplace/pp/prodview-2ukeoidknrega) shows a Basic starter tier at $0.01 for 12 months and tells buyers to contact Level Access for private offers on other tiers. That $0.01 figure is a marketplace placeholder, not a usable Level Access price. AccessBell publishes its own prices: a free one-page scan, a $79 Domain Audit for up to 500 pages with the first month of Pro included, and Pro at $29 per domain per month or $199 per year after a 3-day free trial. See [pricing](/pricing).',
+        ],
+      },
+      {
+        h: 'What Affects Level Access Cost',
+        paras: [
+          'A Level Access quote usually moves with scope, not with a public SKU. Ask which of these items are in the number you receive: the number of websites, apps and documents; whether native mobile apps are included; automated monitoring versus expert manual evaluations; VPAT or ACR work; training seats; implementation; and whether managed services hours are unlimited or capped. Level Access’s own [VPAT page](https://www.levelaccess.com/vpats-acrs-and-conformance-statements/) says VPAT cost depends on product size, complexity, platforms, edition and remediation rounds.',
+          'UserWay, which Level Access owns, is a separate overlay product with its own plans. Do not assume a Level Access platform quote includes UserWay, or the reverse. AccessBell is not an overlay and does not sell expert audits.',
+        ],
+      },
+      {
+        h: 'Questions to Ask When Requesting a Level Access Quote',
+        paras: [
+          'Ask for a written scope before you compare vendors. Useful questions: Which assets and environments are covered, including staging and native apps? Is ongoing monitoring included, and how often does it run? Are expert audits, validation testing and VPAT updates in the annual fee or billed separately? How many user seats and training seats are included? What happens if you add a domain mid-contract? Are managed-services hours unlimited, as the [platform overview](https://www.levelaccess.com/platform-services-overview/) describes for some customers, or limited? What is the renewal notice period? Request the quote in writing, with every module named.',
+        ],
+      },
+      {
+        h: 'Does Level Access Combine Accessibility Software With Managed Services?',
+        paras: [
+          'Yes. Level Access describes its solution as a unified platform plus expert managed services. The [platform and services overview](https://www.levelaccess.com/platform-services-overview/) says customers get automated and manual testing, ongoing monitoring, analytics, and access to subject-matter experts for technical guidance, design reviews, legal support and program strategy. That combination is the product. AccessBell is software your team runs: automated scans, guided manual procedures, approved fixes and the Compliance Vault. It does not include a managed expert team.',
+        ],
+      },
+      {
+        h: 'Level Access Alternatives',
+        paras: [
+          'Level Access alternatives fall into three groups. Enterprise suites such as [Siteimprove](/comparisons/siteimprove-vs-accessbell) and [Deque](/blog/digital-accessibility-platforms) also sell monitoring and, in Deque’s case, expert audits, usually by quote. Testing tools and self-serve monitors, including AccessBell, find issues in your website code and leave specialist audits to a separate firm. Overlays such as UserWay change the page in the visitor’s browser; they are a different product from a monitoring platform. For a three-platform comparison, see [digital accessibility platforms](/blog/digital-accessibility-platforms).',
+          'If you only need a website baseline, [run a free scan](/#scan) or get the [$79 Domain Audit](/solutions/domain-audit). If you need native mobile app testing, a VPAT or a managed program, Level Access is built for that work and AccessBell is not.',
+        ],
+      },
+    ],
     cells: {
-      price: 'Custom quote. AWS Marketplace Basic is $5,000 for 12 months. Missouri MOCAP lists AMP at $13,495/year',
+      price: 'Custom quote. Missouri MOCAP lists AMP at $13,495/year. Texas DIR lists AMP Continuum MSRP from $4,995',
       free: 'Demo on request',
       selfServe: false,
       monitoring: 'Automated monitoring in the platform',
@@ -383,26 +425,31 @@ export const COMPARISONS: Comparison[] = [
     },
     differences: [
       { h: 'Services vs self-serve', text: 'Level Access’s strength is its people: specialists who audit with assistive technology and help run an accessibility program. AccessBell gives your own team the tools, without a services contract.' },
-      { h: 'Price', text: 'Level Access quotes each enterprise customer. Public reference points, which are not a self-serve checkout price, include AWS Marketplace Basic at $5,000 for 12 months and a Missouri MOCAP listing of $13,495 a year for AMP. AccessBell publishes one price of $29 per domain per month and lets you start a trial online.' },
+      { h: 'Level Access pricing vs a published price', text: 'Level Access quotes each enterprise customer. Public reference points, which are not a self-serve checkout price, include Missouri MOCAP fees of $13,495 a year for AMP and Texas DIR MSRP for AMP Continuum starting at $4,995. AccessBell publishes $29 per domain per month and lets you start a trial online.' },
       { h: 'Using both', text: 'Many organizations buy a third-party expert audit once, then use AccessBell to monitor every day and record fixes between audits.' },
     ],
-    chooseThem: ['You need expert manual audits or a third-party conformance report.', 'You want a managed accessibility program across many products.'],
-    chooseUs: ['You want daily monitoring and code fixes without a services contract.', 'You want a published price and a self-serve trial.', 'You want evidence of every scan and fix between audits.'],
+    chooseThem: ['You need expert manual audits or a third-party conformance report.', 'You want a managed accessibility program across many products, including native mobile apps.'],
+    chooseUs: ['You want daily website monitoring and code fixes without a services contract.', 'You want a published price and a self-serve trial.', 'You want evidence of every scan and fix between audits.'],
     faqs: [
+      { q: 'How much does Level Access cost?', a: 'Level Access pricing is quote-only. The company does not publish a self-serve price on levelaccess.com. Public reference fees, which are not a checkout price, include Missouri MOCAP’s $13,495 a year for AMP (up to 5 users), $14,995 a year for Access Advisor Enterprise, and $160 per hour for evaluation services, plus Texas DIR MSRP figures on contract DIR-CPO-5113. AccessBell is $29 per domain per month or $199 per year.' },
+      { q: 'Does Level Access combine accessibility software with managed services?', a: 'Yes. Level Access sells the Level Access Platform together with expert managed services, including audits, training and program support. AccessBell is self-serve software and does not include a managed expert team.' },
+      { q: 'What are Level Access alternatives?', a: 'For enterprise monitoring and audits, teams often also evaluate Siteimprove and Deque, both usually sold by quote. For published-price website monitoring, AccessBell is a self-serve alternative: free scan, $79 Domain Audit and Pro at $29 per domain per month. None of these products can guarantee legal compliance.' },
       { q: 'Does AccessBell offer expert audits like Level Access?', a: 'No. AccessBell runs automated scans, gives manual test procedures and records your work. If you need a third-party audit by specialists, Level Access is one of the providers that offer it.' },
-      { q: 'How much does Level Access cost?', a: 'Level Access does not publish a self-serve price; it quotes each enterprise customer. Public reference ranges include AWS Marketplace Basic at $5,000 for 12 months and Missouri MOCAP fees of $13,495 a year for AMP (up to 5 users) and $14,995 a year for Access Advisor Enterprise. AccessBell is $29 per domain per month or $199 per year.' },
       { q: 'Is UserWay part of Level Access?', a: 'Yes. Level Access completed its acquisition of UserWay in March 2024, and UserWay operates as its own brand.' },
+      { q: 'Can I try AccessBell before requesting a Level Access quote?', a: 'Yes. Run a free one-page scan with no account, or buy a $79 Domain Audit for up to 500 pages. Paid Domain Audit buyers can claim the first month of AccessBell Pro. Pro is $29 per domain per month or $199 per year after a 3-day trial. See pricing for the current plans.' },
     ],
     sources: [
       { label: 'Level Access: platform and services', href: 'https://www.levelaccess.com/platform-services-overview/' },
       { label: 'Level Access: auditing and testing', href: 'https://www.levelaccess.com/auditing-and-testing/' },
-      { label: 'Level Access on AWS Marketplace', href: 'https://aws.amazon.com/marketplace/pp/prodview-v5ysxfyyrupw6' },
+      { label: 'Level Access: request a demo', href: 'https://www.levelaccess.com/request-a-demo/' },
+      { label: 'Level Access: VPAT services and cost factors', href: 'https://www.levelaccess.com/vpats-acrs-and-conformance-statements/' },
+      { label: 'Level Access on AWS Marketplace', href: 'https://aws.amazon.com/marketplace/pp/prodview-2ukeoidknrega' },
       { label: 'Missouri MOCAP: Level Access evaluator fees', href: 'https://mocap.mo.gov/levelaccess-eval/' },
-      { label: 'Vendr: Level Access buyer-reported contracts', href: 'https://www.vendr.com/marketplace/level-access' },
+      { label: 'Texas DIR: Level Access pricing PDF, DIR-CPO-5113', href: 'https://www.levelaccess.com/wp-content/uploads/2024/10/Pricing-DIR-CPO-5113.pdf' },
       { label: 'Level Access: acquisition of UserWay completed', href: 'https://www.levelaccess.com/blog/level-access-completes-acquisition-of-userway/' },
     ],
-    related: ['digital-accessibility-platforms', 'automated-vs-manual-accessibility-testing'],
-    checked: '2026-11-05',
+    related: ['digital-accessibility-platforms', 'automated-vs-manual-accessibility-testing', 'siteimprove-alternative'],
+    checked: '2026-12-31',
   },
   {
     slug: 'acquia-vs-accessbell',

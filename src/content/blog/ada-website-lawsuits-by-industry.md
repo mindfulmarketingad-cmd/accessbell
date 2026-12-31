@@ -3,12 +3,14 @@ title: 'ADA Website Lawsuits by Industry: Ecommerce, Food and Fintech'
 seoTitle: 'ADA Website Lawsuits by Industry: Ecommerce & Fintech'
 description: 'ADA website lawsuits by industry: ecommerce stores, restaurants, clinics and fintech sites, the WCAG 2.2 AA failures complaints name, and what to check first.'
 pubDate: 2026-11-20
-updatedDate: 2026-12-28
+updatedDate: 2026-12-31
 category: 'Compliance'
 contributors:
   - author: anton-stewart
     role: Author
 history:
+  - date: 2026-12-31
+    note: 'Linked the financial-services section to the digital accessibility platforms guide for banks, credit unions and fintechs evaluating monitoring and audits. Lawsuit figures left as published.'
   - date: 2026-12-28
     note: 'Linked the food-service and professional-services rows to the new bakery and accounting-firm industry pages. Lawsuit figures left as published.'
   - date: 2026-12-23
@@ -122,7 +124,7 @@ The failures that matter on these sites are usually in the account journey, not 
 - Transfer and payment screens whose buttons are icons with no accessible name.
 - Monthly statements published as untagged PDFs.
 
-There is no AccessBell industry checker dedicated to banks. Use the [free scan](/#scan) on the account-opening and payment URLs, then a Domain Audit if those templates repeat across the product.
+There is no AccessBell industry checker dedicated to banks. Use the [free scan](/#scan) on the account-opening and payment URLs, then a Domain Audit if those templates repeat across the product. For how banks, credit unions and fintechs can evaluate monitoring and audit platforms, see [digital accessibility platforms](/blog/digital-accessibility-platforms).
 
 ## What to Check First in Each Industry
 
