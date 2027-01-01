@@ -22,7 +22,7 @@ import { ONE_TIME, PLAN } from '../../data/pricing';
 
 const c = CHECKERS.find((x) => x.slug === 'wcag-2-1-aa-checker')!;
 const PATH = checkerPath(c);
-const REVIEWED = new Date('2026-12-24');
+const REVIEWED = new Date('2027-01-01');
 const url = `${SITE.url}${PATH}`;
 const cov = coverageFor(c.version);
 const cov22 = coverageFor('2.2');
@@ -95,7 +95,7 @@ const schema = [
     <div class="container">
       <span class="eyebrow">Free Tool</span>
       <h1 id="checker-title">WCAG 2.1 AA Checker</h1>
-      <p class="lead">Use this free WCAG 2.1 AA checker to run a WCAG 2.1 AA test online on any public web page. The scan lists the failing HTML and the WCAG criteria it can detect, so you can see automated issues before a keyboard or screen reader review. WCAG 2.1 Level AA is the technical standard in the ADA Title II web rule and the benchmark most often used for Title III websites. No account needed.</p>
+      <p class="lead">Use this free WCAG 2.1 AA checker for an instant WCAG 2.1 AA test of any public web page. The scan lists the WCAG 2.1 AA criteria the automated rules can check, with the failing HTML, so you can see issues before a keyboard or screen reader review. WCAG 2.1 Level AA is the technical standard in the ADA Title II web rule and the benchmark most often used for Title III websites. No account needed.</p>
       <ScanForm id="checker" standard={c.standardId} buttonLabel="Check WCAG 2.1 AA" />
       <p class="checker-meta">
         <Icon name="check" /> Runs {cov.ruleCount} automated rules for {target}
@@ -117,7 +117,7 @@ const schema = [
     <section aria-labelledby="what-is">
       <h2 id="what-is">What a WCAG 2.1 AA Checker Tests</h2>
       <p>The Web Content Accessibility Guidelines (WCAG) 2.1 became a W3C Recommendation on June 5, 2018. The current Recommendation, updated with errata, is dated May 6, 2025 (<a href="https://www.w3.org/TR/WCAG21/" rel="noopener noreferrer">W3C WCAG 2.1</a>). WCAG 2.1 extends WCAG 2.0 with success criteria for mobile use, low vision, and cognitive and learning disabilities, and it keeps the 2.0 criteria. Content that meets WCAG 2.1 also meets WCAG 2.0.</p>
-      <p>At Level A and AA, WCAG 2.1 has {cov.total} success criteria. A WCAG 2.1 AA checker on this page runs the automated rules for that target on one public page and maps each failure to the criterion it relates to. The <a href="/wcag">WCAG success criteria library</a> explains each criterion in plain language. Level AA includes every Level A requirement plus the Level AA ones, which is the level named in the ADA Title II rule.</p>
+      <p>At Level A and AA, WCAG 2.1 has {cov.total} success criteria. A WCAG 2.1 AA checker on this page runs the automated rules for that target on one public page and maps each failure to the criterion it relates to. The <a href="/wcag">WCAG success criteria library</a> explains each criterion in plain language, including the <a href="/wcag/1-4-3-contrast-minimum">WCAG 1.4.3 contrast minimum</a>. Level AA includes every Level A requirement plus the Level AA ones, which is the level named in the ADA Title II rule.</p>
       <div class="table-scroll" role="region" aria-label="WCAG 2.1 AA at a glance" tabindex="0">
         <table class="facts-table">
           <caption>WCAG 2.1 AA at a glance</caption>
@@ -126,6 +126,22 @@ const schema = [
             <tr><th scope="row">Automated rules on this checker</th><td>{cov.ruleCount} rules, testing {cov.automated} of {cov.total} criteria</td></tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="how-to-test">
+      <h2 id="how-to-test">How to Test for WCAG 2.1 AA</h2>
+      <p>To test for WCAG 2.1 AA, run this free WCAG 2.1 AA checker on one public page, then check the criteria automated rules cannot decide. The same routine answers a WCAG 2.1 AA test or a WCAG 2.1 compliance checker search: automated findings first, then a person.</p>
+      <ol class="steps-list">
+        <li><strong>Scan one public URL</strong> with the form at the top of this page. The WCAG 2.1 AA checker runs {cov.ruleCount} automated rules and lists the failing HTML for each issue it can detect.</li>
+        <li><strong>Match each issue to its criterion</strong>, such as <a href="/wcag/1-4-3-contrast-minimum">1.4.3 Contrast (Minimum)</a>, unlabeled fields or missing names. Use the <a href="/blog/wcag-2-aa-checklist">WCAG 2 AA checklist</a> if you want a written record of every criterion.</li>
+        <li><strong>Test by hand</strong> what the scan cannot judge: keyboard use, visible focus, reflow at 400 percent zoom, non-text contrast and a screen reader pass. See <a href="/blog/keyboard-accessibility-testing">keyboard accessibility testing</a> and <a href="/blog/automated-vs-manual-accessibility-testing">automated vs manual accessibility testing</a>.</li>
+        <li><strong>Cover the rest of the site.</strong> A free scan checks one page. A <a href={ONE_TIME.domainAudit.href}>Domain Audit</a> tests up to {PLAN.urlsPerDomain} pages once. Ongoing monitoring is on <a href="/pricing">pricing</a>.</li>
+      </ol>
+      <div class="cta-actions">
+        <a class="btn btn-accent" href="#scan">Run the free WCAG 2.1 AA scan <Icon name="arrow" /></a>
+        <a class="btn btn-outline" href={ONE_TIME.domainAudit.href}>Get a Domain Audit</a>
+        <a class="btn btn-outline" href="/pricing">See pricing</a>
       </div>
     </section>
 
@@ -154,7 +170,7 @@ const schema = [
       <ul class="focus-grid">
         <li>
           <h3><a href={criterionPath('1.4.3')}>1.4.3 Contrast (Minimum)</a>, AA</h3>
-          <p>Text needs a contrast ratio of at least 4.5:1, or 3:1 for large text. This checker tests it automatically. Confirm the result with the <a href="/tools/contrast-checker">contrast checker</a> when you change brand colors.</p>
+          <p>Text needs a contrast ratio of at least 4.5:1, or 3:1 for large text. This checker tests it automatically. Confirm the result with the <a href="/tools/contrast-checker">contrast checker</a> when you change brand colors, or read the <a href="/wcag/1-4-3-contrast-minimum">WCAG 1.4.3 contrast minimum guide</a>.</p>
         </li>
         <li>
           <h3><a href={criterionPath('1.4.11')}>1.4.11 Non-text Contrast</a>, AA</h3>
@@ -276,6 +292,9 @@ const schema = [
           <li><a href={postPath(p)}>{p.data.title}</a><span>{p.data.description}</span></li>
         ))}
         <li><a href="/blog/ada-lawsuit-what-to-do">ADA Compliance Lawsuit? What To Do Next</a><span>First-week steps if a website case has been filed, including a dated scan of the pages named in the complaint.</span></li>
+        <li><a href="/wcag/1-4-3-contrast-minimum">WCAG 1.4.3 Contrast Minimum</a><span>The 4.5:1 and 3:1 contrast ratios this WCAG 2.1 AA checker tests automatically.</span></li>
+        <li><a href="/blog/wcag-2-aa-checklist">WCAG 2 AA Checklist</a><span>A free testing spreadsheet covering WCAG 2.0, 2.1 and 2.2 Level A and AA criteria.</span></li>
+        <li><a href="/blog/how-to-check-if-website-is-ada-compliant">How to Check if Your Website Is ADA Compliant</a><span>A step-by-step WCAG 2.1 AA review that pairs this checker with keyboard and screen reader tests.</span></li>
         <li><a href="/tools/section-508-checker">Section 508 Compliance Checker</a><span>Free WCAG 2.0 AA scan for the Revised 508 Standards used by federal agencies and contractors.</span></li>
         <li><a href="/tools/pdf-accessibility-checker">PDF Accessibility Checker</a><span>Check tags, title, language, alt text and form labels in a PDF, in your browser.</span></li>
         <li><a href="/tools/wcag-2-2-aa-checker">WCAG 2.2 AA Checker</a><span>The current W3C Recommendation, including the six new Level A and AA criteria.</span></li>
