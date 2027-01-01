@@ -3,12 +3,14 @@ title: 'How To Look Up ADA Lawsuits Against a Business or a Plaintiff'
 seoTitle: 'How To Look Up ADA Lawsuits: PACER and CourtListener'
 description: 'How to look up ADA lawsuits against a business or a serial plaintiff in federal court records: PACER, the free RECAP archive, the 446 code and what to record.'
 pubDate: 2026-11-23
-updatedDate: 2026-12-23
+updatedDate: 2027-01-01
 category: 'Compliance'
 contributors:
   - author: joseph-edwards
     role: Author
 history:
+  - date: 2027-01-01
+    note: 'Linked the opening to ADA website lawsuits by industry so the two lawsuit guides point at each other. Search steps and PACER figures left as published.'
   - date: 2026-12-23
     note: 'Linked the opening and the first-week search reason to the ADA compliance lawsuit guide.'
   - date: 2026-11-23
@@ -27,13 +29,13 @@ faqs:
     a: 'No. PACER covers federal courts only. Cases filed in state court, such as California Unruh Act claims filed in state court, are in that state''s own court records system, and access rules differ by state and county.'
 ---
 
-You can **look up ADA lawsuits** against any business, or by any plaintiff, in public federal court records. If you were just served with an ADA compliance lawsuit, this is Step 6 of our [first-week guide to what to do after an ADA lawsuit](/blog/ada-lawsuit-what-to-do): find the plaintiff's other cases and hand them to your lawyer. This page shows where to search, what it costs, which filter finds ADA cases, and what to write down.
+You can **look up ADA lawsuits** against any business, or by any plaintiff, in public federal court records. If you were just served with an ADA compliance lawsuit, this is Step 6 of our [first-week guide to what to do after an ADA lawsuit](/blog/ada-lawsuit-what-to-do): find the plaintiff's other cases and hand them to your lawyer. This page shows where to search, what it costs, which filter finds ADA cases, and what to write down. To see which sectors those website claims name most often, read [ADA website lawsuits by industry](/blog/ada-website-lawsuits-by-industry).
 
 *This is general information, not legal advice. Share what you find with a lawyer who defends ADA cases.*
 
 <aside class="key-facts" aria-labelledby="lookup-key-facts">
 <h2 id="lookup-key-facts">Key facts: how to look up ADA lawsuits</h2>
-<p><small>Last updated November 23, 2026.</small></p>
+<p><small>Last updated January 1, 2027.</small></p>
 <ul>
 <li>Federal ADA cases that are not employment cases use nature of suit code <strong>446</strong>, "Americans with Disabilities - Other." Code <strong>445</strong> is ADA employment (<a href="https://www.uscourts.gov/sites/default/files/js_044_code_descriptions.pdf">U.S. Courts, Civil Nature of Suit Code Descriptions</a>).</li>
 <li>PACER charges <strong>$0.10 per page</strong>, capped at <strong>$3 per document</strong>. Search results are charged even when they show "no matches found." You are billed only if you run up more than <strong>$30</strong> in a quarter, and court opinions are always free (<a href="https://pacer.uscourts.gov/pacer-pricing-how-fees-work">PACER pricing</a>).</li>

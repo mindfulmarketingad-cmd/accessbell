@@ -97,11 +97,11 @@ export const CHECKERS: Checker[] = [
     related: ['ada-website-compliance-guide', 'ada-title-ii-website-compliance', 'wcag-2-aa-checklist'],
     standardId: 'wcag21',
     name: 'WCAG 2.1 AA Checker',
-    seoTitle: 'WCAG 2.1 AA Checker — Free Online Accessibility Test',
-    description: 'Free WCAG 2.1 AA checker. Instant online test of one public page, with the failing HTML and WCAG criteria. ADA Title II and Title III benchmark.',
+    seoTitle: 'WCAG 2.1 AA Checker: Free Instant Criteria Test',
+    description: 'Free, instant WCAG 2.1 AA checker for one public page. Tests the WCAG 2.1 AA criteria automated rules can catch and shows the failing HTML. No account.',
     version: '2.1',
     level: 'AA',
-    lead: 'Use this free WCAG 2.1 AA checker to run a WCAG 2.1 AA test online on any public web page. Free, with no account needed.',
+    lead: 'Use this free WCAG 2.1 AA checker for an instant WCAG 2.1 AA test of any public web page. It lists the WCAG 2.1 AA criteria the automated rules can check, with the failing HTML. No account needed.',
     whatIs: {
       heading: 'What Is WCAG 2.1 Level AA?',
       paragraphs: [

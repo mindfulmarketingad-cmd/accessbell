@@ -1,14 +1,16 @@
 ---
-title: 'ADA Website Lawsuits by Industry: Ecommerce, Food and Fintech'
-seoTitle: 'ADA Website Lawsuits by Industry: Ecommerce & Fintech'
-description: 'ADA website lawsuits by industry: ecommerce stores, restaurants, clinics and fintech sites, the WCAG 2.2 AA failures complaints name, and what to check first.'
+title: 'ADA Compliance Lawsuits by Industry: Ecommerce, Food and Fintech'
+seoTitle: 'ADA Compliance Lawsuits by Industry: Who Gets Sued'
+description: 'ADA compliance lawsuits by industry: ecommerce, food service, clinics and fintech. See which sectors draw website claims and what to check first on your site.'
 pubDate: 2026-11-20
-updatedDate: 2026-12-31
+updatedDate: 2027-01-01
 category: 'Compliance'
 contributors:
   - author: anton-stewart
     role: Author
 history:
+  - date: 2027-01-01
+    note: 'Search Console refresh for CTR and ADA compliance lawsuit intent. New title tag and meta description, January 2027 updated date, a short section on reducing lawsuit risk, and a two-way link with the how-to-look-up-ADA-lawsuits guide. Existing UsableNet figures left as published. No new lawsuit counts or case names.'
   - date: 2026-12-31
     note: 'Linked the financial-services section to the digital accessibility platforms guide for banks, credit unions and fintechs evaluating monitoring and audits. Lawsuit figures left as published.'
   - date: 2026-12-28
@@ -17,7 +19,7 @@ history:
     note: 'Retitled for ADA website lawsuits by industry, with ecommerce and financial-technology queries in the title and new sections. Added a Title III category table of user flows and WCAG 2.2 AA failure patterns, with no new lawsuit counts. Added 3 FAQs. Linked the New York ADA website lawsuits guide and the ecommerce, restaurant, healthcare, dental, hotel and law-firm industry pages. UsableNet 2025 and 2026 figures already on the page were left as published. Later the same day, linked the served-with-a-complaint sentence to the ADA compliance lawsuit first-week guide.'
   - date: 2026-11-20
     note: 'First published. Industry, company-size, repeat-defendant and widget figures checked against the UsableNet 2025 Year-End and 2026 Midyear Digital Accessibility Lawsuit Reports (PDFs). Public-accommodation categories checked against 42 U.S.C. § 12181(7) on the Cornell Legal Information Institute.'
-related: ['ada-website-compliance-guide', 'new-york-ada-website-lawsuits', 'ada-lawsuit-what-to-do', 'best-ada-compliance-software-for-small-businesses']
+related: ['ada-website-compliance-guide', 'how-to-look-up-ada-lawsuits', 'new-york-ada-website-lawsuits', 'ada-lawsuit-what-to-do']
 faqs:
   - q: 'Which industry gets the most ADA website lawsuits?'
     a: 'E-commerce. UsableNet counted e-commerce in 70% of the digital accessibility lawsuits it tracked in 2025 and 79% of those filed in the first half of 2026. Food service was second both times, at 21% and 14%.'
@@ -37,11 +39,11 @@ faqs:
     a: 'UsableNet counted 1,416 lawsuits in 2025 against companies that were already using an accessibility widget, and says widgets did not slow litigation. Fixing the underlying code is what removes the barriers a complaint names.'
 ---
 
-**ADA website lawsuits by industry** do not land evenly. A small number of sectors draw most of the cases that trackers publish, and ecommerce stores sit at the top of those reports. This page keeps the industry numbers from the two most recent UsableNet lawsuit reports, maps each Title III category to the user flows and WCAG 2.2 AA failures complaints describe, and lists what to check first. For the overall 2026 filing numbers, the states with the most suits and four recent cases, read our guide to [2026 ADA lawsuits and recent website cases](/blog/ada-lawsuits-2026). If the claim is in New York, see [New York ADA website lawsuits](/blog/new-york-ada-website-lawsuits).
+**ADA website lawsuits by industry** do not land evenly, and that pattern is what most people mean when they search for an **ADA compliance lawsuit**. A small number of sectors draw most of the cases that trackers publish, and ecommerce stores sit at the top of those reports. This page keeps the industry numbers from the two most recent UsableNet lawsuit reports, maps each Title III category to the user flows and WCAG 2.2 AA failures complaints describe, and lists what to check first. If you need the docket for a named business or plaintiff, see [how to look up ADA lawsuits](/blog/how-to-look-up-ada-lawsuits). For the overall 2026 filing numbers, the states with the most suits and four recent cases, read our guide to [2026 ADA lawsuits and recent website cases](/blog/ada-lawsuits-2026). If the claim is in New York, see [New York ADA website lawsuits](/blog/new-york-ada-website-lawsuits).
 
 <aside class="key-facts" aria-labelledby="industry-key-facts">
 <h2 id="industry-key-facts">Key facts: ADA website lawsuits by industry</h2>
-<p><small>Last updated December 23, 2026.</small></p>
+<p><small>Last updated January 1, 2027.</small></p>
 <ul>
 <li>E-commerce was the target in <strong>70%</strong> of 2025 digital accessibility lawsuits, food service in <strong>21%</strong>, and healthcare and fitness and wellness <strong>2%</strong> each (<a href="https://info.usablenet.com/hubfs/Remediated%20-%202025_Year-End_Digital_Accessibility_Lawsuit_Report_FINAL.pdf">UsableNet 2025 Year-End Report</a>).</li>
 <li>In the first half of 2026, e-commerce rose to <strong>79%</strong> and food service was <strong>14%</strong>. UsableNet projects about <strong>6,176</strong> digital accessibility lawsuits for 2026 (<a href="https://info.usablenet.com/hubfs/REMEDIATED%202026-Midyear-Digital-Accessibility-Lawsuit-Report.pdf">UsableNet 2026 Midyear Report</a>).</li>
@@ -157,6 +159,16 @@ Widgets did not change this. UsableNet counted 1,416 lawsuits in 2025 against co
 ## Demand Letters Do Not Show Up in These Numbers
 
 Many businesses hear from a plaintiff's lawyer by letter before, or instead of, a lawsuit. Those letters are not court filings, so no industry count includes them. If you got one, read [what an ADA demand letter means and how to respond](/blog/ada-demand-letter). If you were already served with an ADA compliance lawsuit, start with [what to do after an ADA lawsuit](/blog/ada-lawsuit-what-to-do). New York claims can also name state or city law; that path is covered in [New York ADA website lawsuits](/blog/new-york-ada-website-lawsuits).
+
+## How to Reduce Your ADA Compliance Lawsuit Risk
+
+No scan or policy removes the chance of an ADA compliance lawsuit. The practical step is to find and fix the barriers a complaint usually names, then keep a dated record of that work. This is general information, not legal advice.
+
+- **Scan one public page.** Run the free [WCAG 2.1 AA checker](/tools/wcag-2-1-aa-checker) on a product, menu, booking or account URL. WCAG 2.1 AA is the benchmark most often used in website cases. The [free scan](/#scan) on the homepage runs the same kind of check.
+- **Audit the templates that repeat.** A [Domain Audit](/solutions/domain-audit) crawls up to 500 pages once and lists each automated issue with a suggested fix. See [pricing](/pricing) for monitoring after that.
+- **Look up past cases if you need the docket.** Court records show filed suits, not whether your site still has the same barriers. Use [how to look up ADA lawsuits](/blog/how-to-look-up-ada-lawsuits) for PACER and CourtListener, then test the pages those complaints describe.
+
+If a letter or complaint has already arrived, start with [what to do after an ADA lawsuit](/blog/ada-lawsuit-what-to-do).
 
 ## Check Your Site Before It Is Named in a Complaint
 

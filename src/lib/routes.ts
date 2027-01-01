@@ -122,7 +122,7 @@ export async function getRoutes(): Promise<RouteEntry[]> {
         c.slug === 'section-508-checker'
           ? new Date('2026-12-23T00:00:00Z')
           : c.slug === 'wcag-2-1-aa-checker'
-            ? new Date('2026-12-24T00:00:00Z')
+            ? new Date('2027-01-01T00:00:00Z')
             : undefined,
       group: 'main' as const,
     })),
