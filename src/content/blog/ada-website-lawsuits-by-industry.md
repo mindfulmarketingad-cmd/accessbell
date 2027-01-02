@@ -91,7 +91,7 @@ The table below maps Title III public-accommodation categories to the flows a cu
 
 | Title III category | User flows complaints describe | Common WCAG 2.2 AA failure patterns |
 | --- | --- | --- |
-| Ecommerce and retail, including bakeries ([§ 12181(7)(E)](https://www.law.cornell.edu/uscode/text/42/12181)) | Search, product pages, variant pickers, cart, checkout; bakery menus and online ordering | Missing product alt text (1.1.1); unlabeled filters and quantity fields (3.3.2, 4.1.2); keyboard traps in cart drawers (2.1.1, 2.1.2); low-contrast prices (1.4.3). A bakery can start on [bakery website accessibility software](/industries/bakeries). |
+| Ecommerce and retail, including bakeries ([§ 12181(7)(E)](https://www.law.cornell.edu/uscode/text/42/12181)) | Search, product pages, variant pickers, cart, checkout; bakery menus and online ordering | Missing product alt text (1.1.1); unlabeled filters and quantity fields (3.3.2, 4.1.2); keyboard traps in cart drawers (2.1.1, 2.1.2); low-contrast prices (1.4.3). A bakery can start on [bakery website accessibility software](/industries/bakeries). A small retail shop can start on [retail shop website accessibility software](/industries/retail-shops). |
 | Food and hospitality ([§ 12181(7)(B)](https://www.law.cornell.edu/uscode/text/42/12181)) | Menus, online ordering, reservations | Menus as images or untagged PDFs (1.1.1); unlabeled order forms (3.3.2); reservation widgets that ignore the keyboard (2.1.1) |
 | Healthcare and dental ([§ 12181(7)(F)](https://www.law.cornell.edu/uscode/text/42/12181)) | Appointment booking, new-patient forms, portal login | Missing form labels (1.3.1, 3.3.2); inaccessible date pickers (2.1.1); login that fails accessible authentication checks (3.3.8) |
 | Financial services and fintech ([§ 12181(7)(F)](https://www.law.cornell.edu/uscode/text/42/12181)) | Account opening, transfers, card payments, statements | Unlabeled account fields (3.3.2); timeout with no warning (2.2.1); PDFs of statements with no tags (1.1.1, 1.3.1); contrast on balances and errors (1.4.3) |
@@ -134,13 +134,14 @@ Automated scans catch only part of WCAG, so a keyboard and screen reader check b
 
 | Industry | Pages to check first | Industry guide |
 | --- | --- | --- |
-| E-commerce | Product images (alt text), variant pickers, cart, checkout form labels and errors | [E-commerce accessibility](/industries/ecommerce) and the [WCAG 2.2 checklist for online stores](/resources/wcag-2-2-checklist-for-online-stores) |
-| Food service | Menus posted as images or PDFs, online ordering, reservation widgets | [Restaurant accessibility checker](/industries/restaurants) and [bakery website accessibility software](/industries/bakeries) |
+| E-commerce | Product images (alt text), variant pickers, cart, checkout form labels and errors | [E-commerce accessibility](/industries/ecommerce), [retail shop website accessibility software](/industries/retail-shops) and the [WCAG 2.2 checklist for online stores](/resources/wcag-2-2-checklist-for-online-stores) |
+| Food service | Menus posted as images or PDFs, online ordering, reservation widgets | [Restaurant website accessibility software](/industries/restaurants) and [bakery website accessibility software](/industries/bakeries) |
 | Healthcare and dental | Appointment booking, new-patient forms, patient portal login | [Healthcare](/industries/healthcare) and [dental practices](/industries/dental-practices) |
 | Financial services | Account opening, transfers, payments, statement PDFs | Scan the live account and payment URLs; there is no separate industry checker |
 | Fitness and wellness | Class schedules, membership sign-up, booking | [Gyms and fitness](/industries/gyms) |
 | Travel and hospitality | Room search, booking, accessible-room details | [Hotel accessibility checker](/industries/hotels) |
-| Professional services | Contact, intake, document upload | [Law firm accessibility](/industries/law-firms) and [accounting firm website accessibility software](/industries/accounting-firms) |
+| Professional services | Contact, intake, document upload | [Law firm website accessibility software](/industries/law-firms) and [accounting firm website accessibility software](/industries/accounting-firms) |
+| Family business or home services | Contact, booking, quote forms, service-area pages | [Family business website accessibility software](/industries/family-businesses) and [pest control website accessibility software](/industries/pest-control) |
 
 What the ADA expects of those pages is in the [ADA website compliance guide](/blog/ada-website-compliance-guide). Choosing a tool after the scan? See the [best website accessibility software for small businesses](/blog/best-ada-compliance-software-for-small-businesses), with a pick by business type.
 
