@@ -68,7 +68,7 @@ Public accommodations under Title III include sales establishments, restaurants,
 
 The same guidance says businesses have flexibility in how they comply, that the Department "does not have a regulation setting out detailed standards" for this topic, and that WCAG and the Section 508 Standards are helpful references. The page also notes that it does not reflect the Title II requirements published on April 24, 2024. For a private business, that is the current public DOJ statement: you must provide access; you are not handed a Title III WCAG regulation.
 
-Our guide to [ADA Title III law for businesses](/blog/ada-title-iii-law-for-businesses) covers who is included. Industry scanners for a [restaurant](/industries/restaurants), [law firm](/industries/law-firms), [accounting firm](/industries/accounting-firms), [bakery](/industries/bakeries) or [online store](/industries/ecommerce) start from the pages those customers actually use.
+Our guide to [ADA Title III law for businesses](/blog/ada-title-iii-law-for-businesses) covers who is included. Industry pages for a [restaurant](/industries/restaurants), [law firm](/industries/law-firms), [accounting firm](/industries/accounting-firms), [bakery](/industries/bakeries), [retail shop](/industries/retail-shops), [family business](/industries/family-businesses), [pest control company](/industries/pest-control) or [online store](/industries/ecommerce) start from the pages those customers actually use.
 
 ### Title II: state and local governments
 
